@@ -14,21 +14,21 @@ const de = {
     "label.month": "Monat",
     "label.chartLines": "Linien",
     "label.chartSummary": "Summe",
-    "label.chart": "Chart",
+    "label.chart": "Diagramm",
     "label.chartAllSports": "Alle Sportarten",
     "label.calendar": "Kalender",
     "label.weekScreenTime": "Erspielte Zeit Woche",
     "label.screenTime": "Erspielte Zeit",
     "label.earnedTimeToday": "Erspielte Zeit letzte 24h",
     "label.creditEntry": "Kredit",
-    "label.screenTimeTitle": "Screen Time",
+    "label.screenTimeTitle": "Bildschirmzeit",
     "label.screenTimeHint": "Summe der erspielten Bildschirmzeit aus den letzten 24h.",
     "label.remaining": "Übrig",
     "label.remainingHint": "Zeit, die aktuell noch genutzt werden darf.",
     "label.remainingToday": "Übrig letzte 24h",
     "label.remainingTotal": "Übrig gesamt",
     "label.remainingTotalHint": "Gesamte Restzeit inklusive Übertrag.",
-    "label.screenTimeEntriesCurrent": "Screen Time Einträge (24h)",
+    "label.screenTimeEntriesCurrent": "Bildschirmzeit-Einträge (24 h)",
     "label.noScreenTimeEntriesCurrent": "Keine aktiven Einträge in den letzten 24h.",
     "label.screenTimeEntriesCarryover": "Übertrag-Einträge",
     "label.noScreenTimeEntriesCarryover": "Kein Übertrag vorhanden.",
@@ -40,14 +40,14 @@ const de = {
     "label.formulaBadge": "Formel",
     "label.formulaTitle": "Aktuelle Formel",
     "label.formulaIntro":
-      "So wird deine Screen Time für diese Sportart berechnet:",
-    "label.formulaAdminFactor": "Fix Factor",
-    "label.formulaUserFactor": "Screen Time Faktor",
+      "So wird deine Bildschirmzeit für diese Sportart berechnet:",
+    "label.formulaAdminFactor": "Grundwert",
+    "label.formulaUserFactor": "Zeitfaktor",
     "label.formulaAdminInfo":
-      "Der Fix Factor ist ein globaler Basiswert für diese Kategorie.",
+      "Der Grundwert ist für alle Übungen dieser Art gleich.",
     "label.formulaUserEffect":
-      "Der Screen Time Faktor skaliert deine erspielte Zeit. Aktuell: {{percent}} gegenüber 1.0.",
-    "label.formulaEditButton": "Screen Time Faktor bearbeiten",
+      "Der Zeitfaktor skaliert deine erspielte Zeit. Aktuell: {{percent}} gegenüber 1.0.",
+    "label.formulaEditButton": "Zeitfaktor bearbeiten",
     "label.formulaWeighted": "Gewichte",
     "label.formulaRepsBased": "Wiederholungen",
     "label.formulaTimeBased": "Zeitbasiert",
@@ -60,9 +60,9 @@ const de = {
     "label.noEarnedBySport": "Keine erspielte Zeit vorhanden.",
     "label.usageBreakdown": "Bildschirmnutzung (24h)",
     "label.noUsageData": "Keine Nutzungsdaten verfügbar.",
-    "label.noChartData": "Noch keine Chart-Daten.",
+    "label.noChartData": "Noch keine Daten für das Diagramm.",
     "label.halvings": "Halbierungen",
-    "label.halvingCounter": "Halbierungscounter",
+    "label.halvingCounter": "Anzahl Halbierungen",
     "label.remainingStatusFull": "Unbenutzt",
     "label.remainingStatusPartial": "Angebrochen",
     "label.remainingStatusEmpty": "Aufgebraucht",
@@ -77,8 +77,8 @@ const de = {
     "label.weightWorkoutTotal": "Workout gesamt",
     "label.dayTotal": "Gesamt",
     "label.weightHistory": "Letzte Sätze",
-    "label.timeHistory": "Letzte Sets",
-    "label.repsHistory": "Letzte Sets",
+    "label.timeHistory": "Letzte Sätze",
+    "label.repsHistory": "Letzte Sätze",
     "label.weightUnit": "kg",
     "label.noSportsMatch": "Keine Sportart gefunden",
     "label.breakdown": "Aufschlüsselung",
@@ -90,8 +90,8 @@ const de = {
     "label.overallStats": "Gesamtstatistik",
     "label.overallStatsHint":
       "Einträge bearbeiten geht nur in der jeweiligen Sportart über die Statistik.",
-    "label.runningSession": "Laufende Session",
-    "label.lastRunningSession": "Letzte Running Session",
+    "label.runningSession": "Laufende Einheit",
+    "label.lastRunningSession": "Letzter Lauf",
     "label.workoutTimer": "Workout-Timer",
     "label.startWorkout": "Workout starten",
     "label.startWorkoutFirst": "Starte bitte erst ein Workout",
@@ -106,7 +106,7 @@ const de = {
     "label.used": "Verbraucht",
     "label.permissions": "Berechtigungen",
     "label.permissionsIntro":
-      "Damit Screen Time berechnet und Apps blockiert werden können, braucht die App Zugriff. Du wirst jetzt zu den Einstellungen geführt.",
+      "Damit die Bildschirmzeit berechnet und Apps blockiert werden können, braucht die App Zugriff. Du wirst jetzt zu den Einstellungen geführt.",
       "label.gettingStarted": "Erste Schritte",
       "label.permissionsNeeded": "Diese Berechtigungen sind erforderlich, damit die App funktioniert.",
     "label.permissionsHint": "Tippe, um alles einzurichten",
@@ -213,8 +213,8 @@ const de = {
       "Konnte {{context}} nicht speichern. Bitte versuche es später erneut.",
     "label.hiddenShow": "Versteckte Sportarten anzeigen",
     "label.hiddenHide": "Versteckte Sportarten verbergen",
-    "label.screenRateReps": "Screen Time pro Wiederholung (Minuten)",
-    "label.screenRateTime": "Screen Time pro Sport-Minute (Minuten)",
+    "label.screenRateReps": "Bildschirmzeit pro Wiederholung (Minuten)",
+    "label.screenRateTime": "Bildschirmzeit pro Sport-Minute (Minuten)",
     "label.weekOverview": "Tagesübersicht",
     "label.weekTotal": "Diese Woche",
     "label.noSports": "Keine aktiven Sportarten. Füge neue hinzu.",
@@ -225,7 +225,7 @@ const de = {
     "label.widgets": "Widgets",
     "label.widget": "Widget",
     "label.widgetInstructions":
-      "Halte einen freien Bereich des Startbildschirms gedrückt, tippe auf \"Widgets\" und füge das Sport für Screen Time-Widget hinzu.",
+      "Halte einen freien Bereich des Startbildschirms gedrückt, tippe auf \"Widgets\" und füge das Sport for Screen Time-Widget hinzu.",
     "label.widgetOverall": "Allgemeines Widget",
     "label.recentActivity": "Letzte Aktivit\u00e4t",
     "label.recentActivityEmpty": "Keine Eintr\u00e4ge vorhanden.",
@@ -250,15 +250,15 @@ const de = {
     "label.incrementalTimeFactor": "Benutzerfaktor",
     "label.incrementalTimeHint":
       "Inkrementelle Bildschirmzeit belohnt längere, ununterbrochene Trainingseinheiten mit zusätzlicher Bildschirmzeit. Je länger du in einer Sitzung durchhältst, desto wertvoller wird jede zusätzliche Sekunde.\n\nDer Benutzerfaktor steuert, wie stark dieser Bonus wirkt:\n- Niedrigere Werte fühlen sich ausgewogen und vorhersehbar an\n- Höhere Werte belohnen lange, durchgehende Einheiten stärker",
-    "label.difficultyLabel": "Screen Time Faktor (1-3000)",
+    "label.difficultyLabel": "Zeitfaktor (1-3000)",
       "label.difficultyDescription":
-        "Der Screen Time Faktor multipliziert Dauer, Wiederholungen oder Gewicht und legt fest, wie viel Screen Time jede Einheit bringt.",
+        "Der Zeitfaktor multipliziert Dauer, Wiederholungen oder Gewicht und legt fest, wie viel Bildschirmzeit jede Einheit bringt.",
       "label.difficultyFormula":
         "Formeln siehe unten.",
     "label.weightExerciseInfoTitle": "Gewichtsübungen",
-    "label.weightExerciseInfoBody": "Aktiviere das bei Übungen mit zusätzlichem Gewicht; die Screen Time berechnet sich als kg × Wiederholungen × Intensität × fixFactor_weighted.",
+    "label.weightExerciseInfoBody": "Aktiviere das bei Übungen mit zusätzlichem Gewicht; die Bildschirmzeit berechnet sich als kg × Wiederholungen × Intensität × Grundwert.",
 "label.weightEntryButton": "Satz speichern",
-    "label.weightEntryPreview": "Screen Time (Vorschau)",
+    "label.weightEntryPreview": "Bildschirmzeit (Vorschau)",
     "label.weightEntryWeight": "Gewicht (kg)",
     "label.weightEntryReps": "Wiederholungen",
     "label.manualRepsEntryTitle": "Wiederholungen manuell erfassen",
@@ -276,7 +276,7 @@ const de = {
     "label.manualTimeEntryButton": "Zeit hinzufügen",
     "label.manualTimeEntryHint":
       "Gib die Dauer deines Trainings ein und tippe auf den Button. Tipp: Mit Komma kannst du Sekunden direkt bei Minuten (bzw. Stunden) ergänzen, z. B. 6,7 = 6 Min. 7 Sek.",
-    "label.manualTimeEntryPreview": "Vorschau der Screen Time",
+    "label.manualTimeEntryPreview": "Vorschau der Bildschirmzeit",
     "label.kmUnit": "km",
     "label.kmhUnit": "km/h",
     "label.timeBased": "Zeitbasiert",
@@ -351,7 +351,7 @@ const de = {
     "label.motivationActionNotifications": "Erinnerungen aktivieren",
     "label.motivationActionApps": "Apps einstellen",
     "label.motivationActionSettings": "Einstellungen öffnen",
-    "label.motivationActionPreface": "Preface anpassen",
+    "label.motivationActionPreface": "Vorschaltseite anpassen",
     "label.motivationActionVoice": "Spracheingabe nutzen",
     "label.motivationActionLanguage": "Sprache ändern",
     "label.motivationActionTutorial": "Tutorial wiederholen",
@@ -384,7 +384,7 @@ const de = {
     "label.motivationSettingsTitle": "Einstellungen optimieren",
     "label.motivationSettingsBody":
       "Passe die wichtigsten Einstellungen an, damit alles zu deinem Alltag passt.",
-    "label.motivationPrefaceTitle": "Preface anpassen",
+    "label.motivationPrefaceTitle": "Vorschaltseite anpassen",
     "label.motivationPrefaceBody":
       "Stell die Vorschaltseite ein, damit du motiviert startest.",
     "label.motivationVoiceTitle": "Spracheingabe nutzen",
@@ -401,7 +401,7 @@ const de = {
       "Sieh dir vergangene Workouts an, um den Fortschritt zu feiern.",
     "label.motivationLogWeightTitle": "Gewichtsbuchungen",
     "label.motivationLogWeightBody":
-      "Trage Gewichte ein, um die Screen Time genauer zu rechnen.",
+      "Trage Gewichte ein, um die Bildschirmzeit genauer zu rechnen.",
     "label.motivationChallengeTitle": "Neue Challenge",
     "label.motivationChallengeBody":
       "Fordere dich selbst mit einer Challenge heraus und bleib dran.",
@@ -426,9 +426,9 @@ const de = {
     "label.sickModeLimitRequired": "Bitte gib vor dem Speichern einen Wert ein.",
     "label.creditLockTitle": "Kredit-Strafe aktiv",
     "label.creditLockBody":
-      "Bis {{date}} sind die Userfaktoren strenger und nicht verstellbar. Danach werden die vorherigen Werte automatisch wiederhergestellt.",
+      "Bis {{date}} sind die Zeitfaktoren strenger und nicht verstellbar. Danach werden die vorherigen Werte automatisch wiederhergestellt.",
     "label.creditLockNotice":
-      "Bis {{date}} sind die Userfaktoren gesperrt und werden danach wiederhergestellt.",
+      "Bis {{date}} sind die Zeitfaktoren gesperrt und werden danach wiederhergestellt.",
     "label.tapAnywhere": "Tippe irgendwo",
     "label.voiceOn": "Mikrofon an",
     "label.voiceOff": "Mikrofon aus",
@@ -462,11 +462,11 @@ const de = {
     "label.add": "Hinzufügen",
     "label.active": "Aktiv",
     "label.off": "Aus",
-    "label.setFactorSuggestTitle": "Userfaktor anpassen?",
+    "label.setFactorSuggestTitle": "Zeitfaktor anpassen?",
     "label.setFactorSuggestBodyEasy":
-      "Deine letzten {{sets}} Sets {{sport}} brachten im Schnitt {{earned}} Bildschirmzeit pro Set – deutlich mehr als dein Wert von {{target}} pro Set. Soll der Userfaktor strenger werden ({{current}} → {{factor}})?",
+      "Deine letzten {{sets}} Sätze {{sport}} brachten im Schnitt {{earned}} Bildschirmzeit pro Satz – deutlich mehr als dein Wert von {{target}} pro Satz. Soll der Zeitfaktor strenger werden ({{current}} → {{factor}})?",
     "label.setFactorSuggestBodyHard":
-      "Deine letzten {{sets}} Sets {{sport}} brachten im Schnitt nur {{earned}} Bildschirmzeit pro Set – deutlich weniger als dein Wert von {{target}} pro Set. Soll der Userfaktor großzügiger werden ({{current}} → {{factor}})?",
+      "Deine letzten {{sets}} Sätze {{sport}} brachten im Schnitt nur {{earned}} Bildschirmzeit pro Satz – deutlich weniger als dein Wert von {{target}} pro Satz. Soll der Zeitfaktor großzügiger werden ({{current}} → {{factor}})?",
     "label.setFactorSuggestApply":
       "Ja, anpassen",
     "label.setFactorSuggestLater":
@@ -474,19 +474,19 @@ const de = {
     "label.setFactorSuggestNever":
       "Nie",
     "label.setTargetTitle":
-      "Bildschirmzeit pro Set",
+      "Bildschirmzeit pro Satz",
     "label.setTargetDescription":
-      "Ziel in Minuten pro Set, an dem sich die Vorschläge für den Userfaktor orientieren. Leer lassen oder „Automatisch“ wählen, um deinen Durchschnitt ({{average}}) zu verwenden.",
+      "Ziel in Minuten pro Satz, an dem sich die Vorschläge für den Zeitfaktor orientieren. Leer lassen oder „Automatisch“ wählen, um deinen Durchschnitt ({{average}}) zu verwenden.",
     "label.setTargetPlaceholder":
       "z. B. 5",
     "label.setTargetAutomatic":
       "Automatisch",
     "label.setTargetAverage":
-      "Dein Durchschnitt: {{average}} pro Set (aus {{count}} Sets).",
+      "Dein Durchschnitt: {{average}} pro Satz (aus {{count}} Sätzen).",
     "label.setTargetAverageMissing":
-      "Noch zu wenig Sets für einen Durchschnitt – Standard: {{target}} pro Set.",
+      "Noch zu wenig Sätze für einen Durchschnitt – Standard: {{target}} pro Satz.",
     "label.setTargetCustom":
-      "Ziel: {{target}} pro Set (selbst festgelegt).",
+      "Ziel: {{target}} pro Satz (selbst festgelegt).",
     "label.setTargetAuto":
       "Ziel: automatisch (Durchschnitt deiner Übungen).",
     "label.setTargetAction":
@@ -496,19 +496,19 @@ const de = {
     "label.progressTitle":
       "Dein Fortschritt",
     "label.progressMetricReps":
-      "Wdh. pro Set",
+      "Wdh. pro Satz",
     "label.progressMetricWeight":
-      "Volumen pro Set",
+      "Volumen pro Satz",
     "label.progressMetricTime":
-      "Zeit pro Set",
+      "Zeit pro Satz",
     "label.progressPeriodHint":
       "Letzte 7 Tage im Vergleich zu den 4 Wochen davor.",
     "label.progressImprovementTitle":
-      "{{sport}}: +{{percent}} % pro Set",
+      "{{sport}}: +{{percent}} % pro Satz",
     "label.progressFactorHintTitle":
       "{{sport}} ist leichter geworden",
     "label.progressFactorHintBody":
-      "Du bekommst inzwischen im Schnitt {{earned}} pro Set statt etwa {{target}}. Userfaktor strenger machen ({{current}} → {{factor}})?",
+      "Du bekommst inzwischen im Schnitt {{earned}} pro Satz statt etwa {{target}}. Zeitfaktor strenger machen ({{current}} → {{factor}})?",
     "label.creditSettingsTitle":
       "Kredit",
     "label.creditEnabled":
@@ -518,15 +518,15 @@ const de = {
     "label.creditMaxPerDay":
       "Kredite pro Tag",
     "label.creditUsageSummary":
-      "Letzte 7 Tage: {{count}} Kredite ({{minutes}} Min.). Kredite ändern deine Userfaktoren nicht, sie landen nur in der Statistik.",
+      "Letzte 7 Tage: {{count}} Kredite ({{minutes}} Min.). Kredite ändern deine Zeitfaktoren nicht, sie landen nur in der Statistik.",
     "label.creditGoalTitle":
       "Wenn du zu oft Kredit brauchst",
     "label.creditGoal_moreSport":
       "Mehr Sport machen",
     "label.creditGoal_moreSport_hint":
-      "Die App zeigt dir, wie viele Sets die geliehene Zeit ersetzen würden.",
+      "Die App zeigt dir, wie viele Sätze die geliehene Zeit ersetzen würden.",
     "label.creditGoal_adjustFactors":
-      "Userfaktoren angleichen",
+      "Zeitfaktoren angleichen",
     "label.creditGoal_adjustFactors_hint":
       "Als Zwischenschritt: Sport bringt etwas mehr Bildschirmzeit, damit du weniger leihen musst.",
     "label.creditGoal_lessScreenTime":
@@ -542,19 +542,19 @@ const de = {
     "label.creditStatsGood":
       "Stark! {{percent}} % deiner Bildschirmzeit hast du dir mit Sport verdient.",
     "label.creditStatsMoreSport":
-      "Ein großer Teil kam aus Krediten. Etwa {{sets}} Sets würden diese Zeit durch Sport ersetzen.",
+      "Ein großer Teil kam aus Krediten. Etwa {{sets}} Sätze würden diese Zeit durch Sport ersetzen.",
     "label.creditStatsAdjust":
-      "Du leihst dir oft Zeit. Mit {{percent}} % höheren Userfaktoren bringt Sport mehr – als Zwischenschritt.",
+      "Du leihst dir oft Zeit. Mit {{percent}} % höheren Zeitfaktoren bringt Sport mehr – als Zwischenschritt.",
     "label.creditStatsAdjustAction":
-      "Userfaktoren um {{percent}} % erhöhen",
+      "Zeitfaktoren um {{percent}} % erhöhen",
     "label.creditStatsLess":
       "Du leihst dir oft Zeit. Versuch, mit etwas weniger Bildschirmzeit auszukommen.",
     "label.creditStatsLessAction":
       "Kredit-Limit senken",
     "label.dockSportShare": "{{percent}} % aus Sport (7 Tage)",
-    "label.dockProgressHint": "pro Set ggü. Vorwochen",
+    "label.dockProgressHint": "pro Satz gegenüber den Vorwochen",
     "label.balanceSuggestTitle": "Faktor anpassen?",
-    "label.balanceSuggestBody": "{{high}} ergibt ~{{rateHigh}} pro Einheit, {{low}} nur ~{{rateLow}}. Soll der Userfaktor für {{low}} auf {{factor}} erhöht werden?",
+    "label.balanceSuggestBody": "{{high}} ergibt ~{{rateHigh}} pro Einheit, {{low}} nur ~{{rateLow}}. Soll der Zeitfaktor für {{low}} auf {{factor}} erhöht werden?",
     "label.balanceSuggestApply": "Erhöhen",
     "label.confirmTitle": "Sicher?",
     "label.confirmDelete": "Sicher, dass du löschen willst?",
@@ -607,9 +607,9 @@ const de = {
       "Tippe auf Speichern, um die Sportart mit diesen Einstellungen abzulegen.",
     "tutorial.step.track.title": "Training tracken",
     "tutorial.step.track.body.reps":
-      "Tippe auf die große Fläche, um eine Wiederholung zu zählen; der Schwierigkeitsgrad steuert die Screen Time.",
+      "Tippe auf die große Fläche, um eine Wiederholung zu zählen; der Schwierigkeitsgrad steuert die Bildschirmzeit.",
     "tutorial.step.track.body.time":
-      "Tippe auf Start, um den Timer zu starten; Dauer und Schwierigkeit ergeben deine Screen Time.",
+      "Tippe auf Start, um den Timer zu starten; Dauer und Schwierigkeit ergeben deine Bildschirmzeit.",
     "tutorial.step.samplePushupInfo.title": "Toll gemacht!",
     "tutorial.step.samplePushupInfo.body":
       "Nur zur Info: Dieser Test-Eintrag wird gleich wieder entfernt, er war nur fürs Tutorial gedacht.",
@@ -643,10 +643,10 @@ const de = {
     "tutorial.step.workoutDetail.title": "Workout-Details",
     "tutorial.step.workoutDetail.body":
       "Hier steuerst du das Workout-Timer-Panel und kannst Trainingseinheiten starten oder stoppen. Tippe auf Weiter, um fortzufahren.",
-    "tutorial.step.stats.title": "Stats-Tab",
+    "tutorial.step.stats.title": "Statistik",
     "tutorial.step.stats.body":
-      "Tippe unten auf Stats, um deine Auswertungen aufzurufen; hier findest du Tages- und Wochenwerte.",
-    "tutorial.step.statsDetail.title": "Stats-Übersicht",
+      "Tippe unten auf Statistik, um deine Auswertungen aufzurufen; hier findest du Tages- und Wochenwerte.",
+    "tutorial.step.statsDetail.title": "Statistik-Übersicht",
     "tutorial.step.statsDetail.body":
       "In dieser Karte siehst du schnelle Aktionen und Filter. Tippe auf Weiter, um zur Einstellungen-Übersicht zu wechseln.",
     "tutorial.cta.next": "Weiter",
@@ -892,7 +892,7 @@ const funFacts = [
   },
   {
     id: "funfact-047",
-    text: "Wusstest du schon? In den Stats siehst du Chart und Kalender für jede einzelne Sportart.",
+    text: "Wusstest du schon? In der Statistik siehst du Diagramm und Kalender für jede einzelne Sportart.",
     tag: "stats",
   },
   {
