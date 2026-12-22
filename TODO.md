@@ -4,7 +4,7 @@ Stand: 22.12.2026. Ganz oben stehen die offenen Schritte in der richtigen Reihen
 
 ## Stand in Kürze
 
-- **Google Play:** öffentlich in Produktion, Version 1.3.6 (versionCode 170). Die App liegt im alten Entwicklerkonto (vor dem 13.11.2023), dort gilt keine Pflicht zu 12 Testern über 14 Tage. Kein geschlossener Test, keine Testergruppe. Kennungen bleiben: `com.richardbendler.sportforinstatime` (Android), `com.richardbendler.sportforscreentime` (iOS)
+- **Google Play:** öffentlich in Produktion, Version 1.3.6 (versionCode 170). Sie ist im Konto „BendlerStudios“ schon in Produktion, deshalb braucht es keinen 12-Tester-Test mehr. Kein geschlossener Test, keine Testergruppe. Kennungen bleiben: `com.richardbendler.sportforinstatime` (Android), `com.richardbendler.sportforscreentime` (iOS)
 - **App Store:** Version 1.3.8 ist von Apple freigegeben. Bis 22.12. war sie in keinem Land verfügbar und deshalb unsichtbar. Claude hat sie am 22.12. für alle 175 Länder freigeschaltet. Bis sie in der Suche auftaucht, können ein paar Stunden vergehen
 - **Webseite:** https://sportforscreentime.bendlerstudios.de (Vorstellung, Impressum, Datenschutz, Support)
 - **Apple-Berechtigung Family Controls:** für alle vier Bundle-IDs erteilt, nichts mehr zu beantragen
