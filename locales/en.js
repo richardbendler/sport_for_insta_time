@@ -573,78 +573,78 @@ const en = {
     "label.tutorialStart": "Start tutorial",
     "tutorial.step.overview.title": "Your screen time",
     "tutorial.step.overview.body":
-      "Track earned time, remaining allotment, and carryover here; tap the cards for more detail or hit Next.",
+      "This shows how much screen time you have earned and how much is left. Tap it for details or tap Next.",
     "tutorial.step.openSport.title": "Open a sport",
     "tutorial.step.openSport.body":
-      "Tap any sport card to open the tracking area with the difficulty slider, mode toggle, and logging fields.",
+      "Tap a sport card. That is where you count reps or time your session.",
     "tutorial.step.addSport.title": "Add a sport",
     "tutorial.step.addSport.body":
-      "Tap + to add a sport, pick reps or time mode, and use the slider to match effort.",
+      "Tap + to create your own exercise.",
     "tutorial.step.createSport.title": "Create a sport",
     "tutorial.step.createSport.body":
-      "We'll step through every setting for this sport before you save it.",
+      "Enter a name, choose reps or time, set how much screen time the exercise earns, and save.",
     "tutorial.step.createSportName.title": "Name your sport",
     "tutorial.step.createSportName.body":
-      "Type a label that reminds you which movement this card tracks.",
+      "Give the exercise a name, for example “Squats”.",
     "tutorial.step.createSportIcon.title": "Pick an icon",
     "tutorial.step.createSportIcon.body":
-      "Choose an icon that makes the sport card easy to spot.",
+      "Pick an icon so you can spot the exercise quickly.",
     "tutorial.step.createSportType.title": "Choose a mode",
     "tutorial.step.createSportType.body":
-      "Select reps for countable moves or time for duration-based sessions.",
-    "tutorial.step.createSportDifficulty.title": "Set difficulty",
+      "Reps for exercises like push-ups, time for things like running or planks.",
+    "tutorial.step.createSportDifficulty.title": "Set the reward",
     "tutorial.step.createSportDifficulty.body":
-      "Adjust the slider so each rep or minute rewards the right amount of screen time.",
+      "Set how much screen time each rep or minute earns. Harder exercises can earn more.",
     "tutorial.step.createSportWeight.title": "Track weights",
     "tutorial.step.createSportWeight.body":
-      "Toggle this on when training with weights so the reward scales with the effort.",
+      "Turn this on if you train with extra weight. The weight then counts too.",
     "tutorial.step.createSportSave.title": "Save your sport",
     "tutorial.step.createSportSave.body":
-      "Tap Save to keep these settings and continue the tutorial.",
+      "Tap Save. The exercise then shows up in your overview.",
     "tutorial.step.track.title": "Track a session",
     "tutorial.step.track.body.reps":
-      "Tap the big area once to log a rep; the difficulty level decides how much Screen Time you earn.",
+      "Tap the big area once for every rep. Each rep earns you screen time.",
     "tutorial.step.track.body.time":
-      "Tap Start to begin a timer; stop it when you finish so duration and difficulty produce Screen Time.",
+      "Tap Start when you begin and Stop when you are done. Every minute earns you screen time.",
     "tutorial.step.samplePushupInfo.title": "Nice work!",
     "tutorial.step.samplePushupInfo.body":
-      "Quick note: this test entry will be deleted again since it’s only for the tutorial.",
+      "This sample entry was only for the tutorial and will be removed in a moment.",
     "tutorial.step.categories.title": "Use categories",
     "tutorial.step.categories.body":
       "Here you can create, rename, or delete your own categories like \"Strength\" or \"Endurance\" and sort your sports into them.",
     "tutorial.step.back.title": "Back to overview",
     "tutorial.step.back.body":
-      "Tap Back to return to your sports list and review other cards.",
+      "Tap Back to return to your list of exercises.",
     "tutorial.step.openSettings.title": "Open settings",
     "tutorial.step.openSettings.body":
-      "Tap Settings in the bottom nav to manage apps, permissions, and preface delay.",
+      "Tap Settings at the bottom. That is where you choose which apps get restricted.",
     "tutorial.step.openApps.title": "Restricted apps",
     "tutorial.step.openApps.body":
-      "Tap Apps to pick which applications should be restricted once the time is up.",
+      "Tap Apps to choose which apps can only be used with earned time.",
     "tutorial.step.openAppsInfo.title": "Choose apps",
     "tutorial.step.openAppsInfo.body":
-      "Select an app to restrict it and then tap Back to return to the tutorial.",
+      "Pick an app from the list to restrict it, then tap Back to continue the tutorial.",
     "tutorial.step.chooseAppAction.title": "Pick an app",
     "tutorial.step.chooseAppAction.body":
-      "Tap an app you’d like to restrict and then tap Back to return to the tutorial.",
+      "Tap an app you want to restrict, then tap Back to return to the tutorial.",
     "tutorial.step.finish.title": "All set",
     "tutorial.step.finish.body":
-      "Tap Next to finish the tutorial. You can restart it anytime from the main menu by tapping the Tutorial button in the top-right of the Sport tab.",
+      "Tap Next to finish the tutorial. You can start it again anytime with the button in the top right of the Sport tab.",
     "tutorial.step.singleExercises.title": "Sport",
     "tutorial.step.singleExercises.body":
-      "The Sport tab keeps your sports ready; tap one to start tracking or tap Next to continue.",
-    "tutorial.step.workout.title": "Sport tab",
+      "The Sport tab holds your exercises. Tap one to start, or tap Next.",
+    "tutorial.step.workout.title": "Workout",
     "tutorial.step.workout.body":
-      "Tap Start Workout at the top of the Sport tab to open the workout view; start sessions and see past workouts here.",
+      "Tap “Start workout” at the top to begin a timed training session. Your past workouts are listed here too.",
     "tutorial.step.workoutDetail.title": "Workout details",
     "tutorial.step.workoutDetail.body":
-      "This panel controls the workout timer and lets you start or stop sessions. Tap Next to keep going.",
-    "tutorial.step.stats.title": "Stats tab",
+      "This is where you start and end the workout. Every exercise you count in the meantime belongs to this workout. Tap Next.",
+    "tutorial.step.stats.title": "Stats",
     "tutorial.step.stats.body":
-      "Tap Stats in the bottom nav to view your earned time and entries overview.",
+      "Tap Stats at the bottom to see your daily and weekly numbers.",
     "tutorial.step.statsDetail.title": "Stats overview",
     "tutorial.step.statsDetail.body":
-      "Use these cards and filters to inspect daily and weekly stats. Tap Next to proceed.",
+      "Here you see your numbers and can pick the time range. Tap Next to go on to Settings.",
     "tutorial.cta.next": "Next",
     "tutorial.cta.skip": "Skip",
     "tutorial.cta.exit": "Exit tutorial",
