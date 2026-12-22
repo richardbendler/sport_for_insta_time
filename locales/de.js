@@ -577,54 +577,54 @@ const de = {
     "label.tutorialStart": "Tutorial starten",
     "tutorial.step.overview.title": "Deine Bildschirmzeit",
     "tutorial.step.overview.body":
-      "Sieh dir deine Screen-Time-Karten an, tippe für Details oder auf Weiter, um zu starten.",
+      "Hier siehst du, wie viel Bildschirmzeit du verdient hast und wie viel noch übrig ist. Tippe für Details darauf oder auf Weiter.",
     "tutorial.step.openSport.title": "Sportart \u00f6ffnen",
     "tutorial.step.openSport.body":
-      "Tippe eine Sportkarte an, um den Trackingbereich mit Schieberegler, Modus und Eingaben zu öffnen.",
+      "Tippe eine Sportkarte an. Dort zählst du Wiederholungen oder stoppst die Zeit.",
     "tutorial.step.addSport.title": "Neue Sportart",
     "tutorial.step.addSport.body":
-      "Tippe auf +, um einen Sport anzulegen, Typ, Rate und den Schwierigkeitsregler festzulegen.",
+      "Tippe auf +, um eine eigene Übung anzulegen.",
     "tutorial.step.createSport.title": "Sportart erstellen",
     "tutorial.step.createSport.body":
-      "Gib einen Namen ein, wähle Wiederholungen oder Zeitmodus, passe den Schwierigkeitsgrad an und speichere die Sportart.",
-    "tutorial.step.createSportName.title": "Sport benennen",
+      "Gib einen Namen ein, wähle Wiederholungen oder Zeit, stell ein, wie viel Bildschirmzeit die Übung bringt, und speichere.",
+    "tutorial.step.createSportName.title": "Übung benennen",
     "tutorial.step.createSportName.body":
-      "Gib einen Namen ein, der beschreibt, welchen Move die Karte trackt.",
-    "tutorial.step.createSportIcon.title": "Icon wählen",
+      "Gib der Übung einen Namen, zum Beispiel „Kniebeugen“.",
+    "tutorial.step.createSportIcon.title": "Symbol wählen",
     "tutorial.step.createSportIcon.body":
-      "Wähle ein Icon, damit sich die Sportkarte schnell erkennt.",
+      "Wähle ein Symbol, damit du die Übung schnell wiederfindest.",
     "tutorial.step.createSportType.title": "Modus wählen",
     "tutorial.step.createSportType.body":
-      "Wechsle zwischen Wiederholungen und Zeit je nachdem, was du zählen willst.",
-    "tutorial.step.createSportDifficulty.title": "Schwierigkeit einstellen",
+      "Wiederholungen für Übungen wie Liegestütze, Zeit für Übungen wie Joggen oder Plank.",
+    "tutorial.step.createSportDifficulty.title": "Bildschirmzeit festlegen",
     "tutorial.step.createSportDifficulty.body":
-      "Passe den Regler an, damit jede Rep oder Minute die passende Bildschirmzeit bringt.",
+      "Stell ein, wie viel Bildschirmzeit jede Wiederholung oder Minute bringt. Anstrengende Übungen dürfen mehr bringen.",
     "tutorial.step.createSportWeight.title": "Gewichte berücksichtigen",
     "tutorial.step.createSportWeight.body":
-      "Schalte diese Option ein, wenn du mit Gewichten trainierst, damit der Bonus skaliert.",
-    "tutorial.step.createSportSave.title": "Sport speichern",
+      "Schalte das ein, wenn du mit Zusatzgewicht trainierst. Dann zählt das Gewicht mit.",
+    "tutorial.step.createSportSave.title": "Übung speichern",
     "tutorial.step.createSportSave.body":
-      "Tippe auf Speichern, um die Sportart mit diesen Einstellungen abzulegen.",
-    "tutorial.step.track.title": "Training tracken",
+      "Tippe auf Speichern. Die Übung erscheint danach in deiner Übersicht.",
+    "tutorial.step.track.title": "Training zählen",
     "tutorial.step.track.body.reps":
-      "Tippe auf die große Fläche, um eine Wiederholung zu zählen; der Schwierigkeitsgrad steuert die Bildschirmzeit.",
+      "Tippe für jede Wiederholung auf die große Fläche. Jede Wiederholung bringt dir Bildschirmzeit.",
     "tutorial.step.track.body.time":
-      "Tippe auf Start, um den Timer zu starten; Dauer und Schwierigkeit ergeben deine Bildschirmzeit.",
+      "Tippe auf Start, wenn du loslegst, und auf Stopp, wenn du fertig bist. Jede Minute bringt dir Bildschirmzeit.",
     "tutorial.step.samplePushupInfo.title": "Toll gemacht!",
     "tutorial.step.samplePushupInfo.body":
-      "Nur zur Info: Dieser Test-Eintrag wird gleich wieder entfernt, er war nur fürs Tutorial gedacht.",
+      "Dieser Probe-Eintrag war nur für die Einführung und wird gleich wieder entfernt.",
     "tutorial.step.categories.title": "Kategorien nutzen",
     "tutorial.step.categories.body":
       "Hier kannst du eigene Kategorien wie \"Kraft\" oder \"Ausdauer\" anlegen, umbenennen oder l\u00f6schen und deine Sportarten dort einsortieren.",
     "tutorial.step.back.title": "Zur\u00fcck zur \u00dcbersicht",
     "tutorial.step.back.body":
-      "Tippe auf Zurück, um zur Sportübersicht zurückzukehren und andere Sportarten zu prüfen.",
+      "Tippe auf Zurück, um zur Übersicht deiner Übungen zu kommen.",
     "tutorial.step.openSettings.title": "Einstellungen \u00f6ffnen",
     "tutorial.step.openSettings.body":
-      "Tippe unten auf Einstellungen, um Apps, Berechtigungen und mehr zu konfigurieren.",
+      "Tippe unten auf Einstellungen. Dort legst du fest, welche Apps eingeschränkt werden.",
     "tutorial.step.openApps.title": "Eingeschr\u00e4nkte Apps",
     "tutorial.step.openApps.body":
-      "Tippe auf Apps, um auszuw\u00e4hlen, welche Anwendungen eingeschr\u00e4nkt bleiben.",
+      "Tippe auf Apps, um auszuwählen, welche Apps nur mit verdienter Zeit nutzbar sind.",
     "tutorial.step.openAppsInfo.title": "Apps ausw\u00e4hlen",
     "tutorial.step.openAppsInfo.body":
       "W\u00e4hle eine App aus der Liste, damit sie eingeschr\u00e4nkt wird, und tippe danach auf Zur\u00fcck, um mit dem Tutorial weiterzumachen.",
@@ -633,22 +633,22 @@ const de = {
       "Tippe auf eine App, die du einschr\u00e4nken willst, und dr\u00fccke dann Zur\u00fcck, um zum Tutorial zur\u00fcckzukehren.",
     "tutorial.step.finish.title": "Fertig",
     "tutorial.step.finish.body":
-      "Tippe auf Weiter, um das Tutorial abzuschließen. Du kannst es jederzeit über den Tutorial-Button oben rechts im Tab 'Sport' im Hauptmenü starten.",
+      "Tippe auf Weiter, um die Einführung abzuschließen. Du kannst sie jederzeit über den Knopf oben rechts im Tab „Sport“ erneut starten.",
     "tutorial.step.singleExercises.title": "Sport",
     "tutorial.step.singleExercises.body":
-      "Im Sport-Tab liegen deine Sportarten; tippe eine an, um zu starten, oder tippe auf Weiter.",
-    "tutorial.step.workout.title": "Sport-Tab",
+      "Im Tab „Sport“ liegen deine Übungen. Tippe eine an, um zu starten, oder tippe auf Weiter.",
+    "tutorial.step.workout.title": "Workout",
     "tutorial.step.workout.body":
-      "Tippe oben auf \"Start Workout\", um die Workout-Ansicht zu öffnen; hier startest du Sessions und siehst vergangene Workouts.",
+      "Tippe oben auf „Workout starten“, um ein Training mit Zeitmessung zu beginnen. Hier siehst du auch deine vergangenen Workouts.",
     "tutorial.step.workoutDetail.title": "Workout-Details",
     "tutorial.step.workoutDetail.body":
-      "Hier steuerst du das Workout-Timer-Panel und kannst Trainingseinheiten starten oder stoppen. Tippe auf Weiter, um fortzufahren.",
+      "Hier startest und beendest du das Workout. Alle Übungen, die du währenddessen zählst, gehören zu diesem Workout. Tippe auf Weiter.",
     "tutorial.step.stats.title": "Statistik",
     "tutorial.step.stats.body":
       "Tippe unten auf Statistik, um deine Auswertungen aufzurufen; hier findest du Tages- und Wochenwerte.",
     "tutorial.step.statsDetail.title": "Statistik-Übersicht",
     "tutorial.step.statsDetail.body":
-      "In dieser Karte siehst du schnelle Aktionen und Filter. Tippe auf Weiter, um zur Einstellungen-Übersicht zu wechseln.",
+      "Hier siehst du deine Werte und kannst den Zeitraum wählen. Tippe auf Weiter, um zu den Einstellungen zu wechseln.",
     "tutorial.cta.next": "Weiter",
     "tutorial.cta.skip": "\u00dcberspringen",
     "tutorial.cta.exit": "Tutorial abbrechen",
