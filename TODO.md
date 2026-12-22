@@ -4,7 +4,7 @@ Stand: 22.12.2026. Ganz oben stehen die offenen Schritte in der richtigen Reihen
 
 ## Stand in Kürze
 
-- **Google Play:** öffentlich in Produktion, Version 1.3.6 (versionCode 170). Ein 14-Tage-Test ist nicht nötig, die App ist schon freigegeben
+- **Google Play:** öffentlich in Produktion, Version 1.3.6 (versionCode 170). Die App liegt im alten Entwicklerkonto (vor dem 13.11.2023), dort gilt keine Pflicht zu 12 Testern über 14 Tage. Kein geschlossener Test, keine Testergruppe. Kennungen bleiben: `com.richardbendler.sportforinstatime` (Android), `com.richardbendler.sportforscreentime` (iOS)
 - **App Store:** Version 1.3.8 ist von Apple freigegeben. Bis 22.12. war sie in keinem Land verfügbar und deshalb unsichtbar. Claude hat sie am 22.12. für alle 175 Länder freigeschaltet. Bis sie in der Suche auftaucht, können ein paar Stunden vergehen
 - **Webseite:** https://sportforscreentime.bendlerstudios.de (Vorstellung, Impressum, Datenschutz, Support)
 - **Apple-Berechtigung Family Controls:** für alle vier Bundle-IDs erteilt, nichts mehr zu beantragen
@@ -23,9 +23,9 @@ Stand: 22.12.2026. Ganz oben stehen die offenen Schritte in der richtigen Reihen
   - Eintragen: `https://sportforscreentime.bendlerstudios.de/datenschutz` → **Speichern**
   - Die alte Adresse unter blankiball.de funktioniert noch, es ist also nicht dringend, aber so ist alles an einer Stelle
 
-- [ ] **3. Claude: Android 1.3.8 bauen und in die Produktion geben**
+- [ ] **3. Claude: Android 1.3.8 bauen, in den internen Test geben; Produktion nach deinem OK**
   - Der erste lokale Build am 22.12. ist an einem Netzwerkfehler in WSL gescheitert (`bad_record_mac`, versionCode 173 verbraucht). Claude hat die TLS-Einstellung jetzt global für Gradle gesetzt und baut neu
-  - Danach Emulator-Durchlauf, dann direkt in die Produktion (dein OK vom 22.12.)
+  - Danach Emulator-Durchlauf, interner Test, dann nach deinem OK in die Produktion
 
 - [ ] **4. Ich: App-Datenschutz bei Apple prüfen** (1 Minute)
   - App Store Connect → Sport for Screen Time → links **App-Datenschutz**. Dort muss stehen: **„Keine Daten erfasst“**. Falls nicht: „Bearbeiten“ → „Nein, wir erfassen keine Daten“ → Speichern → **Veröffentlichen**
@@ -33,7 +33,7 @@ Stand: 22.12.2026. Ganz oben stehen die offenen Schritte in der richtigen Reihen
 - [ ] **5. Claude, mit der nächsten iOS-Version:**
   - Datenschutz- und Support-URL bei Apple auf die neue Webseite umstellen (geht erst mit einer neuen Version, Apple sperrt das Feld bei veröffentlichten Versionen)
   - Die Texte für Fotos und Standort („wird nicht genutzt“) aus `app.json` entfernen. Apple lehnt solche Texte manchmal ab. Bei 1.3.8 ging es gut, deshalb nicht dringend
-  - Kostet einen iOS-Cloud-Build. Am besten zusammen mit der nächsten echten Änderung
+  - Kostet einen iOS-Cloud-Build (15 im Monat für alle drei Apps zusammen). Claude fragt vorher. Am besten zusammen mit der nächsten echten Änderung
 
 ## Auf echten Handys testen (im Emulator nicht möglich)
 
