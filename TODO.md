@@ -11,13 +11,6 @@ Stand: 22.12.2026. Ganz oben stehen die offenen Schritte in der richtigen Reihen
 
 ## Offene Schritte
 
-- [ ] **1. Ich: dem Dienstkonto erlauben, den Store-Eintrag zu ändern** (2 Minuten, vor allem anderen)
-  - Warum: Das Dienstkonto `play-console-releases@play-console-access-504713.iam.gserviceaccount.com` darf Releases hochladen, aber keine Texte und Testerlisten ändern. Der englische Store-Eintrag enthält zurzeit einen deutschen Text, und einen deutschen Eintrag gibt es gar nicht. Die neuen Texte sind fertig
-  - Play Console (https://play.google.com/console) → links unten **Nutzer und Berechtigungen** → in der Liste `play-console-releases@…` anklicken → Tab **App-Berechtigungen** → bei **Sport for Screen Time** (und bei **The One – Trinkspielbar**, gleich mit erledigen) auf den Stift bzw. „Berechtigungen bearbeiten“
-  - Zusätzlich anhaken: **„App-Präsenz im Play Store verwalten“** (heißt manchmal „Store-Eintrag verwalten“) und **„Test-Tracks verwalten und Testerlisten bearbeiten“**
-  - Unten **Anwenden** → oben **Änderungen speichern**
-  - Claude Bescheid sagen. Claude spielt dann die Texte auf Deutsch und Englisch ein (`play_listing.py sport`)
-
 - [ ] **2. Ich: Datenschutz-URL in der Play Console umstellen** (1 Minute)
   - Play Console → Sport for Screen Time → links **Richtlinien und Programme → App-Inhalte** → **Datenschutzerklärung** → „Verwalten“
   - Eintragen: `https://sportforscreentime.bendlerstudios.de/datenschutz` → **Speichern**
@@ -50,7 +43,7 @@ Stand: 22.12.2026. Ganz oben stehen die offenen Schritte in der richtigen Reihen
 - **22.12.2026** Claude: App bei Apple in allen 175 Ländern verfügbar geschaltet (vorher in keinem Land)
 - **22.12.2026** Claude: Webseite https://sportforscreentime.bendlerstudios.de live: Vorstellung mit Store-Knöpfen, Impressum, Datenschutz (deutsch und englisch), Support. Statisch in Apache, `/var/www/sportforscreentime.bendlerstudios.de`, Vhost `15-…`, Zertifikat von Let's Encrypt
 - **22.12.2026** Claude: Store-Angaben und Fragebogen-Antworten in `docs/play-store.md`, Grafiken in `docs/store/`
-- **22.12.2026** Claude: Neue Store-Texte für Google Play (de, en) geschrieben, warten auf Schritt 1
+- **22.12.2026** Claude: Neue Store-Texte für Google Play eingespielt: deutscher Eintrag neu, englischer Eintrag jetzt wirklich auf Englisch, Kontakt-Webseite auf sportforscreentime.bendlerstudios.de. Google prüft die Änderung noch
 
 ## Anleitungen
 
