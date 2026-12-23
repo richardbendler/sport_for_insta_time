@@ -299,15 +299,15 @@ const en = {
     "label.iosScreenTimeChangeApps": "Change selection",
     "label.iosScreenTimeNoApps": "No apps selected yet.",
     "label.iosScreenTimeSelection": "Selected: {{apps}} apps, {{categories}} categories, {{domains}} websites",
-    "label.iosScreenTimeBlocked": "Blocked – work out to earn screen time.",
-    "label.iosScreenTimeUnlocked": "Unlocked – {{minutes}} min left",
+    "label.iosScreenTimeBlocked": "Blocked, work out to earn screen time.",
+    "label.iosScreenTimeUnlocked": "Unlocked, {{minutes}} min left",
     "label.iosScreenTimePickerHeader": "Which apps should be blocked?",
     "label.iosScreenTimePickerFooter": "These apps are blocked as soon as your earned screen time is used up.",
     "label.iosScreenTimeSetupTitle": "Set up app blocking",
     "label.iosScreenTimeSetupBody": "Allow Screen Time access and choose the apps you want to earn with exercise.",
     "label.iosScreenTimeSetupButton": "Set up now",
     "label.iosShieldTitle": "Time to work out",
-    "label.iosShieldSubtitle": "Your screen time is used up. Tap “Start workout” – the notification takes you straight to the app.",
+    "label.iosShieldSubtitle": "Your screen time is used up. Tap “Start workout”, the notification takes you straight to the app.",
     "label.iosShieldPrimary": "Start workout",
     "label.iosShieldSecondary": "Close",
     "label.iosShieldNotificationTitle": "Time to work out!",
@@ -315,7 +315,7 @@ const en = {
     "label.iosScreenTimeUsedUpTitle": "Screen time used up",
     "label.iosScreenTimeUsedUpBody": "Your apps are blocked again. Work out to earn more time.",
     "label.iosScreenTimeCountingTitle": "Screen time is running",
-    "label.iosScreenTimeCountingBody": "This app is now using your earned time – {{minutes}} min left.",
+    "label.iosScreenTimeCountingBody": "This app is now using your earned time, {{minutes}} min left.",
     "label.iosScreenTimeWarningTitle": "5 minutes left",
     "label.iosScreenTimeWarningBody": "Your earned screen time is almost used up.",
     "label.iosWidgetHint":
@@ -410,9 +410,9 @@ const en = {
     "label.dailyFreeTitle": "Daily free time",
     "label.dailyFreeEntry": "Free time",
     "label.dailyFreeSubtitle":
-      "You get {{minutes}} min of screen time for free every day – independent of workouts and credit. It expires at midnight.",
+      "You get {{minutes}} min of screen time for free every day, independent of workouts and credit. It expires at midnight.",
     "label.dailyFreeDescription":
-      "Set how many minutes of screen time you get for free every day (0–{{max}}).",
+      "Set how many minutes of screen time you get for free every day (0 to {{max}}).",
     "label.sickModeSection": "Sick mode",
     "label.sickModeLimitSubtitle": "Sick mode unlocks up to {{minutes}} min per day.",
     "label.sickModeLimitAction": "Adjust limit",
@@ -460,9 +460,9 @@ const en = {
     "label.off": "Off",
     "label.setFactorSuggestTitle": "Adjust user factor?",
     "label.setFactorSuggestBodyEasy":
-      "Your last {{sets}} sets of {{sport}} earned {{earned}} of screen time per set on average – clearly more than your value of {{target}} per set. Make the user factor stricter ({{current}} → {{factor}})?",
+      "Your last {{sets}} sets of {{sport}} earned {{earned}} of screen time per set on average, clearly more than your value of {{target}} per set. Make the user factor stricter ({{current}} → {{factor}})?",
     "label.setFactorSuggestBodyHard":
-      "Your last {{sets}} sets of {{sport}} earned only {{earned}} of screen time per set on average – clearly less than your value of {{target}} per set. Make the user factor more generous ({{current}} → {{factor}})?",
+      "Your last {{sets}} sets of {{sport}} earned only {{earned}} of screen time per set on average, clearly less than your value of {{target}} per set. Make the user factor more generous ({{current}} → {{factor}})?",
     "label.setFactorSuggestApply":
       "Yes, adjust",
     "label.setFactorSuggestLater":
@@ -480,7 +480,7 @@ const en = {
     "label.setTargetAverage":
       "Your average: {{average}} per set (from {{count}} sets).",
     "label.setTargetAverageMissing":
-      "Not enough sets for an average yet – default: {{target}} per set.",
+      "Not enough sets for an average yet, default: {{target}} per set.",
     "label.setTargetCustom":
       "Target: {{target}} per set (custom).",
     "label.setTargetAuto":
@@ -540,7 +540,7 @@ const en = {
     "label.creditStatsMoreSport":
       "A large part came from credits. About {{sets}} sets would replace that time with sport.",
     "label.creditStatsAdjust":
-      "You borrow time often. With {{percent}} % higher user factors, workouts earn more – as an intermediate step.",
+      "You borrow time often. With {{percent}} % higher user factors, workouts earn more, as an intermediate step.",
     "label.creditStatsAdjustAction":
       "Raise user factors by {{percent}} %",
     "label.creditStatsLess":
@@ -678,7 +678,7 @@ const funFacts = [
   },
   {
     id: "funfact-005",
-    text: "Did you know? Consistency beats intensity \u2014 every small step counts.",
+    text: "Did you know? Consistency beats intensity, every small step counts.",
     tag: "general",
   },
   {
@@ -688,7 +688,7 @@ const funFacts = [
   },
   {
     id: "funfact-007",
-    text: "Did you know? Your brain loves movement \u2014 it boosts concentration and focus.",
+    text: "Did you know? Your brain loves movement, it boosts concentration and focus.",
     tag: "general",
   },
   {
@@ -698,7 +698,7 @@ const funFacts = [
   },
   {
     id: "funfact-009",
-    text: "Did you know? Muscles grow during rest \u2014 recovery is part of success.",
+    text: "Did you know? Muscles grow during rest, recovery is part of success.",
     tag: "general",
   },
   {
@@ -708,7 +708,7 @@ const funFacts = [
   },
   {
     id: "funfact-011",
-    text: "Did you know? You don't need motivation to start \u2014 movement creates motivation.",
+    text: "Did you know? You don't need motivation to start, movement creates motivation.",
     tag: "general",
   },
   {
@@ -733,7 +733,7 @@ const funFacts = [
   },
   {
     id: "funfact-016",
-    text: "Did you know? Your body adapts \u2014 no matter what level you start at.",
+    text: "Did you know? Your body adapts, no matter what level you start at.",
     tag: "general",
   },
   {
@@ -748,7 +748,7 @@ const funFacts = [
   },
   {
     id: "funfact-019",
-    text: "Did you know? Movement makes you more resilient \u2014 physically and mentally.",
+    text: "Did you know? Movement makes you more resilient, physically and mentally.",
     tag: "general",
   },
   {
@@ -763,12 +763,12 @@ const funFacts = [
   },
   {
     id: "funfact-022",
-    text: "Did you know? Progress isn't linear \u2014 sticking with it is the key.",
+    text: "Did you know? Progress isn't linear, sticking with it is the key.",
     tag: "general",
   },
   {
     id: "funfact-023",
-    text: "Did you know? Exercise releases happy hormones \u2014 with no side effects.",
+    text: "Did you know? Exercise releases happy hormones, with no side effects.",
     tag: "general",
   },
   {
@@ -778,7 +778,7 @@ const funFacts = [
   },
   {
     id: "funfact-025",
-    text: "Did you know? Your body is made for movement \u2014 not for stillness.",
+    text: "Did you know? Your body is made for movement, not for stillness.",
     tag: "general",
   },
   {
@@ -793,7 +793,7 @@ const funFacts = [
   },
   {
     id: "funfact-028",
-    text: "Did you know? Every step counts \u2014 even the slow one.",
+    text: "Did you know? Every step counts, even the slow one.",
     tag: "general",
   },
   {
@@ -803,12 +803,12 @@ const funFacts = [
   },
   {
     id: "funfact-030",
-    text: "The first entry is always the hardest – and you just got it behind you.",
+    text: "The first entry is always the hardest, and you just got it behind you.",
     tag: "startSport",
   },
   {
     id: "funfact-031",
-    text: "Log your first sport – the rest will follow naturally.",
+    text: "Log your first sport, the rest will follow naturally.",
     tag: "startSport",
   },
   {
@@ -823,7 +823,7 @@ const funFacts = [
   },
   {
     id: "funfact-034",
-    text: "Start your first sport now – in a few minutes you'll already have something to show for it.",
+    text: "Start your first sport now, in a few minutes you'll already have something to show for it.",
     tag: "startSport",
   },
   {
@@ -838,7 +838,7 @@ const funFacts = [
   },
   {
     id: "funfact-037",
-    text: "Custom sports make this your app – give it a try.",
+    text: "Custom sports make this your app, give it a try.",
     tag: "newSport",
   },
   {
@@ -863,7 +863,7 @@ const funFacts = [
   },
   {
     id: "funfact-042",
-    text: "Strength, endurance, mobility – create categories that fit your training plan.",
+    text: "Strength, endurance, mobility: create categories that fit your training plan.",
     tag: "createCategory",
   },
   {
@@ -873,7 +873,7 @@ const funFacts = [
   },
   {
     id: "funfact-044",
-    text: "Categories can be renamed or deleted anytime – feel free to experiment.",
+    text: "Categories can be renamed or deleted anytime, feel free to experiment.",
     tag: "createCategory",
   },
   {
@@ -898,7 +898,7 @@ const funFacts = [
   },
   {
     id: "funfact-049",
-    text: "Check your stats regularly – it keeps motivation high.",
+    text: "Check your stats regularly, it keeps motivation high.",
     tag: "stats",
   },
   {
@@ -923,7 +923,7 @@ const funFacts = [
   },
   {
     id: "funfact-054",
-    text: "Match the difficulty to your current fitness level – it's allowed to grow with you.",
+    text: "Match the difficulty to your current fitness level, it's allowed to grow with you.",
     tag: "difficulty",
   },
   {
@@ -988,7 +988,7 @@ const funFacts = [
   },
   {
     id: "funfact-067",
-    text: "Check which app is eating up the most time right now – and restrict it specifically.",
+    text: "Check which app is eating up the most time right now, and restrict it specifically.",
     tag: "apps",
   },
   {
@@ -1008,7 +1008,7 @@ const funFacts = [
   },
   {
     id: "funfact-071",
-    text: "A quick look at settings is worth it – there's more in there than you think.",
+    text: "A quick look at settings is worth it, there's more in there than you think.",
     tag: "settings",
   },
   {
@@ -1018,7 +1018,7 @@ const funFacts = [
   },
   {
     id: "funfact-073",
-    text: "Make this your app – settings let you do that in seconds.",
+    text: "Make this your app, settings let you do that in seconds.",
     tag: "settings",
   },
   {
@@ -1063,7 +1063,7 @@ const funFacts = [
   },
   {
     id: "funfact-082",
-    text: "Just say your number out loud – the app counts along.",
+    text: "Just say your number out loud, the app counts along.",
     tag: "voice",
   },
   {
@@ -1093,7 +1093,7 @@ const funFacts = [
   },
   {
     id: "funfact-088",
-    text: "Whatever language you prefer – the app adapts.",
+    text: "Whatever language you prefer, the app adapts.",
     tag: "language",
   },
   {
@@ -1123,7 +1123,7 @@ const funFacts = [
   },
   {
     id: "funfact-094",
-    text: "Take a few minutes for the tutorial – it pays off.",
+    text: "Take a few minutes for the tutorial, it pays off.",
     tag: "tutorial",
   },
   {
@@ -1143,7 +1143,7 @@ const funFacts = [
   },
   {
     id: "funfact-098",
-    text: "Compare your history across weeks – patterns start to show.",
+    text: "Compare your history across weeks, patterns start to show.",
     tag: "history",
   },
   {
@@ -1163,7 +1163,7 @@ const funFacts = [
   },
   {
     id: "funfact-102",
-    text: "Log your weight as precisely as possible – it keeps your stats meaningful.",
+    text: "Log your weight as precisely as possible, it keeps your stats meaningful.",
     tag: "logWeight",
   },
   {
@@ -1183,7 +1183,7 @@ const funFacts = [
   },
   {
     id: "funfact-106",
-    text: "Set a small goal for this week – big goals are made of small steps.",
+    text: "Set a small goal for this week, big goals are made of small steps.",
     tag: "challenge",
   },
   {

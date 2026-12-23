@@ -413,7 +413,7 @@ const es = {
     "label.dailyFreeSubtitle":
       "Cada día recibes {{minutes}} min de tiempo de pantalla gratis, sin importar el deporte o el crédito. Caduca a medianoche.",
     "label.dailyFreeDescription":
-      "Define cuántos minutos de tiempo de pantalla recibes gratis cada día (0–{{max}}).",
+      "Define cuántos minutos de tiempo de pantalla recibes gratis cada día (0 a {{max}}).",
     "label.sickModeSection": "Modo enfermedad",
     "label.sickModeLimitSubtitle":
       "El modo enfermedad permite hasta {{minutes}} min al día.",

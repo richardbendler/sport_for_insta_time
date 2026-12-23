@@ -15123,7 +15123,7 @@ const getSpeechLocale = () => {
                 </Text>
               </View>
               <Text style={styles.tipsChevron}>
-                {motivationOpen ? "\u2013" : "+"}
+                {motivationOpen ? "\u2212" : "+"}
               </Text>
             </Pressable>
             {motivationOpen ? (

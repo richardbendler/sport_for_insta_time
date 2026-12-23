@@ -300,15 +300,15 @@ const de = {
     "label.iosScreenTimeChangeApps": "Auswahl ändern",
     "label.iosScreenTimeNoApps": "Noch keine Apps ausgewählt.",
     "label.iosScreenTimeSelection": "Ausgewählt: {{apps}} Apps, {{categories}} Kategorien, {{domains}} Websites",
-    "label.iosScreenTimeBlocked": "Gesperrt – mach Sport, um Bildschirmzeit zu verdienen.",
-    "label.iosScreenTimeUnlocked": "Freigegeben – noch {{minutes}} min",
+    "label.iosScreenTimeBlocked": "Gesperrt, mach Sport, um Bildschirmzeit zu verdienen.",
+    "label.iosScreenTimeUnlocked": "Freigegeben, noch {{minutes}} min",
     "label.iosScreenTimePickerHeader": "Welche Apps sollen gesperrt werden?",
     "label.iosScreenTimePickerFooter": "Die Apps werden gesperrt, sobald deine verdiente Bildschirmzeit aufgebraucht ist.",
     "label.iosScreenTimeSetupTitle": "Apps-Sperre einrichten",
     "label.iosScreenTimeSetupBody": "Erlaube den Bildschirmzeit-Zugriff und wähle die Apps aus, die du dir mit Sport verdienen willst.",
     "label.iosScreenTimeSetupButton": "Jetzt einrichten",
     "label.iosShieldTitle": "Zeit für Sport",
-    "label.iosShieldSubtitle": "Deine Bildschirmzeit ist aufgebraucht. Tippe auf „Sport starten“ – die Mitteilung bringt dich direkt in die App.",
+    "label.iosShieldSubtitle": "Deine Bildschirmzeit ist aufgebraucht. Tippe auf „Sport starten“, die Mitteilung bringt dich direkt in die App.",
     "label.iosShieldPrimary": "Sport starten",
     "label.iosShieldSecondary": "Schließen",
     "label.iosShieldNotificationTitle": "Zeit für Sport!",
@@ -316,7 +316,7 @@ const de = {
     "label.iosScreenTimeUsedUpTitle": "Bildschirmzeit aufgebraucht",
     "label.iosScreenTimeUsedUpBody": "Deine Apps sind wieder gesperrt. Mach Sport, um neue Zeit zu verdienen.",
     "label.iosScreenTimeCountingTitle": "Bildschirmzeit läuft",
-    "label.iosScreenTimeCountingBody": "Diese App kostet jetzt deine verdiente Zeit – noch {{minutes}} Min.",
+    "label.iosScreenTimeCountingBody": "Diese App kostet jetzt deine verdiente Zeit, noch {{minutes}} Min.",
     "label.iosScreenTimeWarningTitle": "Noch 5 Minuten",
     "label.iosScreenTimeWarningBody": "Deine verdiente Bildschirmzeit ist gleich aufgebraucht.",
     "label.iosWidgetHint":
@@ -370,7 +370,7 @@ const de = {
       "Füge etwas Neues hinzu, damit der Tag abwechslungsreich bleibt.",
     "label.motivationCreateCategoryTitle": "Eigene Kategorie anlegen",
     "label.motivationCreateCategoryBody":
-      "Sortiere deine Sportarten in Kategorien wie \"Kraft\" oder \"Ausdauer\" – oder erfinde eigene.",
+      "Sortiere deine Sportarten in Kategorien wie \"Kraft\" oder \"Ausdauer\", oder erfinde eigene.",
     "label.motivationNotInterested": "Kein Interesse",
     "label.motivationWidgetTitle": "Widget hinzufügen",
     "label.motivationWidgetBody":
@@ -413,9 +413,9 @@ const de = {
     "label.dailyFreeTitle": "Tägliche Gratis-Zeit",
     "label.dailyFreeEntry": "Gratis-Zeit",
     "label.dailyFreeSubtitle":
-      "Jeden Tag gibt es {{minutes}} Min. Bildschirmzeit gratis – unabhängig von Sport und Kredit. Sie verfällt um Mitternacht.",
+      "Jeden Tag gibt es {{minutes}} Min. Bildschirmzeit gratis, unabhängig von Sport und Kredit. Sie verfällt um Mitternacht.",
     "label.dailyFreeDescription":
-      "Lege fest, wie viele Minuten Bildschirmzeit du jeden Tag gratis bekommst (0–{{max}}).",
+      "Lege fest, wie viele Minuten Bildschirmzeit du jeden Tag gratis bekommst (0 bis {{max}}).",
     "label.sickModeSection": "Krankheitsmodus",
     "label.sickModeLimitSubtitle":
       "Der Krankheitsmodus erlaubt bis zu {{minutes}} Min. pro Tag.",
@@ -464,9 +464,9 @@ const de = {
     "label.off": "Aus",
     "label.setFactorSuggestTitle": "Zeitfaktor anpassen?",
     "label.setFactorSuggestBodyEasy":
-      "Deine letzten {{sets}} Sätze {{sport}} brachten im Schnitt {{earned}} Bildschirmzeit pro Satz – deutlich mehr als dein Wert von {{target}} pro Satz. Soll der Zeitfaktor strenger werden ({{current}} → {{factor}})?",
+      "Deine letzten {{sets}} Sätze {{sport}} brachten im Schnitt {{earned}} Bildschirmzeit pro Satz, deutlich mehr als dein Wert von {{target}} pro Satz. Soll der Zeitfaktor strenger werden ({{current}} → {{factor}})?",
     "label.setFactorSuggestBodyHard":
-      "Deine letzten {{sets}} Sätze {{sport}} brachten im Schnitt nur {{earned}} Bildschirmzeit pro Satz – deutlich weniger als dein Wert von {{target}} pro Satz. Soll der Zeitfaktor großzügiger werden ({{current}} → {{factor}})?",
+      "Deine letzten {{sets}} Sätze {{sport}} brachten im Schnitt nur {{earned}} Bildschirmzeit pro Satz, deutlich weniger als dein Wert von {{target}} pro Satz. Soll der Zeitfaktor großzügiger werden ({{current}} → {{factor}})?",
     "label.setFactorSuggestApply":
       "Ja, anpassen",
     "label.setFactorSuggestLater":
@@ -484,7 +484,7 @@ const de = {
     "label.setTargetAverage":
       "Dein Durchschnitt: {{average}} pro Satz (aus {{count}} Sätzen).",
     "label.setTargetAverageMissing":
-      "Noch zu wenig Sätze für einen Durchschnitt – Standard: {{target}} pro Satz.",
+      "Noch zu wenig Sätze für einen Durchschnitt, Standard: {{target}} pro Satz.",
     "label.setTargetCustom":
       "Ziel: {{target}} pro Satz (selbst festgelegt).",
     "label.setTargetAuto":
@@ -544,7 +544,7 @@ const de = {
     "label.creditStatsMoreSport":
       "Ein großer Teil kam aus Krediten. Etwa {{sets}} Sätze würden diese Zeit durch Sport ersetzen.",
     "label.creditStatsAdjust":
-      "Du leihst dir oft Zeit. Mit {{percent}} % höheren Zeitfaktoren bringt Sport mehr – als Zwischenschritt.",
+      "Du leihst dir oft Zeit. Mit {{percent}} % höheren Zeitfaktoren bringt Sport mehr, als Zwischenschritt.",
     "label.creditStatsAdjustAction":
       "Zeitfaktoren um {{percent}} % erhöhen",
     "label.creditStatsLess":
@@ -667,7 +667,7 @@ const funFacts = [
   },
   {
     id: "funfact-002",
-    text: "Wusstest du schon? Regelm\u00e4\u00dfiger Sport erh\u00f6ht deine Lebenserwartung \u2013 unabh\u00e4ngig vom Tempo.",
+    text: "Wusstest du schon? Regelm\u00e4\u00dfiger Sport erh\u00f6ht deine Lebenserwartung, unabh\u00e4ngig vom Tempo.",
     tag: "general",
   },
   {
@@ -682,7 +682,7 @@ const funFacts = [
   },
   {
     id: "funfact-005",
-    text: "Wusstest du schon? Konsistenz schl\u00e4gt Intensit\u00e4t \u2013 jeder kleine Schritt z\u00e4hlt.",
+    text: "Wusstest du schon? Konsistenz schl\u00e4gt Intensit\u00e4t, jeder kleine Schritt z\u00e4hlt.",
     tag: "general",
   },
   {
@@ -692,7 +692,7 @@ const funFacts = [
   },
   {
     id: "funfact-007",
-    text: "Wusstest du schon? Dein Gehirn liebt Bewegung \u2013 sie steigert Konzentration und Fokus.",
+    text: "Wusstest du schon? Dein Gehirn liebt Bewegung, sie steigert Konzentration und Fokus.",
     tag: "general",
   },
   {
@@ -702,7 +702,7 @@ const funFacts = [
   },
   {
     id: "funfact-009",
-    text: "Wusstest du schon? Muskeln wachsen in der Pause \u2013 Regeneration ist Teil des Erfolgs.",
+    text: "Wusstest du schon? Muskeln wachsen in der Pause, Regeneration ist Teil des Erfolgs.",
     tag: "general",
   },
   {
@@ -712,7 +712,7 @@ const funFacts = [
   },
   {
     id: "funfact-011",
-    text: "Wusstest du schon? Du musst nicht motiviert sein, um anzufangen \u2013 Bewegung erzeugt Motivation.",
+    text: "Wusstest du schon? Du musst nicht motiviert sein, um anzufangen, Bewegung erzeugt Motivation.",
     tag: "general",
   },
   {
@@ -737,7 +737,7 @@ const funFacts = [
   },
   {
     id: "funfact-016",
-    text: "Wusstest du schon? Dein K\u00f6rper passt sich an \u2013 egal, auf welchem Level du startest.",
+    text: "Wusstest du schon? Dein K\u00f6rper passt sich an, egal, auf welchem Level du startest.",
     tag: "general",
   },
   {
@@ -752,7 +752,7 @@ const funFacts = [
   },
   {
     id: "funfact-019",
-    text: "Wusstest du schon? Bewegung macht dich belastbarer \u2013 k\u00f6rperlich und mental.",
+    text: "Wusstest du schon? Bewegung macht dich belastbarer, k\u00f6rperlich und mental.",
     tag: "general",
   },
   {
@@ -767,12 +767,12 @@ const funFacts = [
   },
   {
     id: "funfact-022",
-    text: "Wusstest du schon? Fortschritt ist nicht linear \u2013 Dranbleiben ist der Schl\u00fcssel.",
+    text: "Wusstest du schon? Fortschritt ist nicht linear, Dranbleiben ist der Schl\u00fcssel.",
     tag: "general",
   },
   {
     id: "funfact-023",
-    text: "Wusstest du schon? Sport setzt Gl\u00fcckshormone frei \u2013 ganz ohne Nebenwirkungen.",
+    text: "Wusstest du schon? Sport setzt Gl\u00fcckshormone frei, ganz ohne Nebenwirkungen.",
     tag: "general",
   },
   {
@@ -782,7 +782,7 @@ const funFacts = [
   },
   {
     id: "funfact-025",
-    text: "Wusstest du schon? Dein K\u00f6rper ist f\u00fcr Bewegung gemacht \u2013 nicht f\u00fcr Stillstand.",
+    text: "Wusstest du schon? Dein K\u00f6rper ist f\u00fcr Bewegung gemacht, nicht f\u00fcr Stillstand.",
     tag: "general",
   },
   {
@@ -797,7 +797,7 @@ const funFacts = [
   },
   {
     id: "funfact-028",
-    text: "Wusstest du schon? Jeder Schritt z\u00e4hlt \u2013 auch der langsame.",
+    text: "Wusstest du schon? Jeder Schritt z\u00e4hlt, auch der langsame.",
     tag: "general",
   },
   {
@@ -807,12 +807,12 @@ const funFacts = [
   },
   {
     id: "funfact-030",
-    text: "Der erste Eintrag ist immer der schwerste – und du hast ihn gerade hinter dir gelassen.",
+    text: "Der erste Eintrag ist immer der schwerste, und du hast ihn gerade hinter dir gelassen.",
     tag: "startSport",
   },
   {
     id: "funfact-031",
-    text: "Trag deine erste Sportart ein – der Rest ergibt sich von selbst.",
+    text: "Trag deine erste Sportart ein, der Rest ergibt sich von selbst.",
     tag: "startSport",
   },
   {
@@ -827,7 +827,7 @@ const funFacts = [
   },
   {
     id: "funfact-034",
-    text: "Starte jetzt deine erste Sportart – in ein paar Minuten hast du schon etwas geschafft.",
+    text: "Starte jetzt deine erste Sportart, in ein paar Minuten hast du schon etwas geschafft.",
     tag: "startSport",
   },
   {
@@ -842,7 +842,7 @@ const funFacts = [
   },
   {
     id: "funfact-037",
-    text: "Eigene Sportarten machen die App zu deiner App – probier's aus.",
+    text: "Eigene Sportarten machen die App zu deiner App, probier's aus.",
     tag: "newSport",
   },
   {
@@ -867,7 +867,7 @@ const funFacts = [
   },
   {
     id: "funfact-042",
-    text: "Kraft, Ausdauer, Beweglichkeit – leg dir Kategorien an, die zu deinem Trainingsplan passen.",
+    text: "Kraft, Ausdauer, Beweglichkeit: leg dir Kategorien an, die zu deinem Trainingsplan passen.",
     tag: "createCategory",
   },
   {
@@ -877,7 +877,7 @@ const funFacts = [
   },
   {
     id: "funfact-044",
-    text: "Kategorien lassen sich jederzeit umbenennen oder löschen – probier ruhig etwas aus.",
+    text: "Kategorien lassen sich jederzeit umbenennen oder löschen, probier ruhig etwas aus.",
     tag: "createCategory",
   },
   {
@@ -887,7 +887,7 @@ const funFacts = [
   },
   {
     id: "funfact-046",
-    text: "Zahlen lügen nicht: Deine Statistik ist der ehrlichste Trainingspartner, den du hast.",
+    text: "Zahlen lügen nicht: Deine Statistik ist die ehrlichste Begleitung für dein Training.",
     tag: "stats",
   },
   {
@@ -902,7 +902,7 @@ const funFacts = [
   },
   {
     id: "funfact-049",
-    text: "Schau dir regelmäßig deine Statistik an – das hält die Motivation hoch.",
+    text: "Schau dir regelmäßig deine Statistik an, das hält die Motivation hoch.",
     tag: "stats",
   },
   {
@@ -927,7 +927,7 @@ const funFacts = [
   },
   {
     id: "funfact-054",
-    text: "Passe den Schwierigkeitsgrad an dein aktuelles Fitnesslevel an – er darf mitwachsen.",
+    text: "Passe den Schwierigkeitsgrad an dein aktuelles Fitnesslevel an, er darf mitwachsen.",
     tag: "difficulty",
   },
   {
@@ -992,7 +992,7 @@ const funFacts = [
   },
   {
     id: "funfact-067",
-    text: "Schau dir an, welche App gerade am meisten Zeit frisst – und schränke gezielt ein.",
+    text: "Schau dir an, welche App gerade am meisten Zeit frisst, und schränke gezielt ein.",
     tag: "apps",
   },
   {
@@ -1012,7 +1012,7 @@ const funFacts = [
   },
   {
     id: "funfact-071",
-    text: "Ein kurzer Blick in die Einstellungen lohnt sich – da steckt mehr drin, als du denkst.",
+    text: "Ein kurzer Blick in die Einstellungen lohnt sich, da steckt mehr drin, als du denkst.",
     tag: "settings",
   },
   {
@@ -1022,7 +1022,7 @@ const funFacts = [
   },
   {
     id: "funfact-073",
-    text: "Mach die App zu deiner App – über die Einstellungen geht das in wenigen Sekunden.",
+    text: "Mach die App zu deiner App, über die Einstellungen geht das in wenigen Sekunden.",
     tag: "settings",
   },
   {
@@ -1067,7 +1067,7 @@ const funFacts = [
   },
   {
     id: "funfact-082",
-    text: "Sag einfach laut deine Zahl – die App zählt mit.",
+    text: "Sag einfach laut deine Zahl, die App zählt mit.",
     tag: "voice",
   },
   {
@@ -1097,7 +1097,7 @@ const funFacts = [
   },
   {
     id: "funfact-088",
-    text: "Egal welche Sprache du bevorzugst – die App passt sich an.",
+    text: "Egal welche Sprache du bevorzugst, die App passt sich an.",
     tag: "language",
   },
   {
@@ -1127,7 +1127,7 @@ const funFacts = [
   },
   {
     id: "funfact-094",
-    text: "Nimm dir ein paar Minuten für das Tutorial – es zahlt sich aus.",
+    text: "Nimm dir ein paar Minuten für das Tutorial, es zahlt sich aus.",
     tag: "tutorial",
   },
   {
@@ -1147,7 +1147,7 @@ const funFacts = [
   },
   {
     id: "funfact-098",
-    text: "Vergleiche deine Historie über Wochen – Muster werden sichtbar.",
+    text: "Vergleiche deine Historie über Wochen, Muster werden sichtbar.",
     tag: "history",
   },
   {
@@ -1167,7 +1167,7 @@ const funFacts = [
   },
   {
     id: "funfact-102",
-    text: "Trage dein Gewicht möglichst genau ein – so bleibt deine Statistik aussagekräftig.",
+    text: "Trage dein Gewicht möglichst genau ein, so bleibt deine Statistik aussagekräftig.",
     tag: "logWeight",
   },
   {
@@ -1187,7 +1187,7 @@ const funFacts = [
   },
   {
     id: "funfact-106",
-    text: "Setz dir ein kleines Ziel für diese Woche – große Ziele bestehen aus kleinen Schritten.",
+    text: "Setz dir ein kleines Ziel für diese Woche, große Ziele bestehen aus kleinen Schritten.",
     tag: "challenge",
   },
   {

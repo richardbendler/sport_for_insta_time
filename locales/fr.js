@@ -299,15 +299,15 @@ const fr = {
     "label.iosScreenTimeChangeApps": "Modifier la sélection",
     "label.iosScreenTimeNoApps": "Aucune app sélectionnée pour l’instant.",
     "label.iosScreenTimeSelection": "Sélection : {{apps}} apps, {{categories}} catégories, {{domains}} sites web",
-    "label.iosScreenTimeBlocked": "Bloqué – fais du sport pour gagner du temps d’écran.",
-    "label.iosScreenTimeUnlocked": "Débloqué – encore {{minutes}} min",
+    "label.iosScreenTimeBlocked": "Bloqué, fais du sport pour gagner du temps d’écran.",
+    "label.iosScreenTimeUnlocked": "Débloqué, encore {{minutes}} min",
     "label.iosScreenTimePickerHeader": "Quelles apps faut-il bloquer ?",
     "label.iosScreenTimePickerFooter": "Ces apps sont bloquées dès que ton temps d’écran gagné est épuisé.",
     "label.iosScreenTimeSetupTitle": "Configurer le blocage des apps",
     "label.iosScreenTimeSetupBody": "Autorise l’accès à Temps d’écran et choisis les apps que tu veux gagner grâce au sport.",
     "label.iosScreenTimeSetupButton": "Configurer maintenant",
     "label.iosShieldTitle": "C’est l’heure du sport",
-    "label.iosShieldSubtitle": "Ton temps d’écran est épuisé. Appuie sur « Commencer le sport » – la notification t’amène directement dans l’app.",
+    "label.iosShieldSubtitle": "Ton temps d’écran est épuisé. Appuie sur « Commencer le sport », la notification t’amène directement dans l’app.",
     "label.iosShieldPrimary": "Commencer le sport",
     "label.iosShieldSecondary": "Fermer",
     "label.iosShieldNotificationTitle": "C’est l’heure du sport !",
@@ -315,7 +315,7 @@ const fr = {
     "label.iosScreenTimeUsedUpTitle": "Temps d’écran épuisé",
     "label.iosScreenTimeUsedUpBody": "Tes apps sont à nouveau bloquées. Fais du sport pour gagner du temps.",
     "label.iosScreenTimeCountingTitle": "Le temps d’écran défile",
-    "label.iosScreenTimeCountingBody": "Cette app utilise maintenant ton temps gagné – encore {{minutes}} min.",
+    "label.iosScreenTimeCountingBody": "Cette app utilise maintenant ton temps gagné, encore {{minutes}} min.",
     "label.iosScreenTimeWarningTitle": "Encore 5 minutes",
     "label.iosScreenTimeWarningBody": "Ton temps d’écran gagné est presque épuisé.",
     "label.iosWidgetHint":
@@ -413,7 +413,7 @@ const fr = {
     "label.dailyFreeSubtitle":
       "Chaque jour, tu reçois {{minutes}} min de temps d’écran gratuites, indépendamment du sport et du crédit. Elles expirent à minuit.",
     "label.dailyFreeDescription":
-      "Définis combien de minutes de temps d’écran tu reçois gratuitement chaque jour (0–{{max}}).",
+      "Définis combien de minutes de temps d’écran tu reçois gratuitement chaque jour (0 à {{max}}).",
     "label.sickModeSection": "Mode maladie",
     "label.sickModeLimitSubtitle":
       "Le mode maladie autorise jusqu'à {{minutes}} min par jour.",
@@ -482,7 +482,7 @@ const fr = {
     "label.setTargetAverage":
       "Ta moyenne : {{average}} par série (sur {{count}} séries).",
     "label.setTargetAverageMissing":
-      "Pas encore assez de séries pour une moyenne – par défaut : {{target}} par série.",
+      "Pas encore assez de séries pour une moyenne, par défaut : {{target}} par série.",
     "label.setTargetCustom":
       "Objectif : {{target}} par série (personnalisé).",
     "label.setTargetAuto":
@@ -542,7 +542,7 @@ const fr = {
     "label.creditStatsMoreSport":
       "Une grande partie venait des crédits. Environ {{sets}} séries remplaceraient ce temps par du sport.",
     "label.creditStatsAdjust":
-      "Tu empruntes souvent du temps. Avec des facteurs utilisateur {{percent}} % plus élevés, le sport rapporte plus – comme étape intermédiaire.",
+      "Tu empruntes souvent du temps. Avec des facteurs utilisateur {{percent}} % plus élevés, le sport rapporte plus, comme étape intermédiaire.",
     "label.creditStatsAdjustAction":
       "Augmenter les facteurs de {{percent}} %",
     "label.creditStatsLess":
@@ -680,7 +680,7 @@ const funFacts = [
   },
   {
     id: "funfact-005",
-    text: "Le savais-tu ? La constance bat l'intensit\u00e9 \u2014 chaque petit pas compte.",
+    text: "Le savais-tu ? La constance bat l'intensit\u00e9, chaque petit pas compte.",
     tag: "general",
   },
   {
@@ -690,7 +690,7 @@ const funFacts = [
   },
   {
     id: "funfact-007",
-    text: "Le savais-tu ? Ton cerveau adore bouger \u2014 cela booste la concentration et le focus.",
+    text: "Le savais-tu ? Ton cerveau adore bouger, cela booste la concentration et le focus.",
     tag: "general",
   },
   {
@@ -700,7 +700,7 @@ const funFacts = [
   },
   {
     id: "funfact-009",
-    text: "Le savais-tu ? Les muscles grandissent pendant la pause \u2014 la r\u00e9cup\u00e9ration fait partie du succ\u00e8s.",
+    text: "Le savais-tu ? Les muscles grandissent pendant la pause, la r\u00e9cup\u00e9ration fait partie du succ\u00e8s.",
     tag: "general",
   },
   {
@@ -710,7 +710,7 @@ const funFacts = [
   },
   {
     id: "funfact-011",
-    text: "Le savais-tu ? Tu n'as pas besoin d'\u00eatre motiv\u00e9 pour commencer \u2014 le mouvement cr\u00e9e la motivation.",
+    text: "Le savais-tu ? Tu n'as pas besoin d'\u00eatre motiv\u00e9 pour commencer, le mouvement cr\u00e9e la motivation.",
     tag: "general",
   },
   {
@@ -750,7 +750,7 @@ const funFacts = [
   },
   {
     id: "funfact-019",
-    text: "Le savais-tu ? Le mouvement te rend plus r\u00e9sistant \u2014 physiquement et mentalement.",
+    text: "Le savais-tu ? Le mouvement te rend plus r\u00e9sistant, physiquement et mentalement.",
     tag: "general",
   },
   {
@@ -765,12 +765,12 @@ const funFacts = [
   },
   {
     id: "funfact-022",
-    text: "Le savais-tu ? Le progr\u00e8s n'est pas lin\u00e9aire \u2014 pers\u00e9v\u00e9rer est la cl\u00e9.",
+    text: "Le savais-tu ? Le progr\u00e8s n'est pas lin\u00e9aire, pers\u00e9v\u00e9rer est la cl\u00e9.",
     tag: "general",
   },
   {
     id: "funfact-023",
-    text: "Le savais-tu ? Le sport lib\u00e8re des hormones du bonheur \u2014 sans effets secondaires.",
+    text: "Le savais-tu ? Le sport lib\u00e8re des hormones du bonheur, sans effets secondaires.",
     tag: "general",
   },
   {
@@ -780,7 +780,7 @@ const funFacts = [
   },
   {
     id: "funfact-025",
-    text: "Le savais-tu ? Ton corps est fait pour bouger \u2014 pas pour l'immobilit\u00e9.",
+    text: "Le savais-tu ? Ton corps est fait pour bouger, pas pour l'immobilit\u00e9.",
     tag: "general",
   },
   {
@@ -795,7 +795,7 @@ const funFacts = [
   },
   {
     id: "funfact-028",
-    text: "Le savais-tu ? Chaque pas compte \u2014 m\u00eame le plus lent.",
+    text: "Le savais-tu ? Chaque pas compte, m\u00eame le plus lent.",
     tag: "general",
   },
   {
