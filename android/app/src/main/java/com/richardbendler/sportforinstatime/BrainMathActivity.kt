@@ -117,7 +117,7 @@ class BrainMathActivity : AppCompatActivity() {
     val task = generateTask()
     expectedAnswer = task.answer
     questionText.text = task.question
-    rangeText.text = getString(R.string.brain_range_label, task.rangeLabel)
+    rangeText.visibility = View.GONE
     answerInput.text?.clear()
     answerInput.requestFocus()
     taskStartedAt = System.currentTimeMillis()
@@ -148,63 +148,25 @@ class BrainMathActivity : AppCompatActivity() {
     }
   }
 
+  // Bewusst einfache Aufgaben: kleines Einmaleins und Plus/Minus bis 50.
+  // Es geht um eine kurze Pause im Kopf, nicht um eine Rechenprüfung.
   private fun generateTask(): Task {
     return when (Random.nextInt(3)) {
-      0 -> generateHundredsTask()
-      1 -> generateThousandsTask()
-      else -> generateTenThousandsTask()
-    }
-  }
-
-  private fun generateHundredsTask(): Task {
-    return when (Random.nextInt(3)) {
       0 -> {
-        val a = Random.nextInt(12, 96)
-        val b = Random.nextInt(7, 89)
-        Task("$a + $b", a + b, getString(R.string.brain_range_hundreds))
+        val a = Random.nextInt(3, 31)
+        val b = Random.nextInt(2, 21)
+        Task("$a + $b", a + b, "")
       }
       1 -> {
-        val a = Random.nextInt(30, 160)
-        val b = Random.nextInt(8, a)
-        Task("$a - $b", a - b, getString(R.string.brain_range_hundreds))
+        val a = Random.nextInt(12, 51)
+        val b = Random.nextInt(2, minOf(21, a))
+        Task("$a - $b", a - b, "")
       }
       else -> {
-        val a = Random.nextInt(4, 13)
-        val b = Random.nextInt(3, 13)
-        Task("$a x $b", a * b, getString(R.string.brain_range_hundreds))
+        val a = Random.nextInt(2, 10)
+        val b = Random.nextInt(2, 6)
+        Task("$a × $b", a * b, "")
       }
-    }
-  }
-
-  private fun generateThousandsTask(): Task {
-    return when (Random.nextInt(3)) {
-      0 -> {
-        val a = Random.nextInt(120, 950)
-        val b = Random.nextInt(80, 900)
-        Task("$a + $b", a + b, getString(R.string.brain_range_thousands))
-      }
-      1 -> {
-        val a = Random.nextInt(300, 1900)
-        val b = Random.nextInt(80, a)
-        Task("$a - $b", a - b, getString(R.string.brain_range_thousands))
-      }
-      else -> {
-        val a = Random.nextInt(18, 99)
-        val b = Random.nextInt(3, 10)
-        Task("$a x $b", a * b, getString(R.string.brain_range_thousands))
-      }
-    }
-  }
-
-  private fun generateTenThousandsTask(): Task {
-    return if (Random.nextBoolean()) {
-      val a = Random.nextInt(1200, 9400)
-      val b = Random.nextInt(700, 8700)
-      Task("$a + $b", a + b, getString(R.string.brain_range_ten_thousands))
-    } else {
-      val a = Random.nextInt(2600, 18000)
-      val b = Random.nextInt(900, a)
-      Task("$a - $b", a - b, getString(R.string.brain_range_ten_thousands))
     }
   }
 
