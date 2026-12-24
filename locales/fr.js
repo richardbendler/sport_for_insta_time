@@ -75,7 +75,7 @@ const fr = {
     "menu.apps": "Modifier les apps restreintes",
     "menu.settings": "Réglages",
     "menu.workout": "Workout",
-    "menu.stats": "Statistiques",
+    "menu.stats": "Historique",
     "menu.language": "Langue",
     "menu.preface": "Écran préface",
     "label.today": "Aujourd'hui",

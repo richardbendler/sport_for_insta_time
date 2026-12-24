@@ -75,7 +75,7 @@ const es = {
     "menu.apps": "Editar apps restringidas",
     "menu.settings": "Ajustes",
     "menu.workout": "Workout",
-    "menu.stats": "Estadísticas",
+    "menu.stats": "Historial",
     "menu.language": "Idioma",
     "menu.preface": "Pantalla previa",
     "label.today": "Hoy",

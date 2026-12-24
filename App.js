@@ -15243,7 +15243,7 @@ const getSpeechLocale = () => {
                       true: "rgba(245, 158, 11, 0.4)",
                       false: "rgba(148, 163, 184, 0.2)",
                     }}
-                    thumbColor={creditSettings.enabled ? COLORS.ember : "#f4f3f4"}
+                    thumbColor={creditSettings.enabled ? COLORS.accent : "#f4f3f4"}
                   />
                 </View>
                 {creditSettings.enabled ? (
@@ -15385,7 +15385,7 @@ const getSpeechLocale = () => {
                           false: "rgba(148, 163, 184, 0.2)",
                         }}
                         thumbColor={
-                          settings.grayscaleRestrictedApps ? COLORS.ember : "#f4f3f4"
+                          settings.grayscaleRestrictedApps ? COLORS.accent : "#f4f3f4"
                         }
                       />
                     </View>
@@ -15597,7 +15597,7 @@ const getSpeechLocale = () => {
                 }}
                 thumbColor={
                   settings.experimentalFeaturesEnabled
-                    ? COLORS.ember
+                    ? COLORS.accent
                     : "#f4f3f4"
                 }
               />
