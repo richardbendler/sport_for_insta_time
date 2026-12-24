@@ -1,5 +1,14 @@
 const de = {
     "app.title": "Sport for Screen Time",
+    "label.deleteAllEntriesHint": "Löscht alle Einträge aus dem Verlauf. Deine Übungen bleiben.",
+    "label.hideDetails": "Schließen",
+    "label.showDetails": "Details",
+    "label.statusSomethingMissing": "⚠ Es fehlt noch etwas",
+    "label.statusAllGood": "✓ Läuft alles",
+    "label.settingsMore": "Mehr",
+    "label.settingsGroupApp": "App",
+    "label.settingsGroupLock": "Sperre",
+    "label.settingsGroupTime": "Zeit",
     "label.next": "Weiter",
     "label.onboardingFinish": "Los geht's",
     "label.onboardingPermissionsBody": "Damit die Sperre funktioniert, braucht die App zwei Freigaben von Android. Es werden keine Daten verschickt.",
@@ -79,7 +88,7 @@ const de = {
     "label.weekScreenTime": "Erarbeitet diese Woche",
     "label.screenTime": "Erarbeitete Zeit",
     "label.earnedTimeToday": "Erarbeitet in 24 Std.",
-    "label.creditEntry": "Kredit",
+    "label.creditEntry": "Geliehen",
     "label.screenTimeTitle": "Bildschirmzeit",
     "label.screenTimeHint": "Summe der erarbeiteten Bildschirmzeit aus den letzten 24h.",
     "label.remaining": "Übrig",
@@ -472,7 +481,7 @@ const de = {
     "label.dailyFreeTitle": "Tägliche Gratis-Zeit",
     "label.dailyFreeEntry": "Gratis-Zeit",
     "label.dailyFreeSubtitle":
-      "Jeden Tag gibt es {{minutes}} Min. Bildschirmzeit gratis, unabhängig von Sport und Kredit. Sie verfällt um Mitternacht.",
+      "Jeden Tag gibt es {{minutes}} Min. Bildschirmzeit gratis, unabhängig von Sport und geliehener Zeit. Sie verfällt um Mitternacht.",
     "label.dailyFreeDescription":
       "Lege fest, wie viele Minuten Bildschirmzeit du jeden Tag gratis bekommst (0 bis {{max}}).",
     "label.sickModeSection": "Krankheitsmodus",
@@ -483,7 +492,7 @@ const de = {
     "label.sickModeLimitDescription":
       "Lege fest, wie viele Minuten der Krankheitsmodus pro Tag freischaltet.",
     "label.sickModeLimitRequired": "Bitte gib vor dem Speichern einen Wert ein.",
-    "label.creditLockTitle": "Kredit-Strafe aktiv",
+    "label.creditLockTitle": "Leih-Sperre aktiv",
     "label.creditLockBody":
       "Bis {{date}} sind die Zeitfaktoren strenger und nicht verstellbar. Danach werden die vorherigen Werte automatisch wiederhergestellt.",
     "label.creditLockNotice":
@@ -569,39 +578,39 @@ const de = {
     "label.progressFactorHintBody":
       "Du bekommst inzwischen im Schnitt {{earned}} pro Satz statt etwa {{target}}. Zeitfaktor strenger machen ({{current}} → {{factor}})?",
     "label.creditSettingsTitle":
-      "Kredit",
+      "Zeit leihen",
     "label.creditEnabled":
-      "Kredite erlauben",
+      "Zeit leihen erlauben",
     "label.creditMinutesPerCredit":
-      "Minuten pro Kredit",
+      "Minuten pro Ausleihe",
     "label.creditMaxPerDay":
-      "Kredite pro Tag",
+      "Ausleihen pro Tag",
     "label.creditUsageSummary":
-      "Letzte 7 Tage: {{count}} Kredite ({{minutes}} Min.). Kredite ändern deine Zeitfaktoren nicht, sie landen nur in der Statistik.",
+      "Letzte 7 Tage: {{count}}× geliehen ({{minutes}} Min.). Geliehene Zeit landet nur in der Statistik.",
     "label.creditGoalTitle":
-      "Wenn du zu oft Kredit brauchst",
+      "Wenn du oft leihst",
     "label.creditGoal_moreSport":
       "Mehr Sport machen",
     "label.creditGoal_moreSport_hint":
       "Die App zeigt dir, wie viele Sätze die geliehene Zeit ersetzen würden.",
     "label.creditGoal_adjustFactors":
-      "Zeitfaktoren angleichen",
+      "Belohnung erhöhen",
     "label.creditGoal_adjustFactors_hint":
-      "Als Zwischenschritt: Sport bringt etwas mehr Bildschirmzeit, damit du weniger leihen musst.",
+      "Sport bringt etwas mehr Zeit, damit du weniger leihen musst.",
     "label.creditGoal_lessScreenTime":
       "Weniger Bildschirmzeit",
     "label.creditGoal_lessScreenTime_hint":
-      "Die App schlägt vor, dein Kredit-Limit Schritt für Schritt zu senken.",
+      "Die App schlägt vor, dein Leih-Limit Schritt für Schritt zu senken.",
     "label.creditStatsTitle":
       "Bildschirmzeit der letzten 7 Tage",
     "label.creditStatsSport":
       "Sport: {{time}}",
     "label.creditStatsCredit":
-      "Kredit: {{time}} ({{count}}×)",
+      "Geliehen: {{time}} ({{count}}×)",
     "label.creditStatsGood":
       "Stark! {{percent}} % deiner Bildschirmzeit hast du dir mit Sport verdient.",
     "label.creditStatsMoreSport":
-      "Ein großer Teil kam aus Krediten. Etwa {{sets}} Sätze würden diese Zeit durch Sport ersetzen.",
+      "Ein großer Teil war geliehen. Etwa {{sets}} Sätze würden diese Zeit durch Sport ersetzen.",
     "label.creditStatsAdjust":
       "Du leihst dir oft Zeit. Mit {{percent}} % höheren Zeitfaktoren bringt Sport mehr, als Zwischenschritt.",
     "label.creditStatsAdjustAction":
@@ -609,7 +618,7 @@ const de = {
     "label.creditStatsLess":
       "Du leihst dir oft Zeit. Versuch, mit etwas weniger Bildschirmzeit auszukommen.",
     "label.creditStatsLessAction":
-      "Kredit-Limit senken",
+      "Leih-Limit senken",
     "label.dockSportShare": "{{percent}} % aus Sport (7 Tage)",
     "label.dockProgressHint": "pro Satz gegenüber den Vorwochen",
     "label.balanceSuggestTitle": "Faktor anpassen?",

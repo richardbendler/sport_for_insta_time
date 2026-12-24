@@ -3877,6 +3877,8 @@ function AppContent() {
   const [isPrefaceSettingsOpen, setIsPrefaceSettingsOpen] = useState(false);
   const [isAppsSettingsOpen, setIsAppsSettingsOpen] = useState(false);
   const [homeEditMode, setHomeEditMode] = useState(false);
+  const [settingsStatusOpen, setSettingsStatusOpen] = useState(false);
+  const [settingsMoreOpen, setSettingsMoreOpen] = useState(false);
   const [onboardingDone, setOnboardingDone] = useState(null);
   const [onboardingStep, setOnboardingStep] = useState(0);
   const [onboardingSportIds, setOnboardingSportIds] = useState([
@@ -11203,6 +11205,9 @@ const getSpeechLocale = () => {
       accessibilityDisclosureAccepted);
   const appTitle = t("app.title");
   const showOnboarding = hasLoaded && onboardingDone === false;
+  const settingsAllGood = isAndroid
+    ? !accessibilityMissing && !usageAccessMissing && !serviceIssue
+    : !(iosScreenTimeEnabled && iosScreenTimeSetupNeeded);
 
   const activeFunFact = activeFunFactId
     ? funFacts.find((fact) => fact.id === activeFunFactId) || null
@@ -12946,16 +12951,6 @@ const getSpeechLocale = () => {
     }
     return (
       <SafeAreaView style={styles.container}>
-        <Pressable
-          style={styles.deleteAllButton}
-          onPress={() =>
-            confirmAction(t("label.confirmDeleteAllGlobal"), clearAllStats)
-          }
-        >
-          <Text style={styles.deleteAllText}>
-            {t("label.deleteAllEntriesGlobal")}
-          </Text>
-        </Pressable>
         <ScrollView ref={scrollViewRef} contentContainerStyle={styles.scrollContent}>
           <View style={styles.headerRow}>
             <View style={styles.headerTitleBlock}>
@@ -15075,119 +15070,109 @@ const getSpeechLocale = () => {
           </View>
           {renderMainNav("settings")}
           <Pressable
-            style={[styles.feedbackButton, styles.feedbackButtonBelowNav]}
-            onPress={openFeedbackEmail}
+            style={[
+              styles.statusLine,
+              settingsAllGood ? styles.statusLineOk : styles.statusLineWarn,
+            ]}
+            onPress={() => setSettingsStatusOpen((prev) => !prev)}
           >
-            <Text style={styles.feedbackButtonText}>
-              {t("label.sendFeedback")}
+            <Text style={styles.statusLineText}>
+              {settingsAllGood
+                ? t("label.statusAllGood")
+                : t("label.statusSomethingMissing")}
+            </Text>
+            <Text style={styles.statusLineLink}>
+              {settingsStatusOpen ? t("label.hideDetails") : t("label.showDetails")}
             </Text>
           </Pressable>
-          <Text style={styles.settingsSectionTitle}>{t("menu.language")}</Text>
-            <View style={styles.infoCard} ref={tutorialSettingsCardRef}>
-              <View style={styles.languageWrap}>
-                {showLanguageMenu ? (
-                  <View style={styles.languageMenu}>
-                  <Text style={styles.languageTitle}>{t("menu.language")}</Text>
-                  {["de", "en", "es", "fr"].map((code) => {
-                    const isActive = code === language;
-                    return (
-                      <Pressable
-                        key={code}
-                        style={[
-                          styles.languageOption,
-                          isActive && styles.languageOptionActive,
-                        ]}
-                        onPress={() => setAppLanguage(code)}
-                      >
-                        <Text
-                          style={[
-                            styles.languageOptionText,
-                            isActive && styles.languageOptionTextActive,
-                          ]}
-                        >
-                          {t(`language.${code}`)}
-                        </Text>
-                      </Pressable>
-                    );
-                  })}
-                </View>
-              ) : null}
-              <Pressable
-                style={styles.languageButton}
-                onPress={() => setShowLanguageMenu((prev) => !prev)}
-              >
-                <Text style={styles.languageButtonText}>
-                  {t("label.changeLanguage")}
+          {settingsStatusOpen ? (
+            <>
+          <View style={styles.infoCard}>
+            {isAndroid ? (
+              <>
+                <Text style={styles.helperText}>
+                  {t("label.accessibilityTitle")}:{" "}
+                  {accessibilityMissing
+                    ? t("label.accessibilityMissing")
+                    : t("label.accessibilityActive")}
                 </Text>
-              </Pressable>
-            </View>
-          </View>
-          {isAndroid || iosScreenTimeEnabled ? (
-            <>
-              <View style={styles.settingsDivider} />
-              <Text style={styles.settingsSectionTitle}>{t("label.apps")}</Text>
-              <View style={styles.infoCard}>
-                <Pressable
-                  ref={tutorialAppsButtonRef}
-                  style={styles.secondaryButton}
-                  onPress={openAppsSettings}
-                >
-                  <Text style={styles.secondaryButtonText}>
-                    {t("label.openApps")}
+                <Text style={styles.helperText}>
+                  {t("label.usageAccessTitle")}:{" "}
+                  {usageAccessMissing
+                    ? t("label.usageAccessMissing")
+                    : t("label.usageAccessActive")}
+                </Text>
+                <Text style={styles.helperText}>
+                  {t("label.batteryOptimizationTitle")}:{" "}
+                  {batteryOptimizationMissing
+                    ? t("label.batteryOptimizationMissing")
+                    : t("label.batteryOptimizationActive")}
+                </Text>
+                {serviceHealth && (serviceHealth.bound || serviceIssue) ? (
+                  <Text style={styles.helperText}>
+                    {t("label.serviceStatusTitle")}:{" "}
+                    {serviceIssue
+                      ? t(SERVICE_ISSUE_TEXT_KEYS[serviceIssue])
+                      : t("label.serviceStatusOk")}
                   </Text>
-                </Pressable>
-                {isAndroid ? (
-                  <>
-                    <View style={styles.settingsSwitchRow}>
-                      <Text style={styles.settingsSwitchLabel}>
-                        {t("label.grayscaleRestrictedApps")}
-                      </Text>
-                      <Switch
-                        value={!!settings.grayscaleRestrictedApps}
-                        onValueChange={toggleGrayscaleRestrictedApps}
-                        trackColor={{
-                          true: "rgba(245, 158, 11, 0.4)",
-                          false: "rgba(148, 163, 184, 0.2)",
-                        }}
-                        thumbColor={
-                          settings.grayscaleRestrictedApps ? COLORS.ember : "#f4f3f4"
-                        }
-                      />
-                    </View>
-                    <Text style={styles.helperText}>
-                      {t("label.grayscaleRestrictedAppsHint")}
-                    </Text>
-                  </>
                 ) : null}
-              </View>
-            </>
-          ) : null}
-          {isAndroid ? (
-            <>
-            <View style={styles.settingsDivider} />
-            <Text style={styles.settingsSectionTitle}>
-              {t("label.widgets")}
-            </Text>
-            <View style={styles.infoCard}>
-              <Text style={styles.helperText}>{t("label.widgetOverall")}</Text>
-              <Pressable
-                style={[styles.secondaryButton, styles.widgetButton]}
-                onPress={() =>
-                  requestWidgetPin("overall", t("label.todayScreenTime"))
-                }
-              >
-                <View style={styles.widgetButtonContent}>
-                  <WidgetGlyph color={COLORS.text} />
-                  <Text
-                    style={[styles.secondaryButtonText, styles.widgetButtonText]}
+                {accessibilityMissing ? (
+                  <Pressable
+                    ref={tutorialAccessibilityPermissionRef}
+                    style={styles.permissionActionButton}
+                    onPress={requestAccessibilityAccess}
                   >
-                    {t("label.widgetOverall")}
-                  </Text>
-                </View>
-              </Pressable>
-            </View>
+                    <Text style={styles.permissionActionButtonText}>
+                      {t("label.accessibilityDisclosureConfirm")}
+                    </Text>
+                  </Pressable>
+                ) : null}
+                {usageAccessMissing ? (
+                  <Pressable
+                    ref={tutorialUsagePermissionRef}
+                    style={styles.permissionActionButton}
+                    onPress={openUsageAccessSettings}
+                  >
+                    <Text style={styles.permissionActionButtonText}>
+                      {t("label.openUsageAccess")}
+                    </Text>
+                  </Pressable>
+                ) : null}
+                {batteryOptimizationMissing ? (
+                  <Pressable
+                    style={styles.permissionActionButton}
+                    onPress={openBatteryOptimizationSettings}
+                  >
+                    <Text style={styles.permissionActionButtonText}>
+                      {t("label.openBatteryOptimization")}
+                    </Text>
+                  </Pressable>
+                ) : null}
+                <Text style={styles.helperText}>
+                  {t("label.batteryOptimizationHint")}
+                </Text>
+              </>
+            ) : (
+              <>
+                <Text style={styles.helperText}>
+                  {t("label.notificationsTitle")}: {notificationStatusText}
+                </Text>
+                {showNotificationAction ? (
+                  <Pressable
+                    style={styles.secondaryButton}
+                    onPress={openNotificationSettings}
+                  >
+                    <Text style={styles.secondaryButtonText}>
+                      {t("label.notificationsButton")}
+                    </Text>
+                  </Pressable>
+                ) : null}
+              </>
+            )}
+          </View>
             </>
           ) : null}
+          <Text style={styles.settingsGroupTitle}>{t("label.settingsGroupTime")}</Text>
           {screenTimeFeaturesEnabled && InstaControl?.setDailyFreeMinutes ? (
             <>
               <View style={styles.settingsDivider} />
@@ -15342,6 +15327,47 @@ const getSpeechLocale = () => {
               </View>
             </>
           ) : null}
+          <Text style={styles.settingsGroupTitle}>{t("label.settingsGroupLock")}</Text>
+          {isAndroid || iosScreenTimeEnabled ? (
+            <>
+              <View style={styles.settingsDivider} />
+              <Text style={styles.settingsSectionTitle}>{t("label.apps")}</Text>
+              <View style={styles.infoCard}>
+                <Pressable
+                  ref={tutorialAppsButtonRef}
+                  style={styles.secondaryButton}
+                  onPress={openAppsSettings}
+                >
+                  <Text style={styles.secondaryButtonText}>
+                    {t("label.openApps")}
+                  </Text>
+                </Pressable>
+                {isAndroid ? (
+                  <>
+                    <View style={styles.settingsSwitchRow}>
+                      <Text style={styles.settingsSwitchLabel}>
+                        {t("label.grayscaleRestrictedApps")}
+                      </Text>
+                      <Switch
+                        value={!!settings.grayscaleRestrictedApps}
+                        onValueChange={toggleGrayscaleRestrictedApps}
+                        trackColor={{
+                          true: "rgba(245, 158, 11, 0.4)",
+                          false: "rgba(148, 163, 184, 0.2)",
+                        }}
+                        thumbColor={
+                          settings.grayscaleRestrictedApps ? COLORS.ember : "#f4f3f4"
+                        }
+                      />
+                    </View>
+                    <Text style={styles.helperText}>
+                      {t("label.grayscaleRestrictedAppsHint")}
+                    </Text>
+                  </>
+                ) : null}
+              </View>
+            </>
+          ) : null}
           {screenTimeFeaturesEnabled && isAndroid ? (
             <>
               <View style={styles.settingsDivider} />
@@ -15386,6 +15412,47 @@ const getSpeechLocale = () => {
               </View>
             </>
           ) : null}
+          <Text style={styles.settingsGroupTitle}>{t("label.settingsGroupApp")}</Text>
+          <Text style={styles.settingsSectionTitle}>{t("menu.language")}</Text>
+            <View style={styles.infoCard} ref={tutorialSettingsCardRef}>
+              <View style={styles.languageWrap}>
+                {showLanguageMenu ? (
+                  <View style={styles.languageMenu}>
+                  <Text style={styles.languageTitle}>{t("menu.language")}</Text>
+                  {["de", "en", "es", "fr"].map((code) => {
+                    const isActive = code === language;
+                    return (
+                      <Pressable
+                        key={code}
+                        style={[
+                          styles.languageOption,
+                          isActive && styles.languageOptionActive,
+                        ]}
+                        onPress={() => setAppLanguage(code)}
+                      >
+                        <Text
+                          style={[
+                            styles.languageOptionText,
+                            isActive && styles.languageOptionTextActive,
+                          ]}
+                        >
+                          {t(`language.${code}`)}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              ) : null}
+              <Pressable
+                style={styles.languageButton}
+                onPress={() => setShowLanguageMenu((prev) => !prev)}
+              >
+                <Text style={styles.languageButtonText}>
+                  {t("label.changeLanguage")}
+                </Text>
+              </Pressable>
+            </View>
+          </View>
           <View style={styles.settingsDivider} />
           <Text style={styles.settingsSectionTitle}>
             {t("label.notificationsTitle")}
@@ -15408,93 +15475,50 @@ const getSpeechLocale = () => {
                 </Pressable>
               ) : null}
           </View>
-          <View style={styles.settingsDivider} />
-          <Text style={styles.settingsSectionTitle}>
-            {t("label.permissions")}
-          </Text>
-          <View style={styles.infoCard}>
-            {isAndroid ? (
-              <>
-                <Text style={styles.helperText}>
-                  {t("label.accessibilityTitle")}:{" "}
-                  {accessibilityMissing
-                    ? t("label.accessibilityMissing")
-                    : t("label.accessibilityActive")}
-                </Text>
-                <Text style={styles.helperText}>
-                  {t("label.usageAccessTitle")}:{" "}
-                  {usageAccessMissing
-                    ? t("label.usageAccessMissing")
-                    : t("label.usageAccessActive")}
-                </Text>
-                <Text style={styles.helperText}>
-                  {t("label.batteryOptimizationTitle")}:{" "}
-                  {batteryOptimizationMissing
-                    ? t("label.batteryOptimizationMissing")
-                    : t("label.batteryOptimizationActive")}
-                </Text>
-                {serviceHealth && (serviceHealth.bound || serviceIssue) ? (
-                  <Text style={styles.helperText}>
-                    {t("label.serviceStatusTitle")}:{" "}
-                    {serviceIssue
-                      ? t(SERVICE_ISSUE_TEXT_KEYS[serviceIssue])
-                      : t("label.serviceStatusOk")}
+          {isAndroid ? (
+            <>
+            <View style={styles.settingsDivider} />
+            <Text style={styles.settingsSectionTitle}>
+              {t("label.widgets")}
+            </Text>
+            <View style={styles.infoCard}>
+              <Text style={styles.helperText}>{t("label.widgetOverall")}</Text>
+              <Pressable
+                style={[styles.secondaryButton, styles.widgetButton]}
+                onPress={() =>
+                  requestWidgetPin("overall", t("label.todayScreenTime"))
+                }
+              >
+                <View style={styles.widgetButtonContent}>
+                  <WidgetGlyph color={COLORS.text} />
+                  <Text
+                    style={[styles.secondaryButtonText, styles.widgetButtonText]}
+                  >
+                    {t("label.widgetOverall")}
                   </Text>
-                ) : null}
-                {accessibilityMissing ? (
-                  <Pressable
-                    ref={tutorialAccessibilityPermissionRef}
-                    style={styles.permissionActionButton}
-                    onPress={requestAccessibilityAccess}
-                  >
-                    <Text style={styles.permissionActionButtonText}>
-                      {t("label.accessibilityDisclosureConfirm")}
-                    </Text>
-                  </Pressable>
-                ) : null}
-                {usageAccessMissing ? (
-                  <Pressable
-                    ref={tutorialUsagePermissionRef}
-                    style={styles.permissionActionButton}
-                    onPress={openUsageAccessSettings}
-                  >
-                    <Text style={styles.permissionActionButtonText}>
-                      {t("label.openUsageAccess")}
-                    </Text>
-                  </Pressable>
-                ) : null}
-                {batteryOptimizationMissing ? (
-                  <Pressable
-                    style={styles.permissionActionButton}
-                    onPress={openBatteryOptimizationSettings}
-                  >
-                    <Text style={styles.permissionActionButtonText}>
-                      {t("label.openBatteryOptimization")}
-                    </Text>
-                  </Pressable>
-                ) : null}
-                <Text style={styles.helperText}>
-                  {t("label.batteryOptimizationHint")}
-                </Text>
-              </>
-            ) : (
-              <>
-                <Text style={styles.helperText}>
-                  {t("label.notificationsTitle")}: {notificationStatusText}
-                </Text>
-                {showNotificationAction ? (
-                  <Pressable
-                    style={styles.secondaryButton}
-                    onPress={openNotificationSettings}
-                  >
-                    <Text style={styles.secondaryButtonText}>
-                      {t("label.notificationsButton")}
-                    </Text>
-                  </Pressable>
-                ) : null}
-              </>
-            )}
-          </View>
+                </View>
+              </Pressable>
+            </View>
+            </>
+          ) : null}
+          <Pressable
+            style={[styles.feedbackButton, styles.feedbackButtonBelowNav]}
+            onPress={openFeedbackEmail}
+          >
+            <Text style={styles.feedbackButtonText}>
+              {t("label.sendFeedback")}
+            </Text>
+          </Pressable>
+          <Pressable
+            style={styles.moreToggle}
+            onPress={() => setSettingsMoreOpen((prev) => !prev)}
+          >
+            <Text style={styles.moreToggleText}>
+              {t("label.settingsMore")} {settingsMoreOpen ? "−" : "+"}
+            </Text>
+          </Pressable>
+          {settingsMoreOpen ? (
+            <>
             <View style={styles.settingsDivider} />
           <Text style={styles.settingsSectionTitle}>
             {t("label.sectionData")}
@@ -15510,23 +15534,19 @@ const getSpeechLocale = () => {
               <Text style={styles.deleteAllText}>{t("label.resetData")}</Text>
             </Pressable>
           </View>
-          {screenTimeFeaturesEnabled ? (
-            <>
-              <View style={styles.settingsDivider} />
-              <Text style={styles.settingsSectionTitle}>
-                {t("label.statusOverview")}
+          <View style={styles.infoCard}>
+            <Text style={styles.helperText}>{t("label.deleteAllEntriesHint")}</Text>
+            <Pressable
+              style={styles.resetDataButton}
+              onPress={() =>
+                confirmAction(t("label.confirmDeleteAllGlobal"), clearAllStats)
+              }
+            >
+              <Text style={styles.deleteAllText}>
+                {t("label.deleteAllEntriesGlobal")}
               </Text>
-              <View style={styles.infoCard}>
-                <Text style={styles.cardTitle}>{t("label.availableToday")}</Text>
-                <Text style={styles.cardValue}>
-                  {Math.floor(remainingTodaySeconds / 60)} min
-                </Text>
-                <Text style={styles.cardMeta}>
-                  {t("label.used")}: {Math.floor(rollingUsedSeconds24h / 60)} min
-                </Text>
-              </View>
-            </>
-          ) : null}
+            </Pressable>
+          </View>
           <View style={styles.settingsDivider} />
           <Text style={styles.settingsSectionTitle}>
             {t("label.experimentalFeaturesTitle")}
@@ -15554,6 +15574,8 @@ const getSpeechLocale = () => {
               />
             </View>
           </View>
+            </>
+          ) : null}
         </ScrollView>
       </SafeAreaView>
     );
@@ -16434,6 +16456,51 @@ const styles = StyleSheet.create({
     marginLeft: -3,
     marginTop: -3,
     backgroundColor: COLORS.muted,
+  },
+  settingsGroupTitle: {
+    color: COLORS.text,
+    fontSize: 20,
+    fontWeight: "800",
+    marginTop: 26,
+    marginBottom: 2,
+  },
+  statusLine: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    borderRadius: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    marginBottom: 8,
+    borderWidth: 1,
+  },
+  statusLineOk: {
+    backgroundColor: "rgba(34, 197, 94, 0.1)",
+    borderColor: "rgba(34, 197, 94, 0.35)",
+  },
+  statusLineWarn: {
+    backgroundColor: "rgba(242, 165, 22, 0.1)",
+    borderColor: "rgba(242, 165, 22, 0.45)",
+  },
+  statusLineText: {
+    color: COLORS.text,
+    fontWeight: "700",
+    flexShrink: 1,
+  },
+  statusLineLink: {
+    color: COLORS.accent,
+    fontWeight: "700",
+    marginLeft: 12,
+  },
+  moreToggle: {
+    marginTop: 28,
+    paddingVertical: 12,
+    alignItems: "center",
+  },
+  moreToggleText: {
+    color: COLORS.muted,
+    fontWeight: "700",
+    fontSize: 15,
   },
   settingsSectionTitle: {
     color: COLORS.muted,
@@ -18542,6 +18609,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.accent,
     paddingVertical: 10,
     paddingHorizontal: 16,
+    marginTop: 6,
     borderRadius: 999,
     alignItems: "center",
   },
