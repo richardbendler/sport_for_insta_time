@@ -12,8 +12,8 @@
   <string name="widget_today_label">Hoy</string>
   <string name="widget_screen_time_label">Tiempo de pantalla</string>
   <string name="blocker_title">Se acabó el tiempo</string>
-  <string name="blocker_subtitle">Haz deporte y gana minutos extra.</string>
-  <string name="blocker_open_app">Empezar deporte</string>
+  <string name="blocker_subtitle">Haz unos ejercicios y gana minutos nuevos.</string>
+  <string name="blocker_open_app">Hacer deporte ahora</string>
   <string name="blocker_back">Atrás</string>
   <string name="preface_title">Tiempo restante</string>
   <string name="preface_remaining_label">Restante:</string>
@@ -31,7 +31,7 @@
   <string name="preface_credit_locked">Hoy ya usaste todos los créditos (%1$d de %2$d). Mañana habrá nuevos.</string>
   <string name="blocker_brain_title">Deporte mental</string>
   <string name="blocker_brain_label">Resuelve calculos mentales rapidos. Cuanto mas rapido, mas segundos extra ganas.</string>
-  <string name="blocker_brain_button">Empezar deporte mental</string>
+  <string name="blocker_brain_button">Cálculo mental</string>
   <string name="blocker_brain_status">Hoy quedan hasta %1$d minutos disponibles.</string>
   <string name="blocker_brain_limit_reached">Limite diario alcanzado: maximo 30 minutos por deporte mental.</string>
   <string name="brain_title">Deporte mental</string>
@@ -68,4 +68,6 @@
   <string name="blocker_success_credit_title">Crédito activado</string>
   <string name="blocker_success_sick_title">Modo enfermedad activado</string>
   <string name="blocker_success_continue">Seguir a la app</string>
+  <string name="blocker_more_options">Otras opciones</string>
+  <string name="blocker_fewer_options">Mostrar menos</string>
 </resources>

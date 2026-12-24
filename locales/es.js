@@ -1,5 +1,6 @@
 const es = {
     "app.title": "Deporte por tiempo de pantalla",
+    "label.blockerSportHint": "10 × {{sport}} = {{time}}",
     "label.deleteAllEntriesHint": "Borra todas las entradas del historial. Tus ejercicios se quedan.",
     "label.hideDetails": "Cerrar",
     "label.showDetails": "Detalles",

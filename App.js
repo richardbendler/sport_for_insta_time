@@ -3877,6 +3877,7 @@ function AppContent() {
   const [isPrefaceSettingsOpen, setIsPrefaceSettingsOpen] = useState(false);
   const [isAppsSettingsOpen, setIsAppsSettingsOpen] = useState(false);
   const [homeEditMode, setHomeEditMode] = useState(false);
+  const lastBlockerHintRef = useRef(null);
   const [settingsStatusOpen, setSettingsStatusOpen] = useState(false);
   const [settingsMoreOpen, setSettingsMoreOpen] = useState(false);
   const [onboardingDone, setOnboardingDone] = useState(null);
@@ -10165,6 +10166,34 @@ const getSpeechLocale = () => {
     [logs, sports]
   );
   const totalRemainingSeconds = usageState.remainingSeconds || 0;
+  useEffect(() => {
+    if (!isAndroid || !InstaControl?.setBlockerHint || !hasLoaded) {
+      return;
+    }
+    const candidates = activeSports.filter(
+      (sport) => sport.type === "reps" && !sport.weightExercise
+    );
+    let best = candidates[0] || null;
+    let bestTs = 0;
+    candidates.forEach((sport) => {
+      const ts = sportLastUsageMap.get(sport.id) || 0;
+      if (ts > bestTs) {
+        best = sport;
+        bestTs = ts;
+      }
+    });
+    const hint = best
+      ? t("label.blockerSportHint", {
+          sport: getSportLabel(best),
+          time: formatScreenTime(screenSecondsForEntry(best, { reps: 10 })),
+        })
+      : "";
+    if (lastBlockerHintRef.current === hint) {
+      return;
+    }
+    lastBlockerHintRef.current = hint;
+    InstaControl.setBlockerHint(hint);
+  });
   const streakDays = useMemo(() => {
     const activeDays = new Set();
     Object.entries(stats || {}).forEach(([sportId, sportStats]) => {

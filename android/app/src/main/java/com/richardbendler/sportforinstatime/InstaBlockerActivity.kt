@@ -86,6 +86,22 @@ class InstaBlockerActivity : AppCompatActivity() {
     sickButton = findViewById(R.id.blocker_sick_button)
     sickStatus = findViewById(R.id.blocker_sick_status)
     sickButton.setOnClickListener { showSickQuestionDialog() }
+    val moreToggle = findViewById<TextView>(R.id.blocker_more_toggle)
+    val moreContainer = findViewById<View>(R.id.blocker_more_container)
+    moreToggle.setOnClickListener {
+      val open = moreContainer.visibility != View.VISIBLE
+      moreContainer.visibility = if (open) View.VISIBLE else View.GONE
+      moreToggle.text = getString(
+        if (open) R.string.blocker_fewer_options else R.string.blocker_more_options
+      )
+    }
+    val sportHint = findViewById<TextView>(R.id.blocker_sport_hint)
+    val hintText = getSharedPreferences("insta_control", MODE_PRIVATE)
+      .getString("blocker_sport_hint", null)
+    if (!hintText.isNullOrBlank()) {
+      sportHint.text = hintText
+      sportHint.visibility = View.VISIBLE
+    }
     updateBrainSection()
     updateCreditSection(true)
     updateSickSection()
@@ -383,6 +399,9 @@ class InstaBlockerActivity : AppCompatActivity() {
     creditSection.visibility = View.GONE
     sickSection.visibility = View.GONE
     sickStatus.visibility = View.GONE
+    findViewById<View>(R.id.blocker_more_toggle).visibility = View.GONE
+    findViewById<View>(R.id.blocker_more_container).visibility = View.GONE
+    findViewById<View>(R.id.blocker_button).visibility = View.GONE
     successContent.visibility = View.VISIBLE
   }
 

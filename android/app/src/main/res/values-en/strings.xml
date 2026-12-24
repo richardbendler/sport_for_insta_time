@@ -11,8 +11,8 @@
   <string name="widget_today_label">Today</string>
   <string name="widget_screen_time_label">Screen Time</string>
   <string name="blocker_title">Time is up</string>
-  <string name="blocker_subtitle">Move a bit to earn more minutes.</string>
-  <string name="blocker_open_app">Start a quick workout</string>
+  <string name="blocker_subtitle">Do a few exercises to earn new minutes.</string>
+  <string name="blocker_open_app">Do sport now</string>
   <string name="blocker_back">Back</string>
   <string name="preface_title">Time remaining</string>
   <string name="preface_remaining_label">Remaining:</string>
@@ -30,7 +30,7 @@
   <string name="preface_credit_locked">All credits for today are used (%1$d of %2$d). New ones tomorrow.</string>
   <string name="blocker_brain_title">Brain sport</string>
   <string name="blocker_brain_label">Solve quick mental arithmetic. Faster answers earn a few more extra seconds.</string>
-  <string name="blocker_brain_button">Start brain sport</string>
+  <string name="blocker_brain_button">Mental math</string>
   <string name="blocker_brain_status">Up to %1$d minutes still available today.</string>
   <string name="blocker_brain_limit_reached">Daily limit reached: max 30 minutes from brain sport.</string>
   <string name="brain_title">Brain sport</string>
@@ -67,4 +67,6 @@
   <string name="blocker_success_credit_title">Credit activated</string>
   <string name="blocker_success_sick_title">Sick mode activated</string>
   <string name="blocker_success_continue">Continue to app</string>
+  <string name="blocker_more_options">Other options</string>
+  <string name="blocker_fewer_options">Show less</string>
 </resources>

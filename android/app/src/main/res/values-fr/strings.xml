@@ -11,9 +11,9 @@
   <string name="widget_sport_title">Sport</string>
   <string name="widget_today_label">Aujourd&#x2019;hui</string>
   <string name="widget_screen_time_label">Temps d&#x2019;&#x00E9;cran</string>
-  <string name="blocker_title">Le temps est &#x00E9;coul&#x00E9;</string>
-  <string name="blocker_subtitle">Bougez un peu pour gagner plus de minutes.</string>
-  <string name="blocker_open_app">D&#x00E9;marrer le sport</string>
+  <string name="blocker_title">Le temps est écoulé</string>
+  <string name="blocker_subtitle">Fais quelques exercices pour gagner de nouvelles minutes.</string>
+  <string name="blocker_open_app">Faire du sport</string>
   <string name="blocker_back">Retour</string>
   <string name="preface_title">Temps restant</string>
   <string name="preface_remaining_label">Restant :</string>
@@ -31,7 +31,7 @@
   <string name="preface_credit_locked">Tous les cr&#x00E9;dits du jour sont utilis&#x00E9;s (%1$d sur %2$d). De nouveaux demain.</string>
   <string name="blocker_brain_title">Sport mental</string>
   <string name="blocker_brain_label">R&#x00E9;sous des calculs mentaux rapides. Plus tu vas vite, plus tu gagnes quelques secondes.</string>
-  <string name="blocker_brain_button">D&#x00E9;marrer le sport mental</string>
+  <string name="blocker_brain_button">Calcul mental</string>
   <string name="blocker_brain_status">Encore jusqu&#x2019;&#x00E0; %1$d minutes disponibles aujourd&#x2019;hui.</string>
   <string name="blocker_brain_limit_reached">Limite quotidienne atteinte : maximum 30 minutes via le sport mental.</string>
   <string name="brain_title">Sport mental</string>
@@ -68,4 +68,6 @@
   <string name="blocker_success_credit_title">Cr&#x00E9;dit activ&#x00E9;</string>
   <string name="blocker_success_sick_title">Mode maladie activ&#x00E9;</string>
   <string name="blocker_success_continue">Continuer vers l&#x2019;app</string>
+  <string name="blocker_more_options">Autres options</string>
+  <string name="blocker_fewer_options">Afficher moins</string>
 </resources>

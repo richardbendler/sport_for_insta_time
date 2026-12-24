@@ -79,6 +79,14 @@ class InstaControlModule(private val reactContext: ReactApplicationContext) :
   }
 
   @ReactMethod
+  fun setBlockerHint(text: String?) {
+    reactContext.getSharedPreferences("insta_control", Context.MODE_PRIVATE)
+      .edit()
+      .putString("blocker_sport_hint", text ?: "")
+      .apply()
+  }
+
+  @ReactMethod
   fun getAppIcons(packageNames: ReadableArray, promise: Promise) {
     try {
       val pm = reactContext.packageManager

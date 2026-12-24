@@ -1,63 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
   android:layout_width="match_parent"
   android:layout_height="match_parent"
-  android:background="#100f0c"
+  android:background="#0e1626"
+  android:fillViewport="true">
+
+<LinearLayout
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
   android:orientation="vertical"
-  android:padding="24dp">
+  android:paddingStart="24dp"
+  android:paddingEnd="24dp"
+  android:paddingTop="56dp"
+  android:paddingBottom="32dp">
 
   <LinearLayout
     android:id="@+id/blocker_main_content"
     android:layout_width="match_parent"
-    android:layout_height="0dp"
-    android:layout_weight="1"
-    android:gravity="center"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
     android:orientation="vertical">
 
     <TextView
       android:id="@+id/blocker_title"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
+      android:layout_marginTop="40dp"
       android:text="@string/blocker_title"
-      android:textColor="#f8fafc"
-      android:textSize="22sp"
-      android:textStyle="bold" />
+      android:textColor="#f3f1ea"
+      android:textSize="28sp"
+      android:textStyle="bold"
+      android:gravity="center" />
 
     <TextView
       android:id="@+id/blocker_subtitle"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:layout_marginTop="8dp"
+      android:layout_marginTop="10dp"
       android:text="@string/blocker_subtitle"
-      android:textColor="#94a3b8"
-      android:textSize="14sp"
+      android:textColor="#a7b0c0"
+      android:textSize="16sp"
       android:gravity="center" />
 
     <Button
       android:id="@+id/blocker_open_app"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="24dp"
+      android:layout_width="match_parent"
+      android:layout_height="64dp"
+      android:layout_marginTop="40dp"
       android:text="@string/blocker_open_app"
-      android:backgroundTint="#f59e0b"
-      android:textColor="#0b1020" />
+      android:textAllCaps="false"
+      android:textSize="18sp"
+      android:textStyle="bold"
+      android:background="@drawable/blocker_btn_primary"
+      android:textColor="#1a1406" />
 
-    <Button
-      android:id="@+id/blocker_button"
+    <TextView
+      android:id="@+id/blocker_sport_hint"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:layout_marginTop="12dp"
-      android:text="@string/blocker_back"
-      android:backgroundTint="#1f2937"
-      android:textColor="#f8fafc" />
+      android:layout_marginTop="8dp"
+      android:textColor="#f2a516"
+      android:textSize="14sp"
+      android:visibility="gone"
+      android:gravity="center" />
 
   </LinearLayout>
 
   <LinearLayout
     android:id="@+id/blocker_success_content"
     android:layout_width="match_parent"
-    android:layout_height="0dp"
-    android:layout_weight="1"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="80dp"
     android:gravity="center"
     android:orientation="vertical"
     android:visibility="gone">
@@ -67,7 +80,7 @@
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:text="@string/blocker_success_title"
-      android:textColor="#f8fafc"
+      android:textColor="#f3f1ea"
       android:textSize="22sp"
       android:textStyle="bold"
       android:gravity="center" />
@@ -87,59 +100,56 @@
       android:layout_height="wrap_content"
       android:layout_marginTop="24dp"
       android:text="@string/blocker_success_continue"
-      android:backgroundTint="#f59e0b"
-      android:textColor="#0b1020" />
+      android:backgroundTint="#f2a516"
+      android:textColor="#1a1406" />
   </LinearLayout>
 
   <LinearLayout
     android:id="@+id/blocker_brain_section"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="8dp"
-    android:layout_marginBottom="4dp"
-    android:layout_marginHorizontal="12dp"
+    android:layout_marginTop="12dp"
     android:orientation="vertical"
-    android:padding="10dp"
-    android:gravity="center_horizontal"
-    android:background="@drawable/blocker_section_card_brain">
-
-    <TextView
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:text="@string/blocker_brain_title"
-      android:textColor="#f8fafc"
-      android:textSize="14sp"
-      android:textStyle="bold" />
-
-    <TextView
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="3dp"
-      android:text="@string/blocker_brain_label"
-      android:textColor="#dbeafe"
-      android:textSize="11sp"
-      android:gravity="center" />
+    android:gravity="center_horizontal">
 
     <Button
       android:id="@+id/blocker_brain_button"
       android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:layout_marginTop="6dp"
-      android:paddingTop="6dp"
-      android:paddingBottom="6dp"
+      android:layout_height="56dp"
       android:text="@string/blocker_brain_button"
-      android:backgroundTint="#38bdf8"
-      android:textColor="#0b1020"
-      android:textSize="14sp" />
+      android:textAllCaps="false"
+      android:textSize="16sp"
+      android:textStyle="bold"
+      android:background="@drawable/blocker_btn_secondary"
+      android:textColor="#f3f1ea" />
 
     <TextView
       android:id="@+id/blocker_brain_status"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:layout_marginTop="4dp"
-      android:textColor="#bae6fd"
-      android:textSize="10sp" />
+      android:layout_marginTop="6dp"
+      android:textColor="#a7b0c0"
+      android:textSize="12sp" />
   </LinearLayout>
+
+  <TextView
+    android:id="@+id/blocker_more_toggle"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="28dp"
+    android:padding="12dp"
+    android:gravity="center"
+    android:text="@string/blocker_more_options"
+    android:textColor="#a7b0c0"
+    android:textSize="15sp"
+    android:textStyle="bold" />
+
+  <LinearLayout
+    android:id="@+id/blocker_more_container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone">
 
   <LinearLayout
     android:id="@+id/blocker_credit_section"
@@ -152,13 +162,13 @@
     android:visibility="gone"
     android:padding="10dp"
     android:gravity="center_horizontal"
-    android:background="@drawable/blocker_section_card_credit">
+    android:background="@drawable/blocker_section_card">
 
     <TextView
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:text="@string/preface_credit_title"
-      android:textColor="#f8fafc"
+      android:textColor="#f3f1ea"
       android:textSize="14sp"
       android:textStyle="bold" />
 
@@ -181,7 +191,7 @@
       android:paddingBottom="6dp"
       android:text="@string/preface_credit_button"
       android:backgroundTint="#f59e0b"
-      android:textColor="#0b1020"
+      android:textColor="#f3f1ea"
       android:textSize="14sp" />
 
     <TextView
@@ -214,13 +224,13 @@
     android:orientation="vertical"
     android:padding="10dp"
     android:gravity="center_horizontal"
-    android:background="@drawable/blocker_section_card_sick">
+    android:background="@drawable/blocker_section_card">
 
     <TextView
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
       android:text="@string/blocker_sick_title"
-      android:textColor="#f8fafc"
+      android:textColor="#f3f1ea"
       android:textSize="14sp"
       android:textStyle="bold" />
 
@@ -251,8 +261,8 @@
       android:paddingTop="6dp"
       android:paddingBottom="6dp"
       android:text="@string/blocker_sick_button"
-      android:backgroundTint="#14b8a6"
-      android:textColor="#0b1020"
+      android:backgroundTint="#26324c"
+      android:textColor="#f3f1ea"
       android:textSize="14sp" />
 
     <TextView
@@ -265,4 +275,17 @@
       android:textSize="10sp"
       android:visibility="gone" />
   </LinearLayout>
+
+  </LinearLayout>
+
+  <Button
+    android:id="@+id/blocker_button"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:text="@string/blocker_back"
+    android:textAllCaps="false"
+    android:background="@android:color/transparent"
+    android:textColor="#a7b0c0" />
 </LinearLayout>
+</ScrollView>

@@ -11,9 +11,9 @@
   <string name="widget_sport_title">Sport</string>
   <string name="widget_today_label">Heute</string>
   <string name="widget_screen_time_label">Bildschirmzeit</string>
-  <string name="blocker_title">Zeit ist aufgebraucht</string>
-  <string name="blocker_subtitle">Mach eine Runde Sport, wenn du wieder mehr Zeit brauchst.</string>
-  <string name="blocker_open_app">Sport starten</string>
+  <string name="blocker_title">Zeit ist um</string>
+  <string name="blocker_subtitle">Mach ein paar Übungen und hol dir neue Minuten.</string>
+  <string name="blocker_open_app">Jetzt Sport machen</string>
   <string name="blocker_back">Zur\u00fcck</string>
   <string name="preface_title">Noch Zeit \u00fcbrig</string>
   <string name="preface_remaining_label">Verbleibend:</string>
@@ -31,7 +31,7 @@
   <string name="preface_credit_locked">Für heute ist nichts mehr zu leihen (%1$d von %2$d). Morgen gibt es neue.</string>
   <string name="blocker_brain_title">Gehirnsport</string>
   <string name="blocker_brain_label">Löse schnelle Kopfrechenaufgaben. Je schneller du bist, desto mehr kleine Extra-Sekunden bekommst du.</string>
-  <string name="blocker_brain_button">Gehirnsport starten</string>
+  <string name="blocker_brain_button">Kopfrechnen</string>
   <string name="blocker_brain_status">Heute noch bis zu %1$d Minuten möglich.</string>
   <string name="blocker_brain_limit_reached">Tageslimit erreicht: maximal 30 Minuten durch Gehirnsport.</string>
   <string name="brain_title">Gehirnsport</string>
@@ -68,4 +68,6 @@
   <string name="blocker_success_credit_title">Zeit geliehen</string>
   <string name="blocker_success_sick_title">Krankheitsmodus aktiviert</string>
   <string name="blocker_success_continue">Weiter zur App</string>
+  <string name="blocker_more_options">Andere Möglichkeiten</string>
+  <string name="blocker_fewer_options">Weniger anzeigen</string>
 </resources>
