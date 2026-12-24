@@ -90,7 +90,7 @@ const en = {
     "label.weekScreenTime": "Earned time week",
     "label.screenTime": "Earned time",
     "label.earnedTimeToday": "Earned time last 24h",
-    "label.creditEntry": "Credit",
+    "label.creditEntry": "Borrowed",
     "label.screenTimeTitle": "Screen Time",
     "label.screenTimeHint": "Total earned screen time from the last 24h.",
     "label.remaining": "Remaining",
@@ -576,17 +576,17 @@ const en = {
     "label.progressFactorHintBody":
       "You now earn {{earned}} per set on average instead of about {{target}}. Make the user factor stricter ({{current}} → {{factor}})?",
     "label.creditSettingsTitle":
-      "Credit",
+      "Borrow time",
     "label.creditEnabled":
-      "Allow credits",
+      "Allow borrowing time",
     "label.creditMinutesPerCredit":
-      "Minutes per credit",
+      "Minutes per loan",
     "label.creditMaxPerDay":
-      "Credits per day",
+      "Loans per day",
     "label.creditUsageSummary":
       "Last 7 days: {{count}} credits ({{minutes}} min). Credits don't change your user factors, they only show up in your statistics.",
     "label.creditGoalTitle":
-      "If you need credit too often",
+      "If you borrow often",
     "label.creditGoal_moreSport":
       "Do more sport",
     "label.creditGoal_moreSport_hint":

@@ -184,6 +184,7 @@
 
     <Button
       android:id="@+id/blocker_credit_button"
+      android:textAllCaps="false"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:layout_marginTop="6dp"
@@ -255,6 +256,7 @@
 
     <Button
       android:id="@+id/blocker_sick_button"
+      android:textAllCaps="false"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:layout_marginTop="8dp"
