@@ -5,6 +5,18 @@ erstellen, in die Stores hochladen. Einmalige Einrichtung einer neuen Entwicklun
 (EAS CLI, native Windows-Umgebung, WSL/Linux für lokale EAS-Builds, Google Play Service
 Account) steht in [SETUP.md](SETUP.md). Eine Projektübersicht gibt die [README](README.md).
 
+## Aufbau des Codes (seit 1.4.0)
+
+- `App.js`: nur noch der Hauptbaustein `AppContent` mit Zustand, Speichern, Effekten und Handlern
+- `src/theme.js`: Farben (Nachtblau, Amber). `src/styles.js`: alle Styles
+- `src/core/`: reine Hilfsfunktionen ohne React-Zustand
+  - `storage.js` (AsyncStorage), `config.js` (Konstanten, Speicher-Schlüssel, Faktoren), `sports.js` (Übungsvorlagen, Suche, Kategorien)
+  - `format.js` (Datum, Zeiten wie „4 Min.“), `charts.js` (Diagramm-Hilfen), `rewards.js` (Belohnung, Logs, Statistik), `misc.js` (Sprache, Kategorien), `components.js` (Diagramme, Titel)
+- `src/screens/`: ein Bildschirm pro Datei (Heute, Verlauf, Übung, Statistik einer Übung, Bildschirmzeit, Apps, Einstellungen)
+- `src/components/`: Dialoge, Einrichtung, Tutorial, Symbole
+- Bildschirme und Dialoge sind Funktionen `renderXxx(ctx)`: `App.js` reicht alle nötigen Werte als Objekt durch. Braucht ein Bildschirm einen neuen Wert aus `AppContent`, muss er in `App.js` beim Aufruf und im Bildschirm beim Auspacken ergänzt werden
+- Prüfen nach Umbauten: in der Babel-Analyse dürfen keine unbekannten Namen übrig bleiben, danach im Emulator jeden Bildschirm einmal öffnen
+
 ## Lokal entwickeln (Emulator)
 ```powershell
 # Emulator ueber Android Studio (Device Manager) oder per Kommandozeile starten:
