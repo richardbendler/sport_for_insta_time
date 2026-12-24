@@ -10200,6 +10200,12 @@ const getSpeechLocale = () => {
       cursor.setDate(cursor.getDate() - 1);
     }
     const keySet = new Set(keys);
+    const prevKeys = new Set();
+    for (let i = 0; i < 7; i += 1) {
+      prevKeys.add(dateKeyFromDate(cursor));
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    let prevEarnedSeconds = 0;
     const activeDays = new Set();
     let earnedSeconds = 0;
     const perSport = new Map();
@@ -10209,6 +10215,10 @@ const getSpeechLocale = () => {
         return;
       }
       Object.entries(sportStats || {}).forEach(([key, dayStats]) => {
+        if (prevKeys.has(key)) {
+          prevEarnedSeconds += screenSecondsForStats(sport, dayStats);
+          return;
+        }
         if (!keySet.has(key)) {
           return;
         }
@@ -10231,7 +10241,12 @@ const getSpeechLocale = () => {
         topValue = value;
       }
     });
-    return { activeDays: activeDays.size, earnedSeconds, topSport };
+    return {
+      activeDays: activeDays.size,
+      earnedSeconds,
+      prevEarnedSeconds,
+      topSport,
+    };
   }, [stats, sports]);
   const remainingTodaySeconds = Math.max(
     0,
@@ -15930,6 +15945,13 @@ const getSpeechLocale = () => {
                 time: formatScreenTime(weeklyReview.earnedSeconds),
               })}
             </Text>
+            {weeklyReview.prevEarnedSeconds > 0 ? (
+              <Text style={styles.weekCardMeta}>
+                {t("label.weekReviewPrev", {
+                  time: formatScreenTime(weeklyReview.prevEarnedSeconds),
+                })}
+              </Text>
+            ) : null}
             {weeklyReview.topSport ? (
               <Text style={styles.weekCardMeta}>
                 {t("label.weekReviewTop", {

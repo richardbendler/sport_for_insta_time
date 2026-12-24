@@ -1,5 +1,6 @@
 const fr = {
     "app.title": "Sport pour le temps d’écran",
+    "label.weekReviewPrev": "Semaine d'avant : {{time}}",
     "label.blockerSportHint": "10 × {{sport}} = {{time}}",
     "label.deleteAllEntriesHint": "Supprime toutes les entrées de l'historique. Tes exercices restent.",
     "label.hideDetails": "Fermer",
