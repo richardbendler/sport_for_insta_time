@@ -399,9 +399,9 @@ const en = {
       "Enable accessibility so the app can block social apps when time is up.",
     "label.motivationTitle": "Motivation",
     "label.motivationSubtitle": "Fresh pushes that keep you moving.",
-    "label.motivationDifficultyTitle": "Raise the difficulty",
+    "label.motivationDifficultyTitle": "Adjust the reward",
     "label.motivationDifficultyBody":
-      "A little more challenge earns more screen time for the same effort.",
+      "Choose how much time an exercise earns.",
     "label.motivationDifficultyAction": "Adjust now",
     "label.motivationWorkoutTitle": "Keep moving",
     "label.motivationWorkoutBody":
@@ -409,7 +409,7 @@ const en = {
     "label.motivationWorkoutAction": "Start workout",
     "label.motivationActionDefault": "Go for it",
     "label.motivationActionStartSport": "Add a sport",
-    "label.motivationActionDifficulty": "Raise difficulty",
+    "label.motivationActionDifficulty": "Adjust reward",
     "label.motivationActionWorkout": "Open workout",
     "label.motivationActionStats": "View stats",
     "label.motivationActionNewSport": "Try a new sport",

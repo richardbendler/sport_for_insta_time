@@ -400,9 +400,9 @@ const es = {
       "Activa la accesibilidad para que la app bloquee redes sociales cuando se acabe el tiempo.",
     "label.motivationTitle": "Motivación",
     "label.motivationSubtitle": "Impulsos pequeños que mantienen el ritmo.",
-    "label.motivationDifficultyTitle": "Aumenta la dificultad",
+    "label.motivationDifficultyTitle": "Ajustar la recompensa",
     "label.motivationDifficultyBody":
-      "Más dificultad te da más tiempo de pantalla por esfuerzo.",
+      "Elige cuánto tiempo da un ejercicio.",
     "label.motivationDifficultyAction": "Ajustar ahora",
     "label.motivationWorkoutTitle": "Sigue en movimiento",
     "label.motivationWorkoutBody":
@@ -410,7 +410,7 @@ const es = {
     "label.motivationWorkoutAction": "Iniciar entrenamiento",
     "label.motivationActionDefault": "Vamos",
     "label.motivationActionStartSport": "Agrega un deporte",
-    "label.motivationActionDifficulty": "Aumenta la dificultad",
+    "label.motivationActionDifficulty": "Ajustar recompensa",
     "label.motivationActionWorkout": "Abrir Workout",
     "label.motivationActionStats": "Ver estadísticas",
     "label.motivationActionNewSport": "Prueba otro deporte",

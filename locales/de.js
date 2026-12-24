@@ -401,9 +401,9 @@ const de = {
       "Aktiviere die Zugriffshilfe, damit die App Social Apps blockieren kann, wenn die Zeit aufgebraucht ist.",
     "label.motivationTitle": "Motivation",
     "label.motivationSubtitle": "Kleine Impulse, große Wirkung.",
-    "label.motivationDifficultyTitle": "Schwierigkeitsgrad steigern",
+    "label.motivationDifficultyTitle": "Belohnung anpassen",
     "label.motivationDifficultyBody":
-      "Heb den Regler an, damit jede Einheit mehr Zeit bringt.",
+      "Lege fest, wie viel Zeit eine Übung bringt.",
     "label.motivationDifficultyAction": "Jetzt anpassen",
     "label.motivationWorkoutTitle": "Bleib in Bewegung",
     "label.motivationWorkoutBody":
@@ -411,7 +411,7 @@ const de = {
     "label.motivationWorkoutAction": "Workout starten",
     "label.motivationActionDefault": "Los geht's",
     "label.motivationActionStartSport": "Sport anlegen",
-    "label.motivationActionDifficulty": "Schwierigkeitsgrad erhöhen",
+    "label.motivationActionDifficulty": "Belohnung anpassen",
     "label.motivationActionWorkout": "Workout öffnen",
     "label.motivationActionStats": "Statistiken ansehen",
     "label.motivationActionNewSport": "Neuen Sport starten",
@@ -976,7 +976,7 @@ const funFacts = [
   },
   {
     id: "funfact-050",
-    text: "Wusstest du schon? Du kannst den Schwierigkeitsfaktor jeder Sportart individuell anpassen.",
+    text: "Wusstest du schon? Du kannst für jede Übung einstellen, wie viel Zeit sie bringt.",
     tag: "difficulty",
   },
   {
@@ -996,7 +996,7 @@ const funFacts = [
   },
   {
     id: "funfact-054",
-    text: "Passe den Schwierigkeitsgrad an dein aktuelles Fitnesslevel an, er darf mitwachsen.",
+    text: "Passe die Belohnung an dein Fitnesslevel an, sie darf mitwachsen.",
     tag: "difficulty",
   },
   {
