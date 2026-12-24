@@ -20,6 +20,7 @@ import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.inputmethod.InputMethodManager
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import org.json.JSONArray
@@ -50,6 +51,9 @@ class InstaBlockerService : AccessibilityService() {
 
   private val notificationChannelId = "restricted_timer"
   private val notificationId = 1001
+  private val reminderChannelId = "low_time_reminder"
+  private val reminderNotificationId = 1002
+  private var lastTickRemaining = Int.MAX_VALUE
   private var pendingHomeClear: Runnable? = null
   private val homeClearDelayMillis = 600L
   private val grayscalePrefKey = "grayscale_restricted_apps"
@@ -350,6 +354,8 @@ class InstaBlockerService : AccessibilityService() {
       ScreenTimeStore.addUsedSeconds(prefs, now, result.consumedSeconds)
       ScreenTimeStore.addUsedSecondsForApp(prefs, now, pkg, result.consumedSeconds)
     }
+    maybeShowLowTimeReminder(lastTickRemaining, remaining)
+    lastTickRemaining = remaining
     updateCountdownOverlay(remaining, true)
     updateCountdownNotification(remaining, true, pkg)
     updateWorkoutOverlay()
@@ -568,13 +574,13 @@ class InstaBlockerService : AccessibilityService() {
     val lang = getAppLanguage()
     val formatted = formatDuration(remainingSeconds)
     val title = when (lang) {
-      "de" -> "Restzeit fuer $appLabel"
+      "de" -> "Restzeit für $appLabel"
       "es" -> "Tiempo restante para $appLabel"
       "fr" -> "Temps restant pour $appLabel"
       else -> "Remaining time for $appLabel"
     }
     val text = when (lang) {
-      "de" -> "Uebrig: $formatted"
+      "de" -> "Übrig: $formatted"
       "es" -> "Queda: $formatted"
       "fr" -> "Reste: $formatted"
       else -> "Remaining: $formatted"
@@ -588,6 +594,54 @@ class InstaBlockerService : AccessibilityService() {
       .setPriority(NotificationCompat.PRIORITY_LOW)
       .build()
     manager.notify(notificationId, notification)
+  }
+
+  private fun maybeShowLowTimeReminder(previous: Int, remaining: Int) {
+    val threshold = 120
+    if (previous <= threshold || remaining > threshold || remaining <= 0) {
+      return
+    }
+    val lang = getAppLanguage()
+    val text = when (lang) {
+      "de" -> "Noch 2 Minuten. Danach ist die App gesperrt."
+      "es" -> "Quedan 2 minutos. Después la app se bloquea."
+      "fr" -> "Encore 2 minutes. Ensuite l'app sera bloquée."
+      else -> "2 minutes left. Then the app will be locked."
+    }
+    try {
+      Toast.makeText(this, text, Toast.LENGTH_LONG).show()
+    } catch (_: Exception) {
+    }
+    try {
+      val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        val channel = NotificationChannel(
+          reminderChannelId,
+          when (lang) {
+            "de" -> "Wenig Zeit übrig"
+            "es" -> "Queda poco tiempo"
+            "fr" -> "Peu de temps restant"
+            else -> "Low time left"
+          },
+          NotificationManager.IMPORTANCE_DEFAULT
+        )
+        manager.createNotificationChannel(channel)
+      }
+      if (Build.VERSION.SDK_INT >= 33 &&
+        ContextCompat.checkSelfPermission(this, "android.permission.POST_NOTIFICATIONS") !=
+        PackageManager.PERMISSION_GRANTED
+      ) {
+        return
+      }
+      val notification = NotificationCompat.Builder(this, reminderChannelId)
+        .setSmallIcon(R.mipmap.ic_launcher)
+        .setContentTitle(text)
+        .setAutoCancel(true)
+        .setTimeoutAfter(150000L)
+        .build()
+      manager.notify(reminderNotificationId, notification)
+    } catch (_: Exception) {
+    }
   }
 
   private fun formatDuration(seconds: Int): String {
