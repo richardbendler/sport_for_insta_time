@@ -29,6 +29,15 @@ import {
 } from "react-native";
 import { COLORS } from "./src/theme";
 import { styles, errorStyles } from "./src/styles";
+import renderOnboardingView from "./src/components/Onboarding";
+import renderAccessibilityDisclosureModalView from "./src/components/AccessibilityDisclosureModal";
+import renderTutorialOverlayView from "./src/components/TutorialOverlay";
+import renderManualTimeModalView from "./src/components/ManualTimeModal";
+import renderInfoModalView from "./src/components/InfoModal";
+import renderColorPickerModalView from "./src/components/ColorPickerModal";
+import renderCategoryDeleteModalView from "./src/components/CategoryDeleteModal";
+import renderCategoriesModalView from "./src/components/CategoriesModal";
+import renderSportModalView from "./src/components/SportModal";
 import renderStatsOverviewScreen from "./src/screens/StatsOverviewScreen";
 import renderSportStatsScreen from "./src/screens/SportStatsScreen";
 import renderTrainingScreen from "./src/screens/TrainingScreen";
@@ -3984,72 +3993,6 @@ const canDeleteSport = (sport) => !sport.nonDeletable;
       </View>
     );
   };
-  const renderMainNavOld = (active) => (
-    <View style={styles.mainNav}>
-      <Pressable
-        style={[
-          styles.mainNavButton,
-          active === "home" && styles.mainNavButtonActive,
-        ]}
-        onPress={openHome}
-      >
-        <MainNavIcon type="home" active={active === "home"} />
-        <Text
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.75}
-          style={[
-            styles.mainNavText,
-            active === "home" && styles.mainNavTextActive,
-          ]}
-        >
-          {t("menu.home")}
-        </Text>
-      </Pressable>
-      <Pressable
-        style={[
-          styles.mainNavButton,
-          active === "stats" && styles.mainNavButtonActive,
-        ]}
-        ref={tutorialStatsNavRef}
-        onPress={openStatsOverview}
-      >
-        <MainNavIcon type="stats" active={active === "stats"} />
-        <Text
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.75}
-          style={[
-            styles.mainNavText,
-            active === "stats" && styles.mainNavTextActive,
-          ]}
-        >
-          {t("menu.stats")}
-        </Text>
-      </Pressable>
-      <Pressable
-        style={[
-          styles.mainNavButton,
-          active === "settings" && styles.mainNavButtonActive,
-        ]}
-        ref={tutorialSettingsNavRef}
-        onPress={openSettings}
-      >
-        <MainNavIcon type="settings" active={active === "settings"} />
-        <Text
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.75}
-          style={[
-            styles.mainNavText,
-            active === "settings" && styles.mainNavTextActive,
-          ]}
-        >
-          {t("menu.settings")}
-        </Text>
-      </Pressable>
-    </View>
-  );
 
   /*
   const renderWorkoutBanner = () => {
@@ -4333,877 +4276,112 @@ const canDeleteSport = (sport) => !sport.nonDeletable;
     setColorPickerVisible(true);
   };
 
-  const renderSportModal = () => {
-    if (!isSportModalOpen) {
-      return null;
-    }
-    const normalizedColorId =
-      Number.isInteger(sportModalColorId) && sportModalColorId >= 0
-        ? sportModalColorId % SPORT_COLOR_POOL.length
-        : 0;
-    const indicatorColor =
-      SPORT_COLOR_POOL[normalizedColorId] || COLORS.accent;
-    return (
-      <Modal
-        visible={isSportModalOpen}
-        animationType="fade"
-        transparent
-        onRequestClose={closeSportModal}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalCard}>
-            <View style={styles.modalHeaderRow}>
-              <Text style={styles.modalTitle}>
-                {editingSportId ? t("label.editSport") : t("label.addSport")}
-              </Text>
-              <Pressable
-                style={styles.colorBadgeButton}
-                onPress={openColorPicker}
-                accessibilityRole="button"
-                accessibilityLabel={t("label.chooseSportColor")}
-              >
-                <View
-                  style={[
-                    styles.colorBadge,
-                    { backgroundColor: indicatorColor },
-                  ]}
-                />
-              </Pressable>
-            </View>
-            <View
-              style={styles.createSportField}
-              ref={tutorialSportNameRef}
-              collapsable={false}
-            >
-              <Text style={styles.fieldLabel}>{t("label.sportNameLabel")}</Text>
-              <View style={styles.searchInputWrapper}>
-                <TextInput
-                  style={[styles.searchInput, styles.searchInputWithClear]}
-                  value={newName}
-                  onChangeText={handleSportNameChange}
-                  placeholder={t("label.sportNamePlaceholder")}
-                  placeholderTextColor="#7a7a7a"
-                />
-                {newName.length > 0 ? (
-                  <Pressable
-                    style={styles.searchInputClearButton}
-                    onPress={() => handleSportNameChange("")}
-                    accessibilityRole="button"
-                    accessibilityLabel={t("label.clearSearch")}
-                  >
-                    <ActionGlyph type="delete" color={COLORS.muted} />
-                  </Pressable>
-                ) : null}
-              </View>
-              {!editingSportId ? (
-                <View style={styles.standardSuggestionWindow}>
-                  <Text style={styles.suggestionsHeader}>
-                    {t("label.sportSuggestions")}
-                  </Text>
-                  <View style={styles.suggestionListContainer}>
-                    <ScrollView
-                      contentContainerStyle={styles.suggestionList}
-                      showsVerticalScrollIndicator={false}
-                    >
-                      {standardSportSuggestions.length > 0 ? (
-                        standardSportSuggestions.map(({ entry, matchedLabel }) => {
-                          const defaultLabel = getStandardSportLabel(entry, language);
-                          const label = matchedLabel || defaultLabel;
-                          const isActive = entry.id === selectedStandardSportId;
-                          return (
-                            <Pressable
-                              key={entry.id}
-                              style={[
-                                styles.suggestionItem,
-                                isActive && styles.suggestionItemActive,
-                              ]}
-                              onPress={() => applyStandardSport(entry)}
-                            >
-                              <View style={styles.suggestionMain}>
-                                <Text style={styles.suggestionIcon}>
-                                  {entry.icon || DEFAULT_ICON}
-                                </Text>
-                                <View>
-                                  <Text style={styles.suggestionLabel}>{label}</Text>
-                                  <Text style={styles.suggestionMeta}>
-                                    {entry.type === "reps"
-                                      ? t("label.reps")
-                                      : t("label.timeBased")}
-                                    {matchedLabel ? ` · ${defaultLabel}` : ""}
-                                  </Text>
-                                </View>
-                              </View>
-                            </Pressable>
-                          );
-                        })
-                      ) : (
-                        <Text style={styles.helperText}>
-                          {t("label.noSportSuggestions")}
-                        </Text>
-                      )}
-                    </ScrollView>
-                  </View>
-                  {showCustomSuggestionButton ? (
-                    <Pressable
-                      style={({ pressed }) => [
-                        styles.customSuggestionButton,
-                        (pressed || customSuggestionUsed) &&
-                          styles.customSuggestionButtonActive,
-                      ]}
-                      onPress={handleUseSearchAsCustom}
-                    >
-                      {({ pressed }) => (
-                        <Text
-                          style={[
-                            styles.customSuggestionButtonText,
-                            (pressed || customSuggestionUsed) &&
-                              styles.customSuggestionButtonTextActive,
-                          ]}
-                        >
-                          {customSuggestionLabel}
-                        </Text>
-                      )}
-                    </Pressable>
-                  ) : null}
-                </View>
-              ) : null}
-            </View>
-            <View
-              style={styles.createSportField}
-              ref={tutorialSportIconRef}
-              collapsable={false}
-            >
-              {isCustomSportMode ? (
-                <>
-                  <View style={styles.iconRow}>
-                    <Pressable
-                      style={styles.secondaryButton}
-                      onPress={() => setShowIconInput((prev) => !prev)}
-                    >
-                      <Text style={styles.secondaryButtonText}>
-                        {t("label.iconChoose")}
-                      </Text>
-                    </Pressable>
-                    <Text style={styles.iconPreview}>{newIcon || DEFAULT_ICON}</Text>
-                  </View>
-                  {showIconInput ? (
-                    <TextInput
-                      style={styles.input}
-                      value={newIcon}
-                      onChangeText={(text) => setNewIcon(normalizeIcon(text))}
-                      placeholder={t("label.iconPlaceholder")}
-                      placeholderTextColor="#7a7a7a"
-                      maxLength={2}
-                    />
-                  ) : null}
-                </>
-              ) : (
-                <View style={styles.iconRow}>
-                  <Text style={styles.helperText}>
-                    {t("label.iconPlaceholder")}: {newIcon || DEFAULT_ICON}
-                  </Text>
-                </View>
-              )}
-            </View>
-            <View style={styles.typeHeaderRow}>
-              <Text style={styles.typeHeaderTitle}>
-                {t("label.typePickerTitle")}
-              </Text>
-              <Pressable
-                style={styles.infoButton}
-                onPress={() =>
-                  setInfoModalKey((prev) => (prev === "type" ? null : "type"))
-                }
-              >
-                <Text style={styles.infoButtonText}>?</Text>
-              </Pressable>
-            </View>
-            <View
-              style={styles.createSportField}
-              ref={tutorialSportTypeRef}
-              collapsable={false}
-            >
-              <View style={styles.typeRow}>
-                <Pressable
-                  style={[
-                    styles.typeButton,
-                    newType === "reps" && styles.typeButtonActive,
-                  ]}
-                  onPress={() => {
-                    setNewType("reps");
-                    setNewRateMinutes(String(getDefaultRateMinutes("reps")));
-                    setNewIncrementalTimeEnabled(false);
-                  }}
-                >
-                  <Text
-                    style={[
-                      styles.typeButtonText,
-                      newType === "reps" && styles.typeButtonTextActive,
-                    ]}
-                  >
-                    {t("label.reps")}
-                  </Text>
-                </Pressable>
-                <Pressable
-                  style={[
-                    styles.typeButton,
-                    newType === "time" && styles.typeButtonActive,
-                  ]}
-                  onPress={() => {
-                    setNewType("time");
-                    setNewRateMinutes(String(getDefaultRateMinutes("time")));
-                    setNewWeightExercise(false);
-                    setNewIncrementalTimeFactor(DEFAULT_INCREMENTAL_TIME_FACTOR);
-                  }}
-                >
-                  <Text
-                    style={[
-                      styles.typeButtonText,
-                      newType === "time" && styles.typeButtonTextActive,
-                    ]}
-                  >
-                    {t("label.timeBased")}
-                  </Text>
-                </Pressable>
-              </View>
-            </View>
-            <View style={styles.createSportField}>
-              <Text style={styles.rateLabel}>{t("label.categoryLabel")}</Text>
-              <View style={styles.quickActionsRow}>
-                <Pressable
-                  style={[
-                    styles.quickActionButton,
-                    !newCategoryId && styles.quickActionButtonActive,
-                  ]}
-                  onPress={() => setNewCategoryId(null)}
-                >
-                  <Text
-                    style={[
-                      styles.quickActionText,
-                      !newCategoryId && styles.quickActionTextActive,
-                    ]}
-                  >
-                    {t("label.noCategory")}
-                  </Text>
-                </Pressable>
-                {categories.map((category) => (
-                  <Pressable
-                    key={category.id}
-                    style={[
-                      styles.quickActionButton,
-                      newCategoryId === category.id &&
-                        styles.quickActionButtonActive,
-                    ]}
-                    onPress={() => setNewCategoryId(category.id)}
-                  >
-                    <Text
-                      style={[
-                        styles.quickActionText,
-                        newCategoryId === category.id &&
-                          styles.quickActionTextActive,
-                      ]}
-                    >
-                      {displayCategoryName(category)}
-                    </Text>
-                  </Pressable>
-                ))}
-                <Pressable
-                  style={styles.quickActionButton}
-                  onPress={() => setCategoriesModalOpen(true)}
-                >
-                  <Text style={styles.quickActionText}>
-                    {t("label.manageCategories")}
-                  </Text>
-                </Pressable>
-              </View>
-            </View>
-            {screenTimeFeaturesEnabled ? (
-              <View
-                style={[styles.sliderSection, styles.createSportField]}
-                ref={tutorialSportDifficultyRef}
-                collapsable={false}
-              >
-              <View style={styles.difficultyHeaderRow}>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.rateLabel}>{t("label.rewardLabel")}</Text>
-                  <Text style={styles.rewardPreview}>
-                    {newType === "reps" && !newWeightExercise
-                      ? t("label.rewardPerRep", {
-                          time: formatScreenTime(
-                            ADMIN_FACTOR_REPS * newDifficultyLevel
-                          ),
-                        })
-                      : newType === "reps"
-                      ? t("label.rewardPerKgRep", {
-                          time: formatScreenTime(
-                            ADMIN_FACTOR_WEIGHTED * newDifficultyLevel * 10
-                          ),
-                        })
-                      : t("label.rewardPerMinute", {
-                          time: formatScreenTime(
-                            ADMIN_FACTOR_TIME * 60 * newDifficultyLevel
-                          ),
-                        })}
-                  </Text>
-                </View>
-                <View style={styles.difficultyHeaderActions}>
-                  <Pressable
-                    style={styles.infoButton}
-                    onPress={() =>
-                      setInfoModalKey((prev) =>
-                        prev === "difficulty" ? null : "difficulty"
-                      )
-                    }
-                  >
-                    <Text style={styles.infoButtonText}>?</Text>
-                  </Pressable>
-                </View>
-              </View>
-              <View style={styles.trackModeRow}>
-                {(newType === "reps" && !newWeightExercise
-                  ? [
-                      { id: "low", label: t("label.rewardLow"), value: 182 },
-                      { id: "mid", label: t("label.rewardMid"), value: 364 },
-                      { id: "high", label: t("label.rewardHigh"), value: 727 },
-                    ]
-                  : newType === "reps"
-                  ? []
-                  : [
-                      { id: "low", label: t("label.rewardLow"), value: 200 },
-                      { id: "mid", label: t("label.rewardMid"), value: 400 },
-                      { id: "high", label: t("label.rewardHigh"), value: 800 },
-                    ]
-                ).map((preset) => {
-                  const snapped =
-                    USER_FACTOR_OPTIONS[getDifficultyOptionIndex(preset.value)];
-                  const active = newDifficultyLevel === snapped;
-                  return (
-                    <Pressable
-                      key={preset.id}
-                      style={[
-                        styles.trackModeChip,
-                        active && styles.trackModeChipActive,
-                      ]}
-                      onPress={() => {
-                        if (difficultyLockActive && snapped < newDifficultyLevel) {
-                          showCreditLockAlert();
-                          return;
-                        }
-                        setNewDifficultyLevel(snapped);
-                      }}
-                    >
-                      <Text
-                        style={[
-                          styles.trackModeChipText,
-                          active && styles.trackModeChipTextActive,
-                        ]}
-                      >
-                        {preset.label}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-            <View style={styles.difficultyButtonsRow}>
-              <Pressable
-                style={[
-                  styles.difficultyButton,
-                  !canDecreaseDifficulty && styles.difficultyButtonDisabled,
-                ]}
-                disabled={!canDecreaseDifficulty}
-                onPressIn={() =>
-                  startHoldRepeat(() => handleDifficultyButtonPress(-1))
-                }
-                onPressOut={stopHoldRepeat}
-              >
-                <Text
-                  style={[
-                    styles.difficultyButtonText,
-                    !canDecreaseDifficulty && styles.difficultyButtonTextDisabled,
-                  ]}
-                >
-                  -
-                </Text>
-              </Pressable>
-              <Pressable
-                style={[
-                  styles.difficultyButton,
-                  !canIncreaseDifficulty && styles.difficultyButtonDisabled,
-                ]}
-                disabled={!canIncreaseDifficulty}
-                onPressIn={() =>
-                  startHoldRepeat(() => handleDifficultyButtonPress(1))
-                }
-                onPressOut={stopHoldRepeat}
-              >
-                <Text
-                  style={[
-                    styles.difficultyButtonText,
-                    !canIncreaseDifficulty && styles.difficultyButtonTextDisabled,
-                  ]}
-                >
-                  +
-                </Text>
-              </Pressable>
-            </View>
-                {editingSportId && difficultyLockActive && (
-                  <View style={styles.lockNotice}>
-                    <Text style={styles.lockNoticeText}>
-                      {t("label.creditLockNotice", {
-                        date: formatLockExpiryLabel(
-                          creditLockExpiresAtValue,
-                          language
-                        ),
-                        min: editingDifficultyMinimum ?? newDifficultyLevel,
-                      })}
-                    </Text>
-                  </View>
-                )}
-              </View>
-            ) : null}
-            {newType === "reps" ? (
-              <View
-                style={styles.weightToggleRow}
-                ref={tutorialSportWeightRef}
-                collapsable={false}
-              >
-                <Pressable
-                  style={[
-                    styles.weightToggleButton,
-                    newWeightExercise && styles.weightToggleButtonActive,
-                  ]}
-                  onPress={() => setNewWeightExercise((prev) => !prev)}
-                >
-                  <View
-                    style={[
-                      styles.weightToggleIcon,
-                      newWeightExercise && styles.weightToggleIconActive,
-                    ]}
-                  >
-                    {newWeightExercise ? (
-                      <Text style={styles.weightToggleIconText}>✓</Text>
-                    ) : null}
-                  </View>
-                  <Text style={styles.weightToggleLabel}>
-                    {t("label.weightExercise")}
-                  </Text>
-                </Pressable>
-                <Pressable
-                  style={styles.infoButton}
-                  onPress={() =>
-                    setInfoModalKey((prev) => (prev === "weight" ? null : "weight"))
-                  }
-                >
-                  <Text style={styles.infoButtonText}>?</Text>
-                </Pressable>
-              </View>
-            ) : null}
-            {newType === "time" ? (
-              <View style={styles.weightToggleRow}>
-                <Pressable
-                  style={[
-                    styles.weightToggleButton,
-                    newIncrementalTimeEnabled && styles.weightToggleButtonActive,
-                  ]}
-                  onPress={() =>
-                    setNewIncrementalTimeEnabled((prev) => !prev)
-                  }
-                >
-                  <View
-                    style={[
-                      styles.weightToggleIcon,
-                      newIncrementalTimeEnabled &&
-                        styles.weightToggleIconActive,
-                    ]}
-                  >
-                    {newIncrementalTimeEnabled ? (
-                      <Text style={styles.weightToggleIconText}>✓</Text>
-                    ) : null}
-                  </View>
-                  <Text style={styles.weightToggleLabel}>
-                    {t("label.incrementalTime")}
-                  </Text>
-                </Pressable>
-              </View>
-            ) : null}
-            {newType === "time" && newIncrementalTimeEnabled ? (
-              <View style={[styles.sliderSection, styles.createSportField]}>
-                <View style={styles.difficultyHeaderRow}>
-                  <Text style={styles.rateLabel}>
-                    {t("label.incrementalTimeFactor")}
-                  </Text>
-                  <Text style={styles.difficultyHeaderValue}>
-                    {formatFactorValue(newIncrementalTimeFactor)}
-                  </Text>
-                </View>
-                <View style={styles.difficultyButtonsRow}>
-                  <Pressable
-                    style={[
-                      styles.difficultyButton,
-                      !canDecreaseIncrementalTimeFactor &&
-                        styles.difficultyButtonDisabled,
-                    ]}
-                    disabled={!canDecreaseIncrementalTimeFactor}
-                    onPressIn={() =>
-                      startHoldRepeat(() => adjustIncrementalTimeFactor(-1))
-                    }
-                    onPressOut={stopHoldRepeat}
-                  >
-                    <Text
-                      style={[
-                        styles.difficultyButtonText,
-                        !canDecreaseIncrementalTimeFactor &&
-                          styles.difficultyButtonTextDisabled,
-                      ]}
-                    >
-                      -
-                    </Text>
-                  </Pressable>
-                  <Pressable
-                    style={[
-                      styles.difficultyButton,
-                      !canIncreaseIncrementalTimeFactor &&
-                        styles.difficultyButtonDisabled,
-                    ]}
-                    disabled={!canIncreaseIncrementalTimeFactor}
-                    onPressIn={() =>
-                      startHoldRepeat(() => adjustIncrementalTimeFactor(1))
-                    }
-                    onPressOut={stopHoldRepeat}
-                  >
-                    <Text
-                      style={[
-                        styles.difficultyButtonText,
-                        !canIncreaseIncrementalTimeFactor &&
-                          styles.difficultyButtonTextDisabled,
-                      ]}
-                    >
-                      +
-                    </Text>
-                  </Pressable>
-                </View>
-                <Text style={styles.helperText}>
-                  {t("label.incrementalTimeHint")}
-                </Text>
-              </View>
-            ) : null}
-            <View style={styles.modalActions}>
-              <Pressable style={styles.secondaryButton} onPress={closeSportModal}>
-                <Text style={styles.secondaryButtonText}>{t("label.cancel")}</Text>
-              </Pressable>
-              <Pressable
-                style={styles.primaryButton}
-                onPress={requestSaveSportModal}
-                ref={tutorialSportSaveRef}
-                collapsable={false}
-              >
-                <Text style={styles.primaryButtonText}>{t("label.save")}</Text>
-              </Pressable>
-            </View>
-          </View>
-          {tutorialOverlayInModal ? (
-            <View style={styles.tutorialPortal} pointerEvents="box-none">
-              {renderTutorialOverlay()}
-            </View>
-          ) : null}
-        </View>
-      </Modal>
-    );
-  };
+  const renderSportModal = () =>
+    renderSportModalView({
+      ActionGlyph,
+      adjustIncrementalTimeFactor,
+      applyStandardSport,
+      canDecreaseDifficulty,
+      canDecreaseIncrementalTimeFactor,
+      canIncreaseDifficulty,
+      canIncreaseIncrementalTimeFactor,
+      categories,
+      closeSportModal,
+      creditLockExpiresAtValue,
+      customSuggestionLabel,
+      customSuggestionUsed,
+      difficultyLockActive,
+      editingDifficultyMinimum,
+      editingSportId,
+      handleDifficultyButtonPress,
+      handleSportNameChange,
+      handleUseSearchAsCustom,
+      isCustomSportMode,
+      isSportModalOpen,
+      language,
+      newCategoryId,
+      newDifficultyLevel,
+      newIcon,
+      newIncrementalTimeEnabled,
+      newIncrementalTimeFactor,
+      newName,
+      newType,
+      newWeightExercise,
+      openColorPicker,
+      renderTutorialOverlay,
+      requestSaveSportModal,
+      screenTimeFeaturesEnabled,
+      selectedStandardSportId,
+      setCategoriesModalOpen,
+      setInfoModalKey,
+      setNewCategoryId,
+      setNewDifficultyLevel,
+      setNewIcon,
+      setNewIncrementalTimeEnabled,
+      setNewIncrementalTimeFactor,
+      setNewRateMinutes,
+      setNewType,
+      setNewWeightExercise,
+      setShowIconInput,
+      showCreditLockAlert,
+      showCustomSuggestionButton,
+      showIconInput,
+      sportModalColorId,
+      standardSportSuggestions,
+      startHoldRepeat,
+      stopHoldRepeat,
+      t,
+      tutorialOverlayInModal,
+      tutorialSportDifficultyRef,
+      tutorialSportIconRef,
+      tutorialSportNameRef,
+      tutorialSportSaveRef,
+      tutorialSportTypeRef,
+      tutorialSportWeightRef,
+    });
 
-  const renderCategoriesModal = () => {
-    if (!categoriesModalOpen) {
-      return null;
-    }
-    return (
-      <Modal
-        visible={categoriesModalOpen}
-        animationType="fade"
-        transparent
-        onRequestClose={() => setCategoriesModalOpen(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalCard}>
-            <Text style={styles.modalTitle}>{t("label.manageCategories")}</Text>
-            <ScrollView style={styles.categoryListScroll}>
-              {categories.length === 0 ? (
-                <Text style={styles.helperText}>{t("label.noCategoriesYet")}</Text>
-              ) : (
-                categories.map((category) => {
-                  const count = sports.filter(
-                    (sport) => sport.categoryId === category.id
-                  ).length;
-                  const isRenaming = categoryRenameId === category.id;
-                  return (
-                    <View key={category.id} style={styles.categoryRow}>
-                      {isRenaming ? (
-                        <TextInput
-                          style={[styles.input, styles.categoryRenameInput]}
-                          value={categoryRenameValue}
-                          onChangeText={setCategoryRenameValue}
-                          autoFocus
-                          onSubmitEditing={() =>
-                            renameCategory(category.id, categoryRenameValue)
-                          }
-                        />
-                      ) : (
-                        <Pressable
-                          style={styles.categoryRowNameButton}
-                          onPress={() => {
-                            setCategoryRenameId(category.id);
-                            setCategoryRenameValue(category.name);
-                          }}
-                        >
-                          <Text style={styles.categoryRowName}>
-                            {displayCategoryName(category)}
-                          </Text>
-                          <Text style={styles.categoryRowCount}>
-                            {t("label.categorySportCount", { count })}
-                          </Text>
-                        </Pressable>
-                      )}
-                      <View style={styles.categoryRowActions}>
-                        {isRenaming ? (
-                          <Pressable
-                            style={styles.iconAction}
-                            onPress={() =>
-                              renameCategory(category.id, categoryRenameValue)
-                            }
-                          >
-                            <Text style={styles.categoryRowConfirm}>✓</Text>
-                          </Pressable>
-                        ) : null}
-                        <Pressable
-                          style={styles.iconAction}
-                          onPress={() => startDeleteCategory(category.id)}
-                        >
-                          <ActionGlyph type="delete" color={COLORS.text} />
-                        </Pressable>
-                      </View>
-                    </View>
-                  );
-                })
-              )}
-            </ScrollView>
-            <View style={styles.categoryAddRow}>
-              <TextInput
-                style={[styles.input, styles.categoryAddInput]}
-                value={newCategoryName}
-                onChangeText={setNewCategoryName}
-                placeholder={t("label.newCategoryPlaceholder")}
-                placeholderTextColor="#7a7a7a"
-                onSubmitEditing={() => createCategory(newCategoryName)}
-              />
-              <Pressable
-                style={[styles.primaryButton, styles.categoryAddButton]}
-                onPress={() => createCategory(newCategoryName)}
-              >
-                <Text style={styles.primaryButtonText}>+</Text>
-              </Pressable>
-            </View>
-            <Pressable
-              style={styles.secondaryButton}
-              onPress={() => setCategoriesModalOpen(false)}
-            >
-              <Text style={styles.secondaryButtonText}>{t("label.close")}</Text>
-            </Pressable>
-          </View>
-        </View>
-      </Modal>
-    );
-  };
+  const renderCategoriesModal = () =>
+    renderCategoriesModalView({
+      ActionGlyph,
+      categories,
+      categoriesModalOpen,
+      categoryRenameId,
+      categoryRenameValue,
+      createCategory,
+      newCategoryName,
+      renameCategory,
+      setCategoriesModalOpen,
+      setCategoryRenameId,
+      setCategoryRenameValue,
+      setNewCategoryName,
+      sports,
+      startDeleteCategory,
+      t,
+    });
 
-  const renderCategoryDeleteModal = () => {
-    if (!categoryPendingDeleteId) {
-      return null;
-    }
-    const pendingCategory = categories.find(
-      (category) => category.id === categoryPendingDeleteId
-    );
-    const sportsInPendingCategory = sports.filter(
-      (sport) => sport.categoryId === categoryPendingDeleteId
-    );
-    const otherCategoriesForMove = categories.filter(
-      (category) => category.id !== categoryPendingDeleteId
-    );
-    const moveBlocked =
-      sportsInPendingCategory.length > 0 &&
-      categoryDeleteResolution === "move" &&
-      !categoryDeleteTargetId;
-    return (
-      <Modal
-        visible={!!categoryPendingDeleteId}
-        animationType="fade"
-        transparent
-        onRequestClose={cancelDeleteCategory}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalCard}>
-            <Text style={[styles.modalTitle, styles.categoryDeleteWarningTitle]}>
-              {t("label.categoryDeleteWarningTitle")}
-            </Text>
-            <Text style={styles.modalSubtitle}>
-              {t("label.categoryDeleteWarningBody", {
-                name: pendingCategory?.name || "",
-              })}
-            </Text>
-            {sportsInPendingCategory.length > 0 ? (
-              <>
-                <Text style={styles.helperText}>
-                  {t("label.categoryDeleteSportsCount", {
-                    count: sportsInPendingCategory.length,
-                  })}
-                </Text>
-                <View style={styles.categoryDeleteChoiceRow}>
-                  <Pressable
-                    style={[
-                      styles.quickActionButton,
-                      categoryDeleteResolution === "delete" &&
-                        styles.quickActionButtonActive,
-                    ]}
-                    onPress={() => setCategoryDeleteResolution("delete")}
-                  >
-                    <Text
-                      style={[
-                        styles.quickActionText,
-                        categoryDeleteResolution === "delete" &&
-                          styles.quickActionTextActive,
-                      ]}
-                    >
-                      {t("label.categoryDeleteSportsToo")}
-                    </Text>
-                  </Pressable>
-                  {otherCategoriesForMove.length > 0 ? (
-                    <Pressable
-                      style={[
-                        styles.quickActionButton,
-                        categoryDeleteResolution === "move" &&
-                          styles.quickActionButtonActive,
-                      ]}
-                      onPress={() => setCategoryDeleteResolution("move")}
-                    >
-                      <Text
-                        style={[
-                          styles.quickActionText,
-                          categoryDeleteResolution === "move" &&
-                            styles.quickActionTextActive,
-                        ]}
-                      >
-                        {t("label.categoryDeleteMoveSports")}
-                      </Text>
-                    </Pressable>
-                  ) : null}
-                </View>
-                {categoryDeleteResolution === "move" ? (
-                  <View style={styles.quickActionsRow}>
-                    {otherCategoriesForMove.map((category) => (
-                      <Pressable
-                        key={category.id}
-                        style={[
-                          styles.quickActionButton,
-                          categoryDeleteTargetId === category.id &&
-                            styles.quickActionButtonActive,
-                        ]}
-                        onPress={() => setCategoryDeleteTargetId(category.id)}
-                      >
-                        <Text
-                          style={[
-                            styles.quickActionText,
-                            categoryDeleteTargetId === category.id &&
-                              styles.quickActionTextActive,
-                          ]}
-                        >
-                          {displayCategoryName(category)}
-                        </Text>
-                      </Pressable>
-                    ))}
-                  </View>
-                ) : null}
-              </>
-            ) : null}
-            <View style={styles.modalActions}>
-              <Pressable style={styles.secondaryButton} onPress={cancelDeleteCategory}>
-                <Text style={styles.secondaryButtonText}>{t("label.cancel")}</Text>
-              </Pressable>
-              <Pressable
-                style={[
-                  styles.primaryButton,
-                  styles.detailDangerButton,
-                  moveBlocked && styles.categoryDeleteButtonDisabled,
-                ]}
-                disabled={moveBlocked}
-                onPress={confirmDeleteCategory}
-              >
-                <Text style={styles.primaryButtonText}>
-                  {t("label.categoryDeleteConfirmButton")}
-                </Text>
-              </Pressable>
-            </View>
-          </View>
-        </View>
-      </Modal>
-    );
-  };
+  const renderCategoryDeleteModal = () =>
+    renderCategoryDeleteModalView({
+      cancelDeleteCategory,
+      categories,
+      categoryDeleteResolution,
+      categoryDeleteTargetId,
+      categoryPendingDeleteId,
+      confirmDeleteCategory,
+      setCategoryDeleteResolution,
+      setCategoryDeleteTargetId,
+      sports,
+      t,
+    });
 
-  const renderColorPickerModal = () => {
-    if (!colorPickerVisible) {
-      return null;
-    }
-    return (
-      <Modal
-        visible
-        animationType="slide"
-        transparent
-        onRequestClose={() => setColorPickerVisible(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={[styles.modalCard, styles.colorPickerCard]}>
-            <Text style={styles.modalTitle}>{t("label.chooseSportColor")}</Text>
-            <Text style={styles.modalSubtitle}>
-              {t("label.chooseSportColorHint")}
-            </Text>
-            <View style={styles.colorPickerGrid}>
-              {SPORT_COLOR_POOL.map((color, index) => (
-                <Pressable
-                  key={`sport-color-${color}-${index}`}
-                  style={[
-                    styles.colorPickerSwatch,
-                    colorPickerSelection === index &&
-                      styles.colorPickerSwatchActive,
-                    { backgroundColor: color },
-                  ]}
-                  onPress={() => setColorPickerSelection(index)}
-                />
-              ))}
-            </View>
-            <View style={styles.modalActions}>
-              <Pressable
-                style={styles.secondaryButton}
-                onPress={() => setColorPickerVisible(false)}
-              >
-                <Text style={styles.secondaryButtonText}>
-                  {t("label.cancel")}
-                </Text>
-              </Pressable>
-              <Pressable
-                style={styles.primaryButton}
-                onPress={() => {
-                  if (Number.isInteger(colorPickerSelection)) {
-                    setSportModalColorId(colorPickerSelection);
-                  }
-                  setColorPickerVisible(false);
-                }}
-              >
-                <Text style={styles.primaryButtonText}>
-                  {t("label.confirm")}
-                </Text>
-              </Pressable>
-            </View>
-          </View>
-        </View>
-      </Modal>
-    );
-  };
+  const renderColorPickerModal = () =>
+    renderColorPickerModalView({
+      colorPickerSelection,
+      colorPickerVisible,
+      setColorPickerSelection,
+      setColorPickerVisible,
+      setSportModalColorId,
+      t,
+    });
 
   const renderSickLimitSettingsModal = () => {
     if (!isSickLimitSettingsOpen) {
@@ -5257,210 +4435,36 @@ const canDeleteSport = (sport) => !sport.nonDeletable;
     );
   };
 
-  const renderInfoModal = () => {
-    if (!infoModalKey) {
-      return null;
-    }
-    return (
-      <Modal
-        visible={!!infoModalKey}
-        animationType="fade"
-        transparent
-        onRequestClose={() => setInfoModalKey(null)}
-      >
-        <Pressable
-          style={styles.modalOverlay}
-          onPress={() => setInfoModalKey(null)}
-        >
-          <Pressable
-            style={styles.modalCard}
-            onPress={(event) => event.stopPropagation()}
-          >
-            <Text style={styles.modalTitle}>
-              {infoModalKey === "type"
-                ? t("label.typeInfoTitle")
-                : infoModalKey === "difficulty"
-                ? t("label.difficultyLabel")
-                : t("label.weightExerciseInfoTitle")}
-            </Text>
-            <Text style={styles.modalSubtitle}>
-              {infoModalKey === "type"
-                ? t("label.typeHelp")
-                : infoModalKey === "difficulty"
-                ? t("label.difficultyDescription")
-                : t("label.weightExerciseInfoBody")}
-            </Text>
-            {infoModalKey === "difficulty" && screenTimeFeaturesEnabled ? (
-              <View style={styles.difficultyFormulaList}>
-                <View style={styles.difficultyFormulaRow}>
-                  <Text style={styles.difficultyFormulaLabel}>
-                    {t("label.formulaTimeBased")}
-                  </Text>
-                  <Text style={styles.difficultyFormulaValue}>
-                    {t("label.formulaTimeUnit")} ×{" "}
-                    {formatFactorValue(ADMIN_FACTOR_TIME)} ×{" "}
-                    {t("label.formulaUserFactor")}
-                  </Text>
-                </View>
-                <View style={styles.difficultyFormulaRow}>
-                  <Text style={styles.difficultyFormulaLabel}>
-                    {t("label.formulaRepsBased")}
-                  </Text>
-                  <Text style={styles.difficultyFormulaValue}>
-                    {repsShort} × {formatFactorValue(ADMIN_FACTOR_REPS)} ×{" "}
-                    {t("label.formulaUserFactor")}
-                  </Text>
-                </View>
-                <View style={styles.difficultyFormulaRow}>
-                  <Text style={styles.difficultyFormulaLabel}>
-                    {t("label.formulaWeighted")}
-                  </Text>
-                  <Text style={styles.difficultyFormulaValue}>
-                    {t("label.weightUnit")} × {repsShort} ×{" "}
-                    {t("label.formulaUserFactor")} ×{" "}
-                    {formatFactorValue(ADMIN_FACTOR_WEIGHTED)}
-                  </Text>
-                </View>
-              </View>
-            ) : null}
-            <View style={styles.modalActions}>
-              <Pressable
-                style={styles.secondaryButton}
-                onPress={() => setInfoModalKey(null)}
-              >
-                <Text style={styles.secondaryButtonText}>{t("label.close")}</Text>
-              </Pressable>
-            </View>
-          </Pressable>
-        </Pressable>
-      </Modal>
-    );
-  };
+  const renderInfoModal = () =>
+    renderInfoModalView({
+      infoModalKey,
+      repsShort,
+      screenTimeFeaturesEnabled,
+      setInfoModalKey,
+      t,
+    });
 
-  const renderManualTimeModal = () => {
-    if (!isManualTimeModalOpen || !selectedSport || selectedSport.type !== "time") {
-      return null;
-    }
-    const manualTimeInputSeconds = manualTimeSecondsFromParts(
+  const renderManualTimeModal = () =>
+    renderManualTimeModalView({
+      handleManualTimeLog,
+      isManualTimeModalOpen,
       manualTimeHours,
+      manualTimeHoursRef,
+      manualTimeKm,
+      manualTimeKmRef,
       manualTimeMinutes,
-      manualTimeSeconds
-    );
-    const manualTimeKmValue = parsePositiveNumber(manualTimeKm);
-    const manualTimePreviewSeconds =
-      manualTimeInputSeconds > 0
-        ? screenSecondsForEntry(selectedSport, {
-            seconds: manualTimeInputSeconds,
-            km: manualTimeKmValue,
-          })
-        : 0;
-    return (
-      <Modal
-        visible={isManualTimeModalOpen}
-        animationType="slide"
-        transparent
-        onRequestClose={() => setIsManualTimeModalOpen(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={[styles.modalCard, styles.manualTimeModalCard]}>
-            <Text style={styles.modalTitle}>{t("label.manualTimeEntryTitle")}</Text>
-            <Text style={styles.modalSubtitle}>{t("label.manualTimeEntryHint")}</Text>
-            <View style={styles.manualTimeModalBody}>
-              <View style={styles.manualTimeInputsRow}>
-                <View style={styles.manualTimeInputWrap}>
-                  <Text style={styles.manualTimeInputLabel}>
-                    {t("label.manualTimeEntryHours")}
-                  </Text>
-                  <TextInput
-                    style={[styles.input, styles.manualTimeInput]}
-                    ref={manualTimeHoursRef}
-                    value={manualTimeHours}
-                    onChangeText={setManualTimeHours}
-                    placeholder={t("label.manualTimeEntryHours")}
-                    placeholderTextColor="#7a7a7a"
-                    keyboardType="decimal-pad"
-                    maxLength={5}
-                  />
-                </View>
-                <View style={styles.manualTimeInputWrap}>
-                  <Text style={styles.manualTimeInputLabel}>
-                    {t("label.manualTimeEntryMinutes")}
-                  </Text>
-                  <TextInput
-                    style={[styles.input, styles.manualTimeInput]}
-                    ref={manualTimeMinutesRef}
-                    value={manualTimeMinutes}
-                    onChangeText={setManualTimeMinutes}
-                    placeholder={t("label.manualTimeEntryMinutes")}
-                    placeholderTextColor="#7a7a7a"
-                    keyboardType="decimal-pad"
-                    maxLength={5}
-                  />
-                </View>
-                <View style={styles.manualTimeInputWrap}>
-                  <Text style={styles.manualTimeInputLabel}>
-                    {t("label.manualTimeEntrySeconds")}
-                  </Text>
-                  <TextInput
-                    style={[styles.input, styles.manualTimeInput]}
-                    ref={manualTimeSecondsRef}
-                    value={manualTimeSeconds}
-                    onChangeText={setManualTimeSeconds}
-                    placeholder={t("label.manualTimeEntrySeconds")}
-                    placeholderTextColor="#7a7a7a"
-                    keyboardType="number-pad"
-                    maxLength={2}
-                  />
-                </View>
-              </View>
-              <View style={styles.manualTimeInputsRow}>
-                <View style={styles.manualTimeInputWrap}>
-                  <Text style={styles.manualTimeInputLabel}>
-                    {t("label.distanceKm")}
-                  </Text>
-                  <TextInput
-                    style={[styles.input, styles.manualTimeInput]}
-                    ref={manualTimeKmRef}
-                    value={manualTimeKm}
-                    onChangeText={setManualTimeKm}
-                    placeholder="5.0"
-                    placeholderTextColor="#7a7a7a"
-                    keyboardType="decimal-pad"
-                    maxLength={6}
-                  />
-                </View>
-              </View>
-              <Text style={styles.manualEntryHelper}>
-                {t("label.distanceKmHint")}
-              </Text>
-              {screenTimeFeaturesEnabled ? (
-                <Text style={styles.manualEntryPreview}>
-                  {t("label.manualTimeEntryPreview")}:{" "}
-                  {formatScreenTime(manualTimePreviewSeconds)}
-                </Text>
-              ) : null}
-            </View>
-            <View style={styles.modalActions}>
-              <Pressable
-                style={styles.secondaryButton}
-                onPress={() => setIsManualTimeModalOpen(false)}
-              >
-                <Text style={styles.secondaryButtonText}>{t("label.cancel")}</Text>
-              </Pressable>
-              <Pressable
-                style={styles.primaryButton}
-                onPress={handleManualTimeLog}
-              >
-                <Text style={styles.primaryButtonText}>
-                  {t("label.manualTimeEntryButton")}
-                </Text>
-              </Pressable>
-            </View>
-          </View>
-        </View>
-      </Modal>
-    );
-  };
+      manualTimeMinutesRef,
+      manualTimeSeconds,
+      manualTimeSecondsRef,
+      screenTimeFeaturesEnabled,
+      selectedSport,
+      setIsManualTimeModalOpen,
+      setManualTimeHours,
+      setManualTimeKm,
+      setManualTimeMinutes,
+      setManualTimeSeconds,
+      t,
+    });
 
   const handleStart = () => {
     resumeEntryRef.current = null;
@@ -8118,351 +7122,24 @@ const getSpeechLocale = () => {
     };
   }, [tutorialTarget, tutorialStepIndex]);
 
-  const renderTutorialOverlay = () => {
-    if (!tutorialActive || !tutorialStep) {
-      return null;
-    }
-    const target = tutorialTarget;
-    const hasTarget =
-      target &&
-      Number.isFinite(target.x) &&
-      Number.isFinite(target.y) &&
-      Number.isFinite(target.width) &&
-      Number.isFinite(target.height);
-    const usesTarget = !tutorialStep.hideHighlight && hasTarget;
-    const effectiveTarget = usesTarget ? target : null;
-    const hasEffectiveTarget = !!effectiveTarget;
-    const basePadding = 14;
-    const paddingByStep = {
-      "tutorial.step.track.title": 8,
-      "tutorial.step.addSport.title": 10,
-      "tutorial.step.createSportName.title": 6,
-      "tutorial.step.createSportIcon.title": 6,
-      "tutorial.step.createSportType.title": 6,
-      "tutorial.step.createSportDifficulty.title": 6,
-      "tutorial.step.createSportWeight.title": 6,
-      "tutorial.step.createSportSave.title": 8,
-    };
-    const highlightPadding =
-      paddingByStep[tutorialStep.titleKey] ?? basePadding;
-    const minWidthByStep = {
-      "tutorial.step.track.title": 48,
-    };
-    const minHeightByStep = {
-      "tutorial.step.track.title": 32,
-    };
-    const minHighlightWidth = minWidthByStep[tutorialStep.titleKey] ?? 56;
-    const minHighlightHeight = minHeightByStep[tutorialStep.titleKey] ?? 40;
-    const highlightScaleByStep = {
-      "tutorial.step.track.title": 0.7,
-      "tutorial.step.samplePushupInfo.title": 0.7,
-    };
-    const highlightScale = highlightScaleByStep[tutorialStep.titleKey] ?? 1;
-    const safeTargetWidth = effectiveTarget?.width ?? 0;
-    const safeTargetHeight = effectiveTarget?.height ?? 0;
-    const baseWidth = Math.max(safeTargetWidth + highlightPadding * 2, minHighlightWidth);
-    const baseHeight = Math.max(
-      safeTargetHeight + highlightPadding * 2,
-      minHighlightHeight
-    );
-    const forcedHighlightWidthByStep = {
-      "tutorial.step.track.title": width - 32,
-    };
-    const forcedHighlightLeftByStep = {
-      "tutorial.step.track.title": 16,
-    };
-    const baseHighlightWidth =
-      hasEffectiveTarget ? Math.max(baseWidth * highlightScale, minHighlightWidth) : 64;
-    const forcedWidth = forcedHighlightWidthByStep[tutorialStep.titleKey];
-    const highlightWidth = forcedWidth
-      ? Math.min(Math.max(forcedWidth, 64), Math.max(width - 32, 0))
-      : baseHighlightWidth;
-    const highlightHeight =
-      hasEffectiveTarget
-        ? Math.max(baseHeight * highlightScale, minHighlightHeight)
-        : 64;
-    const offsetYByStep = {
-      "tutorial.step.back.title": -8,
-      "tutorial.step.openSettings.title": -2,
-      "tutorial.step.workout.title": -4,
-      "tutorial.step.stats.title": -4,
-      "tutorial.step.chooseAppAction.title": height * 0.05,
-    };
-    const offsetXByStep = {
-      // Additional horizontal adjustments can be added here.
-    };
-    const overlayX = overlayOffset?.x ?? 0;
-    const overlayY = overlayOffset?.y ?? 0;
-    const desiredLeft = hasEffectiveTarget
-      ? effectiveTarget.x -
-        highlightPadding -
-        overlayX +
-        (offsetXByStep[tutorialStep.titleKey] ?? 0)
-      : (width - highlightWidth) / 2;
-    const desiredTop = hasEffectiveTarget
-      ? effectiveTarget.y -
-        highlightPadding -
-        overlayY +
-        (offsetYByStep[tutorialStep.titleKey] ?? 0)
-      : (height - highlightHeight) / 2;
-    const horizontalMax = Math.max(width - highlightWidth, 0);
-    const verticalMax = Math.max(height - highlightHeight, 0);
-    const forcedLeft = forcedHighlightLeftByStep[tutorialStep.titleKey];
-    const highlightLeft =
-      forcedLeft !== undefined
-        ? Math.min(Math.max(forcedLeft, 0), horizontalMax)
-        : Math.min(Math.max(desiredLeft, 0), horizontalMax);
-    const highlightTop = Math.min(
-      Math.max(desiredTop, 0),
-      verticalMax
-    );
-    const centerX = highlightLeft + highlightWidth / 2;
-    const centerY = highlightTop + highlightHeight / 2;
-    const cardWidth = Math.min(320, width - 32);
-    const estimatedCardHeight = tutorialCardHeight || 160;
-    const spaceAbove = centerY - highlightHeight / 2 - 12;
-    const spaceBelow = height - (centerY + highlightHeight / 2) - 12;
-    const preferBelow = spaceBelow >= estimatedCardHeight || spaceBelow >= spaceAbove;
-    const exitButtonSafe = 72;
-    const maxTop = Math.max(16, height - estimatedCardHeight - exitButtonSafe);
-    const safeCenterTop = Math.max(
-      16,
-      Math.min((height - estimatedCardHeight) / 2, height - estimatedCardHeight - 16)
-    );
-    const safeCenterLeft = Math.max(
-      16,
-      Math.min((width - cardWidth) / 2, width - cardWidth - 16)
-    );
-    let cardTop = preferBelow
-      ? centerY + highlightHeight / 2 + 12
-      : centerY - highlightHeight / 2 - 12 - estimatedCardHeight;
-    cardTop = Math.min(maxTop, Math.max(16, cardTop));
-    const cardLeft = Math.min(
-      width - cardWidth - 16,
-      Math.max(16, centerX - cardWidth / 2)
-    );
-    const cardDock = tutorialStep.cardDock;
-    const dockTop = Math.min(16, Math.max(0, height - estimatedCardHeight - 16));
-    const dockLeft = Math.min(16, Math.max(0, width - cardWidth - 16));
-    const finalCardTop =
-      cardDock === "top"
-        ? dockTop
-        : tutorialStep.centerCard
-        ? safeCenterTop
-        : cardTop;
-    const finalCardLeft =
-      cardDock === "top"
-        ? dockLeft
-        : tutorialStep.centerCard
-        ? safeCenterLeft
-        : cardLeft;
-    const highlightBottom = highlightTop + highlightHeight;
-    const highlightRight = highlightLeft + highlightWidth;
-    const pointerSize = 56;
-    const pointerSpacing = 12;
-    const pointerCenterX = highlightLeft + highlightWidth / 2;
-    const pointerTop = Math.min(
-      Math.max(
-        highlightBottom - pointerSize + 8,
-        pointerSpacing
-      ),
-      height - pointerSize - pointerSpacing
-    );
-    const pointerLeft = Math.min(
-      Math.max(pointerCenterX - pointerSize / 2, pointerSpacing),
-      width - pointerSize - pointerSpacing
-    );
-    const showHighlight = hasEffectiveTarget && !tutorialStep.hideHighlight;
-    const shouldBlockTouches = tutorialStep.blocksTouches ?? true;
-    const blockTargetTouches =
-      tutorialStep.blockTargetTouches ?? !tutorialStep.requiresAction;
-    const showPointer = tutorialStep.requiresAction && hasEffectiveTarget;
-    const highlightBackground =
-      tutorialStep.highlightColor ??
-      (tutorialStep.requiresAction
-        ? "rgba(249, 115, 22, 0.12)"
-        : "rgba(249, 115, 22, 0.06)");
-    const defaultMaskColor = tutorialStep.requiresAction
-      ? "rgba(2, 6, 23, 0.72)"
-      : "rgba(2, 6, 23, 0.54)";
-    const maskColor = tutorialStep.maskColor ?? defaultMaskColor;
-    const blockingResponder = { onStartShouldSetResponder: () => true };
-    const touchProps = shouldBlockTouches
-      ? { ...blockingResponder, pointerEvents: "auto" }
-      : { pointerEvents: "none" };
-    const bodyText = tutorialStep.bodyKey ? t(tutorialStep.bodyKey) : null;
-    const actionLabelKey = tutorialStep.actionLabelKey;
-    const defaultActionLabel = isTutorialLastStep
-      ? t("tutorial.cta.done")
-      : t("tutorial.cta.next");
-    const actionLabel = actionLabelKey
-      ? t(actionLabelKey)
-      : defaultActionLabel;
-    const actionHandler = isTutorialLastStep ? completeTutorial : advanceTutorial;
-    const showInlineAction = !!tutorialStep.inlineAction;
-    const showFooterAction = !tutorialStep.requiresAction && !showInlineAction;
-    const renderBlockingAreas = () => {
-      if (!hasEffectiveTarget) {
-        return (
-          <View
-            style={[
-              styles.tutorialBackdrop,
-              StyleSheet.absoluteFillObject,
-              { backgroundColor: maskColor },
-            ]}
-            {...(shouldBlockTouches ? blockingResponder : {})}
-            pointerEvents={shouldBlockTouches ? "auto" : "none"}
-          />
-        );
-      }
-      return (
-        <>
-          <View
-            style={[
-              styles.tutorialBlockingLayer,
-              {
-                left: 0,
-                right: 0,
-                top: 0,
-                height: highlightTop,
-                backgroundColor: maskColor,
-              },
-            ]}
-            {...touchProps}
-          />
-          <View
-            style={[
-              styles.tutorialBlockingLayer,
-              {
-                left: 0,
-                right: 0,
-                top: highlightBottom,
-                bottom: 0,
-                backgroundColor: maskColor,
-              },
-            ]}
-            {...touchProps}
-          />
-          <View
-            style={[
-              styles.tutorialBlockingLayer,
-              {
-                left: 0,
-                top: highlightTop,
-                width: highlightLeft,
-                height: highlightHeight,
-                backgroundColor: maskColor,
-              },
-            ]}
-            {...touchProps}
-          />
-          <View
-            style={[
-              styles.tutorialBlockingLayer,
-              {
-                top: highlightTop,
-                left: highlightRight,
-                right: 0,
-                height: highlightHeight,
-                backgroundColor: maskColor,
-              },
-            ]}
-            {...touchProps}
-          />
-        </>
-      );
-    };
-
-    return (
-      <View
-        style={styles.tutorialOverlay}
-        pointerEvents="box-none"
-        ref={tutorialOverlayRef}
-      >
-        {renderBlockingAreas()}
-          {showHighlight ? (
-            <View
-              style={[
-                styles.tutorialHighlight,
-                {
-                  width: highlightWidth,
-                  height: highlightHeight,
-                  left: highlightLeft,
-                  top: highlightTop,
-                  backgroundColor: highlightBackground,
-                },
-              ]}
-              {...(blockTargetTouches ? blockingResponder : {})}
-              pointerEvents={blockTargetTouches ? "auto" : "none"}
-            />
-          ) : null}
-        {showPointer ? (
-          <Animated.View
-            style={[
-              styles.tutorialPointer,
-              {
-                left: pointerLeft,
-                top: pointerTop,
-                transform: [{ scale: tutorialFingerScale }],
-              },
-            ]}
-            pointerEvents="none"
-          >
-            <Text style={styles.tutorialPointerText}>👆</Text>
-          </Animated.View>
-        ) : null}
-        <Pressable style={styles.tutorialExitButton} onPress={finishTutorial}>
-          <Text style={styles.tutorialExitText}>{t("tutorial.cta.exit")}</Text>
-        </Pressable>
-        <View
-          style={[
-            styles.tutorialCard,
-            { width: cardWidth, left: finalCardLeft, top: finalCardTop },
-          ]}
-          onLayout={(event) => {
-            const nextHeight = event.nativeEvent.layout.height;
-            if (Math.abs(nextHeight - tutorialCardHeight) > 1) {
-              setTutorialCardHeight(nextHeight);
-            }
-          }}
-        >
-          <View
-            style={[
-              styles.tutorialTitleRow,
-              showInlineAction && styles.tutorialTitleRowInline,
-            ]}
-          >
-            <Text style={styles.tutorialTitle}>{t(tutorialStep.titleKey)}</Text>
-            {showInlineAction ? (
-              <Pressable
-                style={[
-                  styles.tutorialActionButton,
-                  styles.tutorialActionPrimary,
-                  styles.tutorialInlineActionButton,
-                ]}
-                onPress={actionHandler}
-              >
-                <Text style={styles.tutorialActionPrimaryText}>{actionLabel}</Text>
-              </Pressable>
-            ) : null}
-          </View>
-          {bodyText ? (
-            <Text style={styles.tutorialBody}>{bodyText}</Text>
-          ) : null}
-          {showFooterAction ? (
-            <View style={styles.tutorialActions}>
-              <Pressable
-                style={[styles.tutorialActionButton, styles.tutorialActionPrimary]}
-                onPress={actionHandler}
-              >
-                <Text style={styles.tutorialActionPrimaryText}>{actionLabel}</Text>
-              </Pressable>
-            </View>
-          ) : null}
-        </View>
-      </View>
-    );
-  };
+  const renderTutorialOverlay = () =>
+    renderTutorialOverlayView({
+      advanceTutorial,
+      completeTutorial,
+      finishTutorial,
+      height,
+      isTutorialLastStep,
+      overlayOffset,
+      setTutorialCardHeight,
+      t,
+      tutorialActive,
+      tutorialCardHeight,
+      tutorialFingerScale,
+      tutorialOverlayRef,
+      tutorialStep,
+      tutorialTarget,
+      width,
+    });
 
   const todayStats = useMemo(() => {
     if (!selectedSport) {
@@ -8907,59 +7584,13 @@ const getSpeechLocale = () => {
     rollingEarnedSeconds,
     carryoverEntriesTotalSeconds,
   ]);
-  const renderAccessibilityDisclosureModal = () => (
-        <Modal
-          visible={accessibilityDisclosureVisible}
-          transparent
-          animationType="fade"
-          onRequestClose={cancelAccessibilityDisclosure}
-        >
-          <View style={styles.accessibilityDisclosureOverlay}>
-            <View style={styles.accessibilityDisclosureModal}>
-              <Text style={styles.accessibilityDisclosureTitle}>
-                {t("label.accessibilityDisclosureTitle")}
-              </Text>
-              <Text style={styles.accessibilityDisclosureBody}>
-                {t("label.accessibilityDisclosureBody")}
-              </Text>
-              <View style={styles.accessibilityDisclosureActions}>
-                <Pressable
-                  style={[
-                    styles.accessibilityDisclosureButton,
-                    styles.accessibilityDisclosurePrimary,
-                  ]}
-                  onPress={confirmAccessibilityDisclosure}
-                >
-                  <Text
-                    style={[
-                      styles.accessibilityDisclosureButtonText,
-                      styles.accessibilityDisclosurePrimaryText,
-                    ]}
-                  >
-                    {t("label.accessibilityDisclosureConfirm")}
-                  </Text>
-                </Pressable>
-                <Pressable
-                  style={[
-                    styles.accessibilityDisclosureButton,
-                    styles.accessibilityDisclosureSecondary,
-                  ]}
-                  onPress={cancelAccessibilityDisclosure}
-                >
-                  <Text
-                    style={[
-                      styles.accessibilityDisclosureButtonText,
-                      styles.accessibilityDisclosureSecondaryText,
-                    ]}
-                  >
-                    {t("label.accessibilityDisclosureCancel")}
-                  </Text>
-                </Pressable>
-              </View>
-            </View>
-          </View>
-        </Modal>
-  );
+  const renderAccessibilityDisclosureModal = () =>
+    renderAccessibilityDisclosureModalView({
+      accessibilityDisclosureVisible,
+      cancelAccessibilityDisclosure,
+      confirmAccessibilityDisclosure,
+      t,
+    });
 
   const ONBOARDING_STARTER_IDS = ["pushups", "bodyweight_squat", "jogging"];
   const finishOnboarding = async () => {
@@ -9010,250 +7641,30 @@ const getSpeechLocale = () => {
     setTutorialSeen(true);
   };
 
-  const renderOnboarding = () => {
-    const steps = isAndroid
-      ? ["welcome", "apps", "sports", "permissions"]
-      : ["welcome", "sports"];
-    const stepIndex = Math.min(onboardingStep, steps.length - 1);
-    const step = steps[stepIndex];
-    const isLast = stepIndex === steps.length - 1;
-    const goNext = () => {
-      if (isLast) {
-        finishOnboarding();
-        return;
-      }
-      if (steps[stepIndex + 1] === "apps" && installedApps.length === 0) {
-        loadInstalledApps();
-      }
-      setOnboardingStep(stepIndex + 1);
-    };
-    const controlled = settings.controlledApps || [];
-    return (
-      <SafeAreaView style={styles.container}>
-        <ScrollView
-          contentContainerStyle={[
-            styles.onboardingContent,
-            { paddingTop: 24 + (safeAreaInsets.top || 0) },
-          ]}
-        >
-          <View style={styles.onboardingDots}>
-            {steps.map((key, index) => (
-              <View
-                key={key}
-                style={[
-                  styles.onboardingDot,
-                  index <= stepIndex && styles.onboardingDotActive,
-                ]}
-              />
-            ))}
-          </View>
-          <Text style={styles.onboardingStepLabel}>
-            {t("label.onboardingStep", {
-              current: stepIndex + 1,
-              total: steps.length,
-            })}
-          </Text>
-          {step === "welcome" ? (
-            <View>
-              <Text style={styles.onboardingTitle}>
-                {t("label.onboardingWelcomeTitle")}
-              </Text>
-              <Text style={styles.onboardingBody}>
-                {t("label.onboardingWelcomeBody")}
-              </Text>
-              <View style={styles.onboardingExample}>
-                <Text style={styles.onboardingExampleText}>
-                  {t("label.onboardingWelcomeExample")}
-                </Text>
-              </View>
-            </View>
-          ) : null}
-          {step === "apps" ? (
-            <View>
-              <Text style={styles.onboardingTitle}>
-                {t("label.onboardingAppsTitle")}
-              </Text>
-              <Text style={styles.onboardingBody}>
-                {t("label.onboardingAppsBody")}
-              </Text>
-              {appsLoading && installedApps.length === 0 ? (
-                <ActivityIndicator color={COLORS.accent} style={{ marginTop: 20 }} />
-              ) : null}
-              {sortedApps.slice(0, 40).map((app) => {
-                const enabled = controlled.includes(app.packageName);
-                return (
-                  <Pressable
-                    key={app.packageName}
-                    style={[styles.appRow, enabled && styles.appRowActive]}
-                    onPress={() => toggleControlledApp(app.packageName)}
-                  >
-                    <View style={styles.appRowMain}>
-                      {appIcons[app.packageName] ? (
-                        <Image
-                          source={{
-                            uri: `data:image/png;base64,${appIcons[app.packageName]}`,
-                          }}
-                          style={styles.appIcon}
-                        />
-                      ) : (
-                        <View style={[styles.appIcon, styles.appIconPlaceholder]}>
-                          <Text style={styles.appIconLetter}>
-                            {(app.label || "?").slice(0, 1).toUpperCase()}
-                          </Text>
-                        </View>
-                      )}
-                      <View style={styles.appRowText}>
-                        <Text style={styles.appLabel} numberOfLines={1}>
-                          {app.label}
-                        </Text>
-                      </View>
-                      <Switch
-                        value={enabled}
-                        onValueChange={() => toggleControlledApp(app.packageName)}
-                        trackColor={{ false: COLORS.line, true: COLORS.accent }}
-                        thumbColor={COLORS.text}
-                      />
-                    </View>
-                  </Pressable>
-                );
-              })}
-            </View>
-          ) : null}
-          {step === "sports" ? (
-            <View>
-              <Text style={styles.onboardingTitle}>
-                {t("label.onboardingSportsTitle")}
-              </Text>
-              <Text style={styles.onboardingBody}>
-                {t("label.onboardingSportsBody")}
-              </Text>
-              {ONBOARDING_STARTER_IDS.map((standardId) => {
-                const entry = STANDARD_SPORT_BY_ID.get(standardId);
-                if (!entry) {
-                  return null;
-                }
-                const chosen = onboardingSportIds.includes(standardId);
-                return (
-                  <Pressable
-                    key={standardId}
-                    style={[styles.appRow, chosen && styles.appRowActive]}
-                    onPress={() =>
-                      setOnboardingSportIds((prev) =>
-                        prev.includes(standardId)
-                          ? prev.filter((id) => id !== standardId)
-                          : [...prev, standardId]
-                      )
-                    }
-                  >
-                    <View style={styles.appRowMain}>
-                      <View style={styles.appRowText}>
-                        <Text style={styles.appLabel}>
-                          {getStandardSportLabel(entry, language)}
-                        </Text>
-                        <Text style={styles.appUsageText}>
-                          {entry.type === "time"
-                            ? t("label.onboardingSportTime")
-                            : t("label.onboardingSportReps")}
-                        </Text>
-                      </View>
-                      <Switch
-                        value={chosen}
-                        onValueChange={() =>
-                          setOnboardingSportIds((prev) =>
-                            prev.includes(standardId)
-                              ? prev.filter((id) => id !== standardId)
-                              : [...prev, standardId]
-                          )
-                        }
-                        trackColor={{ false: COLORS.line, true: COLORS.accent }}
-                        thumbColor={COLORS.text}
-                      />
-                    </View>
-                  </Pressable>
-                );
-              })}
-              <Text style={styles.onboardingHint}>
-                {t("label.onboardingSportsHint")}
-              </Text>
-            </View>
-          ) : null}
-          {step === "permissions" ? (
-            <View>
-              <Text style={styles.onboardingTitle}>
-                {t("label.onboardingPermissionsTitle")}
-              </Text>
-              <Text style={styles.onboardingBody}>
-                {t("label.onboardingPermissionsBody")}
-              </Text>
-              <View style={styles.permissionItem}>
-                <Text style={styles.permissionItemTitle}>
-                  {accessibilityMissing ? "" : "✓ "}
-                  {t("label.accessibilityTitle")}
-                </Text>
-                <Text style={styles.permissionItemText}>
-                  {t("label.accessibilityReason")}
-                </Text>
-                {accessibilityMissing ? (
-                  <View style={styles.permissionItemActions}>
-                    <Pressable
-                      style={styles.permissionActionButton}
-                      onPress={requestAccessibilityAccess}
-                    >
-                      <Text style={styles.permissionActionButtonText}>
-                        {t("label.accessibilityDisclosureConfirm")}
-                      </Text>
-                    </Pressable>
-                  </View>
-                ) : null}
-              </View>
-              <View style={styles.permissionItem}>
-                <Text style={styles.permissionItemTitle}>
-                  {usageAccessMissing ? "" : "✓ "}
-                  {t("label.usageAccessTitle")}
-                </Text>
-                <Text style={styles.permissionItemText}>
-                  {t("label.usageAccessReason")}
-                </Text>
-                {usageAccessMissing ? (
-                  <View style={styles.permissionItemActions}>
-                    <Pressable
-                      style={styles.permissionActionButton}
-                      onPress={openUsageAccessSettings}
-                    >
-                      <Text style={styles.permissionActionButtonText}>
-                        {t("label.openUsageAccess")}
-                      </Text>
-                    </Pressable>
-                  </View>
-                ) : null}
-              </View>
-            </View>
-          ) : null}
-        </ScrollView>
-        <View
-          style={[
-            styles.onboardingFooter,
-            { paddingBottom: 16 + (safeAreaInsets.bottom || 0) },
-          ]}
-        >
-          {stepIndex > 0 ? (
-            <Pressable
-              style={styles.onboardingBack}
-              onPress={() => setOnboardingStep(stepIndex - 1)}
-            >
-              <Text style={styles.onboardingBackText}>{t("label.back")}</Text>
-            </Pressable>
-          ) : null}
-          <Pressable style={[styles.bigPrimaryButton, styles.onboardingNext]} onPress={goNext}>
-            <Text style={styles.bigPrimaryButtonText}>
-              {isLast ? t("label.onboardingFinish") : t("label.next")}
-            </Text>
-          </Pressable>
-        </View>
-        {renderAccessibilityDisclosureModal()}
-      </SafeAreaView>
-    );
-  };
+  const renderOnboarding = () =>
+    renderOnboardingView({
+      ONBOARDING_STARTER_IDS,
+      accessibilityMissing,
+      appIcons,
+      appsLoading,
+      finishOnboarding,
+      installedApps,
+      language,
+      loadInstalledApps,
+      onboardingSportIds,
+      onboardingStep,
+      openUsageAccessSettings,
+      renderAccessibilityDisclosureModal,
+      requestAccessibilityAccess,
+      safeAreaInsets,
+      setOnboardingSportIds,
+      setOnboardingStep,
+      settings,
+      sortedApps,
+      t,
+      toggleControlledApp,
+      usageAccessMissing,
+    });
 
   const renderAppContent = () => {
     if (showOnboarding) {
