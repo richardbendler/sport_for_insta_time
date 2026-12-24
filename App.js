@@ -6289,6 +6289,7 @@ const canDeleteSport = (sport) => !sport.nonDeletable;
   const requestSaveSportModal = () => {
     const trimmed = newName.trim();
     if (!trimmed) {
+      Alert.alert(t("label.sportNameMissingTitle"), t("label.sportNameMissingBody"));
       return;
     }
     const similar =
@@ -7928,12 +7929,13 @@ const canDeleteSport = (sport) => !sport.nonDeletable;
               ref={tutorialSportNameRef}
               collapsable={false}
             >
+              <Text style={styles.fieldLabel}>{t("label.sportNameLabel")}</Text>
               <View style={styles.searchInputWrapper}>
                 <TextInput
                   style={[styles.searchInput, styles.searchInputWithClear]}
                   value={newName}
                   onChangeText={handleSportNameChange}
-                  placeholder={t("label.searchSports")}
+                  placeholder={t("label.sportNamePlaceholder")}
                   placeholderTextColor="#7a7a7a"
                 />
                 {newName.length > 0 ? (
@@ -8176,11 +8178,29 @@ const canDeleteSport = (sport) => !sport.nonDeletable;
                 collapsable={false}
               >
               <View style={styles.difficultyHeaderRow}>
-                <Text style={styles.rateLabel}>{t("label.difficultyLabel")}</Text>
-                <View style={styles.difficultyHeaderActions}>
-                  <Text style={styles.difficultyHeaderValue}>
-                    {newDifficultyLevel}
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.rateLabel}>{t("label.rewardLabel")}</Text>
+                  <Text style={styles.rewardPreview}>
+                    {newType === "reps" && !newWeightExercise
+                      ? t("label.rewardPerRep", {
+                          time: formatScreenTime(
+                            ADMIN_FACTOR_REPS * newDifficultyLevel
+                          ),
+                        })
+                      : newType === "reps"
+                      ? t("label.rewardPerKgRep", {
+                          time: formatScreenTime(
+                            ADMIN_FACTOR_WEIGHTED * newDifficultyLevel * 10
+                          ),
+                        })
+                      : t("label.rewardPerMinute", {
+                          time: formatScreenTime(
+                            ADMIN_FACTOR_TIME * 60 * newDifficultyLevel
+                          ),
+                        })}
                   </Text>
+                </View>
+                <View style={styles.difficultyHeaderActions}>
                   <Pressable
                     style={styles.infoButton}
                     onPress={() =>
@@ -8193,17 +8213,50 @@ const canDeleteSport = (sport) => !sport.nonDeletable;
                   </Pressable>
                 </View>
               </View>
-              <View style={styles.difficultyBarWrapper}>
-                <View style={styles.difficultyBarTrack}>
-                  <View
-                    style={[
-                      styles.difficultyBarFill,
-                      {
-                        width: `${difficultyFillPercent}%`,
-                      },
-                    ]}
-                  />
-                </View>
+              <View style={styles.trackModeRow}>
+                {(newType === "reps" && !newWeightExercise
+                  ? [
+                      { id: "low", label: t("label.rewardLow"), value: 182 },
+                      { id: "mid", label: t("label.rewardMid"), value: 364 },
+                      { id: "high", label: t("label.rewardHigh"), value: 727 },
+                    ]
+                  : newType === "reps"
+                  ? []
+                  : [
+                      { id: "low", label: t("label.rewardLow"), value: 200 },
+                      { id: "mid", label: t("label.rewardMid"), value: 400 },
+                      { id: "high", label: t("label.rewardHigh"), value: 800 },
+                    ]
+                ).map((preset) => {
+                  const snapped =
+                    USER_FACTOR_OPTIONS[getDifficultyOptionIndex(preset.value)];
+                  const active = newDifficultyLevel === snapped;
+                  return (
+                    <Pressable
+                      key={preset.id}
+                      style={[
+                        styles.trackModeChip,
+                        active && styles.trackModeChipActive,
+                      ]}
+                      onPress={() => {
+                        if (difficultyLockActive && snapped < newDifficultyLevel) {
+                          showCreditLockAlert();
+                          return;
+                        }
+                        setNewDifficultyLevel(snapped);
+                      }}
+                    >
+                      <Text
+                        style={[
+                          styles.trackModeChipText,
+                          active && styles.trackModeChipTextActive,
+                        ]}
+                      >
+                        {preset.label}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
               </View>
             <View style={styles.difficultyButtonsRow}>
               <Pressable
@@ -13029,9 +13082,6 @@ const getSpeechLocale = () => {
     const formulaShort = `${formulaBaseLabel} × ${formatFactorValue(
       adminFactor
     )} × ${formatFactorValue(userFactor)}`;
-    const formulaBadgeValue = `${formulaBaseLabel} × ${formatFactorValue(
-      combinedFactor
-    )}`;
     const screenTimePerRepSeconds = isSimpleReps
       ? screenSecondsForEntry(selectedSport, { reps: 1 })
       : null;
@@ -13039,6 +13089,12 @@ const getSpeechLocale = () => {
       selectedSport.type === "time"
         ? screenSecondsForEntry(selectedSport, { seconds: 60 })
         : null;
+    const formulaBadgeValue =
+      screenTimePerRepSeconds != null
+        ? t("label.rewardPerRepShort", { time: formatScreenTime(screenTimePerRepSeconds) })
+        : screenTimePerMinuteSeconds != null
+        ? t("label.rewardPerMinuteShort", { time: formatScreenTime(screenTimePerMinuteSeconds) })
+        : `${formulaBaseLabel} × ${formatFactorValue(combinedFactor)}`;
     const manualTimeHoursValue = Math.max(
       0,
       Number.parseInt(manualTimeHours, 10) || 0
@@ -16119,6 +16175,18 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
+  },
+  rewardPreview: {
+    marginTop: 4,
+    fontSize: 18,
+    fontWeight: "700",
+    color: COLORS.accent,
+  },
+  fieldLabel: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: COLORS.text,
+    marginBottom: 8,
   },
   trackModeRow: {
     flexDirection: "row",
