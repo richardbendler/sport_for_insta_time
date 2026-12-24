@@ -2053,24 +2053,26 @@ const isSystemSport = (sport) => !!sport && isSystemSportId(sport.id);
 
 const COLORS = {
   ink: "#0b1020",
-  amber: "#f59e0b",
+  amber: "#f2a516",
   ember: "#ef4444",
   olive: "#22c55e",
   teal: "#14b8a6",
   tealDark: "rgba(20, 184, 166, 0.45)",
-  background: "#0f172a",
-  surface: "rgba(148, 163, 184, 0.12)",
-  card: "rgba(15, 23, 42, 0.72)",
-  cardSolid: "#111827",
+  background: "#0e1626",
+  surface: "#1e2a44",
+  card: "#18233a",
+  cardSolid: "#18233a",
   cardAlt: "rgba(148, 163, 184, 0.18)",
   cardDark: "rgba(2, 6, 23, 0.9)",
-  sportCard: "rgba(15, 23, 42, 0.9)",
+  sportCard: "#18233a",
+  line: "#26324c",
+  onAccent: "#1a1406",
   overlay: "rgba(3, 7, 18, 0.94)",
   modalSurface: "rgba(15, 23, 42, 0.96)",
   menuSurface: "rgba(30, 41, 59, 0.95)",
-  text: "#f8fafc",
-  muted: "rgba(226, 232, 240, 0.7)",
-  accent: "#f59e0b",
+  text: "#f3f1ea",
+  muted: "#a7b0c0",
+  accent: "#f2a516",
   accentDark: "rgba(245, 158, 11, 0.85)",
   success: "rgba(34, 197, 94, 0.9)",
   warning: "rgba(245, 158, 11, 0.9)",
@@ -2487,8 +2489,46 @@ const formatSportValue = (sportType, dayStats, repsLabel = "Wdh.") => {
   return formatSeconds(dayStats.seconds || 0);
 };
 
+const TIME_UNITS_BY_LANG = {
+  de: { sec: "Sek.", min: "Min.", hour: "Std." },
+  en: { sec: "sec", min: "min", hour: "h" },
+  es: { sec: "s", min: "min", hour: "h" },
+  fr: { sec: "s", min: "min", hour: "h" },
+};
+
+// Bildschirmzeit lesbar: "45 Sek.", "4 Min.", "4:20 Min.", "1 Std. 5 Min."
 const formatScreenTime = (seconds) => {
-  return formatSeconds(Math.round(seconds || 0));
+  const total = Math.max(0, Math.round(seconds || 0));
+  const lang = String(i18n.language || "en").slice(0, 2);
+  const u = TIME_UNITS_BY_LANG[lang] || TIME_UNITS_BY_LANG.en;
+  if (total < 60) {
+    return `${total} ${u.sec}`;
+  }
+  if (total < 3600) {
+    const minutes = Math.floor(total / 60);
+    const rest = total % 60;
+    return rest === 0
+      ? `${minutes} ${u.min}`
+      : `${minutes}:${String(rest).padStart(2, "0")} ${u.min}`;
+  }
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  return minutes === 0 ? `${hours} ${u.hour}` : `${hours} ${u.hour} ${minutes} ${u.min}`;
+};
+
+// Kategorienamen aus der Grundausstattung immer in der aktuellen Sprache zeigen,
+// auch wenn sie beim ersten Start in einer anderen Sprache angelegt wurden.
+const displayCategoryName = (category) => {
+  const name = category?.name || "";
+  const lang = String(i18n.language || "en").slice(0, 2);
+  const target = DEFAULT_CATEGORY_NAMES_BY_LANG[lang] || DEFAULT_CATEGORY_NAMES_BY_LANG.en;
+  for (const names of Object.values(DEFAULT_CATEGORY_NAMES_BY_LANG)) {
+    const index = names.indexOf(name);
+    if (index >= 0 && target[index]) {
+      return target[index];
+    }
+  }
+  return name;
 };
 
 const formatTime = (timestamp) => {
@@ -4117,6 +4157,8 @@ function AppContent() {
   const [batteryOptimizationIgnored, setBatteryOptimizationIgnored] =
     useState(true);
   const [serviceHealth, setServiceHealth] = useState(null);
+  const [confirmedServiceIssue, setConfirmedServiceIssue] = useState(null);
+  const serviceIssueCandidateRef = useRef(null);
   const [iosScreenTimeSetupNeeded, setIosScreenTimeSetupNeeded] =
     useState(false);
   const [notificationsPrompted, setNotificationsPrompted] = useState(false);
@@ -4163,6 +4205,12 @@ function AppContent() {
   const [manualTimeHours, setManualTimeHours] = useState("");
   const [manualTimeKm, setManualTimeKm] = useState("");
   const [manualRepsInput, setManualRepsInput] = useState("");
+  // Getippte Wiederholungen sammeln sich zu einem Satz, der erst beim
+  // Speichern (oder beim Verlassen der Übung) als ein Eintrag gespeichert wird.
+  const [pendingReps, setPendingReps] = useState(0);
+  const pendingRepsRef = useRef({ sport: null, reps: 0 });
+  const [repsInputMode, setRepsInputMode] = useState("tap");
+  const commitPendingRepsRef = useRef(() => {});
   const [isAppActive, setIsAppActive] = useState(
     AppState.currentState === "active"
   );
@@ -6371,6 +6419,17 @@ const canDeleteSport = (sport) => !sport.nonDeletable;
     try {
       const health = await InstaControl.getServiceHealth();
       setServiceHealth(health || null);
+      // Erst warnen, wenn dasselbe Problem zweimal hintereinander gemeldet wird.
+      // Einzelne Aussetzer (Neustart des Dienstes, langsamer Herzschlag) sind
+      // normal und lösten vorher eine Warnung aus, die ständig kam und ging.
+      const issue = getServiceIssue(health);
+      const serious = issue === "notBound" || issue === "stale" ? issue : null;
+      if (serious && serviceIssueCandidateRef.current === serious) {
+        setConfirmedServiceIssue(serious);
+      } else if (!serious) {
+        setConfirmedServiceIssue(null);
+      }
+      serviceIssueCandidateRef.current = serious;
       return health;
     } catch (error) {
       console.warn("getServiceHealth failed", error);
@@ -7419,7 +7478,7 @@ const canDeleteSport = (sport) => !sport.nonDeletable;
   const ScreenTimeBadge = ({ seconds, style }) => (
     <View style={[styles.screenTimeBadge, style]}>
       <Text style={styles.screenTimeBadgeText}>
-        {"⏱ +"}
+        {"+ "}
         {formatScreenTime(seconds || 0)}
       </Text>
     </View>
@@ -8096,7 +8155,7 @@ const canDeleteSport = (sport) => !sport.nonDeletable;
                           styles.quickActionTextActive,
                       ]}
                     >
-                      {category.name}
+                      {displayCategoryName(category)}
                     </Text>
                   </Pressable>
                 ))}
@@ -8397,7 +8456,7 @@ const canDeleteSport = (sport) => !sport.nonDeletable;
                           }}
                         >
                           <Text style={styles.categoryRowName}>
-                            {category.name}
+                            {displayCategoryName(category)}
                           </Text>
                           <Text style={styles.categoryRowCount}>
                             {t("label.categorySportCount", { count })}
@@ -8555,7 +8614,7 @@ const canDeleteSport = (sport) => !sport.nonDeletable;
                               styles.quickActionTextActive,
                           ]}
                         >
-                          {category.name}
+                          {displayCategoryName(category)}
                         </Text>
                       </Pressable>
                     ))}
@@ -9301,32 +9360,38 @@ const getSpeechLocale = () => {
       setWorkoutSessionCount((prev) => prev + 1);
     }
     */
-    const entry = addLogEntry(currentSport, {
-      ts: Date.now(),
-      reps: 1,
-    });
+    const pending = pendingRepsRef.current;
+    if (pending.sport && pending.sport.id !== currentSport.id) {
+      commitPendingReps();
+    }
+    const next = (pendingRepsRef.current.sport ? pendingRepsRef.current.reps : 0) + 1;
+    pendingRepsRef.current = { sport: currentSport, reps: next };
+    setPendingReps(next);
+  };
+
+  const commitPendingReps = () => {
+    const { sport, reps } = pendingRepsRef.current || {};
+    pendingRepsRef.current = { sport: null, reps: 0 };
+    setPendingReps(0);
+    if (!sport || !reps || reps <= 0) {
+      return;
+    }
+    const entryPayload = { ts: Date.now(), reps };
+    const entry = addLogEntry(sport, entryPayload);
     const addedSeconds =
-      entry?.screenSeconds ??
-      screenSecondsForEntry(currentSport, { reps: 1 });
-    updateDayStat(currentSport.id, (dayStats) => ({
+      entry?.screenSeconds ?? screenSecondsForEntry(sport, entryPayload);
+    updateDayStat(sport.id, (dayStats) => ({
       ...dayStats,
-      reps: dayStats.reps + 1,
+      reps: (dayStats.reps || 0) + reps,
       screenSeconds: (dayStats.screenSeconds || 0) + addedSeconds,
     }));
-    if (
-      tutorialActive &&
-      tutorialStep?.id === "track" &&
-      !tutorialSamplePushupRef.current.entryId &&
-      entry
-    ) {
-      tutorialSamplePushupRef.current = {
-        entryId: entry.id,
-        cleaned: false,
-        sportId: currentSport.id,
-        entry,
-      };
-    }
-    maybeAdvanceTutorial("trackAction");
+  };
+
+  commitPendingRepsRef.current = commitPendingReps;
+
+  const discardPendingReps = () => {
+    pendingRepsRef.current = { sport: null, reps: 0 };
+    setPendingReps(0);
   };
 
   const handleManualRepsLog = () => {
@@ -10954,7 +11019,7 @@ const getSpeechLocale = () => {
   const usageAccessMissing = isAndroid && usageAccessGranted !== true;
   const batteryOptimizationMissing =
     isAndroid && batteryOptimizationIgnored !== true;
-  const serviceIssue = isAndroid ? getServiceIssue(serviceHealth) : null;
+  const serviceIssue = isAndroid ? confirmedServiceIssue : null;
   // iOS has no accessibility/usage permissions; its Screen Time setup is
   // handled by the iOS Screen Time panel.
   const missingPermissions = isAndroid
@@ -11811,6 +11876,23 @@ const getSpeechLocale = () => {
   useEffect(() => {
     selectedSportRef.current = selectedSport || null;
   }, [selectedSport]);
+
+  // Beim Verlassen der Übung einen offenen Satz nicht verlieren.
+  const selectedSportIdForPending = selectedSport?.id || null;
+  useEffect(() => {
+    return () => {
+      commitPendingRepsRef.current();
+    };
+  }, [selectedSportIdForPending]);
+
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state !== "active") {
+        commitPendingRepsRef.current();
+      }
+    });
+    return () => sub.remove();
+  }, []);
 
   useEffect(() => {
     voiceEnabledRef.current = voiceEnabled;
@@ -13103,122 +13185,137 @@ const getSpeechLocale = () => {
                 style={styles.trackingArea}
                 ref={tutorialTrackingAreaRef}
               >
-                <Pressable
-                  style={styles.tapTrackingArea}
-                  onPress={incrementReps}
-                >
-                  <Text style={styles.counterValue}>{workoutDisplayReps}</Text>
-                  <Text style={styles.plusSign}>+</Text>
-                  <Text style={styles.helperText}>{t("label.tapAnywhere")}</Text>
-                </Pressable>
-                <View style={styles.manualEntryContainer}>
-                  <Text style={styles.manualEntryLabel}>
-                    {t("label.manualRepsEntryTitle")}
-                  </Text>
-                  <TextInput
-                    style={[styles.input, styles.manualRepsInput]}
-                    ref={manualRepsInputRef}
-                    value={manualRepsInput}
-                    onChangeText={setManualRepsInput}
-                    onFocus={() => scrollToInput(manualRepsInputRef)}
-                    placeholder={t("label.manualRepsEntryPlaceholder")}
-                    placeholderTextColor="#7a7a7a"
-                    keyboardType="number-pad"
-                  />
-                  <View style={styles.manualEntryActions}>
-                    <Pressable
-                      style={[
-                        styles.primaryButton,
-                        styles.detailPrimaryButton,
-                        styles.manualEntryButton,
-                        styles.manualEntryActionButton,
-                      ]}
-                      onPress={(event) => {
-                        event?.stopPropagation?.();
-                        handleManualRepsLog();
-                      }}
-                    >
-                      <Text
+                <View style={styles.trackModeRow}>
+                  {[
+                    { id: "tap", label: t("label.inputModeTap") },
+                    cameraCountingAvailable
+                      ? { id: "camera", label: t("label.inputModeCamera") }
+                      : null,
+                    voiceCountingAvailable
+                      ? { id: "voice", label: t("label.inputModeVoice") }
+                      : null,
+                    { id: "number", label: t("label.inputModeNumber") },
+                  ]
+                    .filter(Boolean)
+                    .map((mode) => (
+                      <Pressable
+                        key={mode.id}
                         style={[
-                          styles.primaryButtonText,
-                          styles.detailPrimaryButtonText,
+                          styles.trackModeChip,
+                          repsInputMode === mode.id && styles.trackModeChipActive,
                         ]}
+                        onPress={() => {
+                          if (mode.id === "camera") {
+                            setCameraCounterOpen(true);
+                          }
+                          if (mode.id === "voice" && !voiceEnabled) {
+                            toggleVoice();
+                          }
+                          if (mode.id !== "voice" && voiceEnabled) {
+                            toggleVoice();
+                          }
+                          setRepsInputMode(mode.id);
+                        }}
                       >
+                        <Text
+                          style={[
+                            styles.trackModeChipText,
+                            repsInputMode === mode.id &&
+                              styles.trackModeChipTextActive,
+                          ]}
+                        >
+                          {mode.label}
+                        </Text>
+                      </Pressable>
+                    ))}
+                </View>
+                {repsInputMode === "number" ? (
+                  <View style={styles.manualEntryContainer}>
+                    <TextInput
+                      style={[styles.input, styles.manualRepsInput]}
+                      ref={manualRepsInputRef}
+                      value={manualRepsInput}
+                      onChangeText={setManualRepsInput}
+                      onFocus={() => scrollToInput(manualRepsInputRef)}
+                      placeholder={t("label.manualRepsEntryPlaceholder")}
+                      placeholderTextColor={COLORS.muted}
+                      keyboardType="number-pad"
+                    />
+                    <Pressable
+                      style={styles.bigPrimaryButton}
+                      onPress={handleManualRepsLog}
+                    >
+                      <Text style={styles.bigPrimaryButtonText}>
                         {t("label.manualRepsEntryButton")}
                       </Text>
                     </Pressable>
-                    {voiceCountingAvailable ? (
-                      <Pressable
-                        style={[
-                          styles.voiceButton,
-                          styles.manualEntryActionButton,
-                          voiceEnabled && styles.voiceButtonActive,
-                        ]}
-                        onPress={(event) => {
-                          event?.stopPropagation?.();
-                          toggleVoice();
-                        }}
-                      >
-                        <View style={styles.voiceButtonContent}>
-                          <Text style={styles.voiceButtonIcon}>{micIcon}</Text>
-                          <Text
-                            style={[
-                              styles.voiceButtonLabel,
-                              voiceEnabled && styles.voiceButtonLabelActive,
-                            ]}
-                          >
-                            {voiceEnabled
-                              ? t("label.voiceOn")
-                              : t("label.voiceOff")}
-                          </Text>
-                        </View>
-                      </Pressable>
-                    ) : null}
-                    {cameraCountingAvailable ? (
-                      <Pressable
-                        style={[
-                          styles.voiceButton,
-                          styles.manualEntryActionButton,
-                        ]}
-                        onPress={(event) => {
-                          event?.stopPropagation?.();
-                          setCameraCounterOpen(true);
-                        }}
-                      >
-                        <View style={styles.voiceButtonContent}>
-                          <Text style={styles.voiceButtonIcon}>{"\u{1F4F7}"}</Text>
-                          <Text style={styles.voiceButtonLabel}>
-                            {t("label.cameraCountButton")}
-                          </Text>
-                        </View>
-                      </Pressable>
-                    ) : null}
                   </View>
-                  {voiceCountingAvailable && voiceStatusText ? (
-                    <Text
-                      style={[
-                        styles.voiceButtonStatus,
-                        voiceError && styles.voiceButtonStatusError,
-                      ]}
-                    >
-                      {voiceStatusText}
+                ) : (
+                  <Pressable
+                    style={styles.tapCounterArea}
+                    onPress={incrementReps}
+                    accessibilityRole="button"
+                    accessibilityLabel={t("label.tapHint")}
+                  >
+                    <Text style={styles.tapCounterValue}>{pendingReps}</Text>
+                    <Text style={styles.tapCounterHint}>
+                      {repsInputMode === "voice"
+                        ? voiceStatusText || t("label.voiceCountInstruction")
+                        : repsInputMode === "camera"
+                        ? t("label.cameraCountHint")
+                        : t("label.tapHint")}
                     </Text>
-                  ) : null}
-                  <Text style={styles.manualEntryHelper}>
-                    {t("label.manualRepsEntryHint")}
+                  </Pressable>
+                )}
+                <View style={styles.setInfoCard}>
+                  <View>
+                    <Text style={styles.setInfoLabel}>
+                      {pendingReps > 0
+                        ? t("label.setEarns")
+                        : t("label.perRepEarns")}
+                    </Text>
+                    <Text style={styles.setInfoValue}>
+                      +{" "}
+                      {formatScreenTime(
+                        screenSecondsForEntry(selectedSport, {
+                          reps: Math.max(1, pendingReps),
+                        })
+                      )}
+                    </Text>
+                  </View>
+                  <Text style={styles.setInfoMeta}>
+                    {t("label.todayAlready", { count: workoutDisplayReps })}
                   </Text>
-                  {voiceCountingAvailable &&
-                  voiceEnabled &&
-                  voiceInstructionVisible ? (
-                    <Text style={styles.voiceHint}>
-                      {t("label.voiceCountInstruction")}
-                    </Text>
-                  ) : null}
                 </View>
+                {pendingReps > 0 && repsInputMode !== "number" ? (
+                  <View style={styles.setActionsRow}>
+                    <Pressable
+                      style={styles.setDiscardButton}
+                      onPress={() =>
+                        confirmAction(t("label.discardSetConfirm"), discardPendingReps)
+                      }
+                    >
+                      <Text style={styles.setDiscardText}>
+                        {t("label.discardSet")}
+                      </Text>
+                    </Pressable>
+                    <Pressable
+                      style={styles.setSaveButton}
+                      onPress={commitPendingReps}
+                    >
+                      <Text style={styles.bigPrimaryButtonText}>
+                        {t("label.saveSet")}
+                      </Text>
+                    </Pressable>
+                  </View>
+                ) : null}
                 {cameraCountingAvailable ? (
                   <CameraRepCounter
                     visible={cameraCounterOpen}
-                    onClose={() => setCameraCounterOpen(false)}
+                    onClose={() => {
+                      setCameraCounterOpen(false);
+                      setRepsInputMode("tap");
+                    }}
                     onRep={incrementReps}
                     colors={COLORS}
                     labels={{
@@ -13447,6 +13544,7 @@ const getSpeechLocale = () => {
             )}
             {renderManualTimeModal()}
             {screenTimeFeaturesEnabled &&
+            !isSimpleReps &&
             (screenTimePerRepSeconds != null || screenTimePerMinuteSeconds != null) ? (
               <View style={styles.formulaRateRow}>
                 {screenTimePerRepSeconds != null ? (
@@ -15352,7 +15450,7 @@ const getSpeechLocale = () => {
                     isActive && styles.categoryFilterChipTextActive,
                   ]}
                 >
-                  {tile.name} ({tile.count})
+                  {displayCategoryName(tile)} ({tile.count})
                 </Text>
               </Pressable>
             );
@@ -16021,6 +16119,111 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
+  },
+  trackModeRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+    marginBottom: 14,
+  },
+  trackModeChip: {
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    borderRadius: 18,
+    backgroundColor: COLORS.cardSolid,
+  },
+  trackModeChipActive: {
+    backgroundColor: COLORS.accent,
+  },
+  trackModeChipText: {
+    color: COLORS.text,
+    fontSize: 14,
+  },
+  trackModeChipTextActive: {
+    color: COLORS.onAccent,
+    fontWeight: "700",
+  },
+  tapCounterArea: {
+    minHeight: 320,
+    borderRadius: 32,
+    backgroundColor: COLORS.cardSolid,
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 24,
+  },
+  tapCounterValue: {
+    fontSize: 120,
+    lineHeight: 130,
+    fontWeight: "800",
+    color: COLORS.text,
+  },
+  tapCounterHint: {
+    marginTop: 8,
+    fontSize: 15,
+    color: COLORS.muted,
+    textAlign: "center",
+  },
+  setInfoCard: {
+    marginTop: 14,
+    padding: 16,
+    borderRadius: 18,
+    backgroundColor: COLORS.cardSolid,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  setInfoLabel: {
+    fontSize: 13,
+    color: COLORS.muted,
+  },
+  setInfoValue: {
+    marginTop: 2,
+    fontSize: 22,
+    fontWeight: "700",
+    color: COLORS.accent,
+  },
+  setInfoMeta: {
+    fontSize: 14,
+    color: COLORS.muted,
+  },
+  setActionsRow: {
+    marginTop: 14,
+    flexDirection: "row",
+    gap: 12,
+  },
+  setDiscardButton: {
+    flex: 1,
+    height: 56,
+    borderRadius: 28,
+    borderWidth: 1,
+    borderColor: COLORS.line,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  setDiscardText: {
+    color: COLORS.text,
+    fontSize: 16,
+  },
+  setSaveButton: {
+    flex: 2,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: COLORS.accent,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  bigPrimaryButton: {
+    marginTop: 12,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: COLORS.accent,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  bigPrimaryButtonText: {
+    color: COLORS.onAccent,
+    fontSize: 16,
+    fontWeight: "700",
   },
   flexGrow: {
     flex: 1,
