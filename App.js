@@ -15775,8 +15775,6 @@ const getSpeechLocale = () => {
           </Text>
           <Text style={styles.lockedAppsLink}>{t("label.change")}</Text>
         </Pressable>
-          </View>
-        ) : null}
         <View style={styles.homeSectionRow}>
           <Text style={styles.homeSectionTitle}>{t("label.yourExercises")}</Text>
           <Pressable
@@ -15914,6 +15912,8 @@ const getSpeechLocale = () => {
                 })}
               </Text>
             ) : null}
+          </View>
+        ) : null}
         {homeEditMode ? (
           <View style={styles.hiddenSection}>
             <Pressable
