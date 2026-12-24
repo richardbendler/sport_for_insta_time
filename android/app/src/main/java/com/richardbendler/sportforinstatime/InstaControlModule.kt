@@ -11,6 +11,10 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.util.Base64
+import java.io.ByteArrayOutputStream
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
@@ -71,6 +75,33 @@ class InstaControlModule(private val reactContext: ReactApplicationContext) :
       promise.resolve(array)
     } catch (e: Exception) {
       promise.reject("INSTALLED_APPS_ERROR", e)
+    }
+  }
+
+  @ReactMethod
+  fun getAppIcons(packageNames: ReadableArray, promise: Promise) {
+    try {
+      val pm = reactContext.packageManager
+      val result = Arguments.createMap()
+      val size = 96
+      for (i in 0 until packageNames.size()) {
+        val pkg = packageNames.getString(i) ?: continue
+        try {
+          val drawable = pm.getApplicationIcon(pkg)
+          val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+          val canvas = Canvas(bitmap)
+          drawable.setBounds(0, 0, size, size)
+          drawable.draw(canvas)
+          val out = ByteArrayOutputStream()
+          bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+          result.putString(pkg, Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP))
+          bitmap.recycle()
+        } catch (_: Exception) {
+        }
+      }
+      promise.resolve(result)
+    } catch (e: Exception) {
+      promise.reject("APP_ICONS_ERROR", e)
     }
   }
 

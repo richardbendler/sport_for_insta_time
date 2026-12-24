@@ -7,6 +7,7 @@ import {
   Text,
   Pressable,
   Switch,
+  Image,
   TextInput,
   ScrollView,
   KeyboardAvoidingView,
@@ -134,6 +135,7 @@ const STORAGE_KEYS = {
   screenTimeSyncedEntries: "@screen_time_synced_entries_v1",
   logs: "@logs_v1",
   tutorialSeen: "@tutorial_seen_v1",
+  onboardingDone: "@onboarding_done_v1",
   workouts: "@workouts_v1",
   sportColors: "@sport_color_links_v1",
   creditLockMinimums: "@credit_lock_minimums_v1",
@@ -3874,6 +3876,14 @@ function AppContent() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isPrefaceSettingsOpen, setIsPrefaceSettingsOpen] = useState(false);
   const [isAppsSettingsOpen, setIsAppsSettingsOpen] = useState(false);
+  const [homeEditMode, setHomeEditMode] = useState(false);
+  const [onboardingDone, setOnboardingDone] = useState(null);
+  const [onboardingStep, setOnboardingStep] = useState(0);
+  const [onboardingSportIds, setOnboardingSportIds] = useState([
+    "pushups",
+    "bodyweight_squat",
+    "jogging",
+  ]);
   const [isWorkoutOpen, setIsWorkoutOpen] = useState(false);
   const [isScreenTimeDetailsOpen, setIsScreenTimeDetailsOpen] =
     useState(false);
@@ -4090,6 +4100,7 @@ function AppContent() {
   const [appsInitialLoadComplete, setAppsInitialLoadComplete] = useState(false);
   const [appToggleLoading, setAppToggleLoading] = useState({});
   const [appUsageMap, setAppUsageMap] = useState({});
+  const [appIcons, setAppIcons] = useState({});
   const [usageState, setUsageState] = useState({
     remainingSeconds: 0,
     usedSeconds: 0,
@@ -4664,6 +4675,9 @@ const canDeleteSport = (sport) => !sport.nonDeletable;
       const tutorialSeenRaw = await AsyncStorage.getItem(
         STORAGE_KEYS.tutorialSeen
       );
+      const onboardingDoneRaw = await AsyncStorage.getItem(
+        STORAGE_KEYS.onboardingDone
+      );
       const workoutsRaw = await AsyncStorage.getItem(STORAGE_KEYS.workouts);
       const usageSnapshotRaw = await AsyncStorage.getItem(
         STORAGE_KEYS.usageSnapshot
@@ -4834,6 +4848,11 @@ const canDeleteSport = (sport) => !sport.nonDeletable;
       setNotificationsPrompted(!!notificationsPermissionsRaw);
       setNotificationsGranted(false);
       setTutorialSeen(tutorialSeenRaw === "true");
+      setOnboardingDone(
+        onboardingDoneRaw === "true" ||
+          tutorialSeenRaw === "true" ||
+          parsedSports.length > 0
+      );
       let parsedWorkoutHistory = [];
       if (workoutsRaw) {
         try {
@@ -7538,7 +7557,39 @@ const canDeleteSport = (sport) => !sport.nonDeletable;
     return null;
   };
 
-  const renderMainNav = (active) => (
+  const renderMainNav = () => null;
+  const renderBottomTabs = () => {
+    if (!hasLoaded || selectedSportId || statsSportId || isAppsSettingsOpen || isScreenTimeDetailsOpen || showOnboarding) {
+      return null;
+    }
+    const active = overallStatsOpen ? "stats" : isSettingsOpen ? "settings" : "home";
+    const tabs = [
+      { key: "home", label: t("menu.today"), onPress: openHome, ref: undefined },
+      { key: "stats", label: t("menu.history"), onPress: openStatsOverview, ref: tutorialStatsNavRef },
+      { key: "settings", label: t("menu.settings"), onPress: openSettings, ref: tutorialSettingsNavRef },
+    ];
+    return (
+      <View style={[styles.bottomTabs, { paddingBottom: 8 + (safeAreaInsets.bottom || 0) }]}>
+        {tabs.map((tab) => (
+          <Pressable
+            key={tab.key}
+            ref={tab.ref}
+            style={styles.bottomTab}
+            onPress={tab.onPress}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: active === tab.key }}
+          >
+            <MainNavIcon type={tab.key} active={false} />
+            <Text style={[styles.bottomTabText, active === tab.key && styles.bottomTabTextActive]}>
+              {tab.label}
+            </Text>
+            {active === tab.key ? <View style={styles.bottomTabDot} /> : null}
+          </Pressable>
+        ))}
+      </View>
+    );
+  };
+  const renderMainNavOld = (active) => (
     <View style={styles.mainNav}>
       <Pressable
         style={[
@@ -10112,6 +10163,71 @@ const getSpeechLocale = () => {
     [logs, sports]
   );
   const totalRemainingSeconds = usageState.remainingSeconds || 0;
+  const streakDays = useMemo(() => {
+    const activeDays = new Set();
+    Object.entries(stats || {}).forEach(([sportId, sportStats]) => {
+      const sport = sports.find((entry) => entry.id === sportId);
+      if (!sport) {
+        return;
+      }
+      Object.entries(sportStats || {}).forEach(([key, dayStats]) => {
+        if (screenSecondsForStats(sport, dayStats) > 0) {
+          activeDays.add(key);
+        }
+      });
+    });
+    let count = 0;
+    const cursor = new Date();
+    if (!activeDays.has(dateKeyFromDate(cursor))) {
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    while (activeDays.has(dateKeyFromDate(cursor)) && count < 3650) {
+      count += 1;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    return count;
+  }, [stats, sports]);
+  const weeklyReview = useMemo(() => {
+    const keys = [];
+    const cursor = new Date();
+    for (let i = 0; i < 7; i += 1) {
+      keys.push(dateKeyFromDate(cursor));
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    const keySet = new Set(keys);
+    const activeDays = new Set();
+    let earnedSeconds = 0;
+    const perSport = new Map();
+    Object.entries(stats || {}).forEach(([sportId, sportStats]) => {
+      const sport = sports.find((entry) => entry.id === sportId);
+      if (!sport) {
+        return;
+      }
+      Object.entries(sportStats || {}).forEach(([key, dayStats]) => {
+        if (!keySet.has(key)) {
+          return;
+        }
+        const value = screenSecondsForStats(sport, dayStats);
+        if (value > 0) {
+          activeDays.add(key);
+          earnedSeconds += value;
+          perSport.set(sport, (perSport.get(sport) || 0) + value);
+        }
+      });
+    });
+    if (activeDays.size === 0) {
+      return null;
+    }
+    let topSport = null;
+    let topValue = 0;
+    perSport.forEach((value, sport) => {
+      if (value > topValue) {
+        topSport = sport;
+        topValue = value;
+      }
+    });
+    return { activeDays: activeDays.size, earnedSeconds, topSport };
+  }, [stats, sports]);
   const remainingTodaySeconds = Math.max(
     0,
     totalRemainingSeconds - (usageState.carryoverSeconds || 0)
@@ -11086,6 +11202,7 @@ const getSpeechLocale = () => {
       usagePermissionsPrompted ||
       accessibilityDisclosureAccepted);
   const appTitle = t("app.title");
+  const showOnboarding = hasLoaded && onboardingDone === false;
 
   const activeFunFact = activeFunFactId
     ? funFacts.find((fact) => fact.id === activeFunFactId) || null
@@ -11998,13 +12115,8 @@ const getSpeechLocale = () => {
     if (!hasLoaded) {
       return;
     }
-    if (tutorialSeen || tutorialActive) {
-      return;
-    }
-    if (!completedGettingStarted) {
-      return;
-    }
-    startTutorial();
+    // Das automatische Tutorial ist ersetzt durch das Onboarding.
+    return;
   }, [hasLoaded, tutorialSeen, tutorialActive, completedGettingStarted]);
   useEffect(() => {
     if (appSearchInput === appSearch) {
@@ -12046,6 +12158,29 @@ const getSpeechLocale = () => {
     });
   }, [filteredApps, appUsageMap]);
 
+  useEffect(() => {
+    if (!InstaControl?.getAppIcons || installedApps.length === 0) {
+      return;
+    }
+    const missing = installedApps
+      .map((app) => app.packageName)
+      .filter((pkg) => pkg && !appIcons[pkg]);
+    if (missing.length === 0) {
+      return;
+    }
+    let cancelled = false;
+    InstaControl.getAppIcons(missing)
+      .then((icons) => {
+        if (!cancelled && icons) {
+          setAppIcons((prev) => ({ ...prev, ...icons }));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [installedApps]);
+
   const controlledApps = settings.controlledApps || [];
   const grayscaleRestrictedApps = !!settings.grayscaleRestrictedApps;
 
@@ -12068,47 +12203,57 @@ const getSpeechLocale = () => {
           disabled={appsLoading || isToggling}
           onPress={() => toggleControlledApp(app.packageName)}
         >
-          <Text
-            style={[
-              styles.appLabel,
-              grayscaleActive && styles.grayscaleText,
-            ]}
-          >
-            {app.label}
-          </Text>
-          <Text
-            style={[
-              styles.appPackage,
-              grayscaleActive && styles.grayscaleText,
-            ]}
-          >
-            {app.packageName}
-          </Text>
-          <Text
-            style={[
-              styles.appUsageText,
-              grayscaleActive && styles.grayscaleText,
-            ]}
-          >
-            {appsUsageLoading ? "..." : `${usageMinutes} min`}
-          </Text>
-          {isToggling ? (
-            <ActivityIndicator
-              size="small"
-              color={COLORS.accent}
-              style={styles.appToggleSpinner}
-            />
-          ) : (
-            <Text
-              style={[
-                styles.appToggle,
-                enabled && styles.appToggleActive,
-                grayscaleActive && styles.grayscaleText,
-              ]}
-            >
-              {enabled ? t("label.active") : t("label.off")}
-            </Text>
-          )}
+          <View style={styles.appRowMain}>
+            {appIcons[app.packageName] ? (
+              <Image
+                source={{ uri: `data:image/png;base64,${appIcons[app.packageName]}` }}
+                style={styles.appIcon}
+              />
+            ) : (
+              <View style={[styles.appIcon, styles.appIconPlaceholder]}>
+                <Text style={styles.appIconLetter}>
+                  {(app.label || "?").slice(0, 1).toUpperCase()}
+                </Text>
+              </View>
+            )}
+            <View style={styles.appRowText}>
+              <Text
+                style={[
+                  styles.appLabel,
+                  grayscaleActive && styles.grayscaleText,
+                ]}
+                numberOfLines={1}
+              >
+                {app.label}
+              </Text>
+              <Text
+                style={[
+                  styles.appUsageText,
+                  grayscaleActive && styles.grayscaleText,
+                ]}
+              >
+                {appsUsageLoading
+                  ? "..."
+                  : t("label.appUsageToday", {
+                      time: formatScreenTime(usageMinutes * 60),
+                    })}
+              </Text>
+            </View>
+            {isToggling ? (
+              <ActivityIndicator
+                size="small"
+                color={COLORS.accent}
+                style={styles.appToggleSpinner}
+              />
+            ) : (
+              <Switch
+                value={enabled}
+                onValueChange={() => toggleControlledApp(app.packageName)}
+                trackColor={{ false: COLORS.line, true: COLORS.accent }}
+                thumbColor={COLORS.text}
+              />
+            )}
+          </View>
         </Pressable>
       );
     },
@@ -12117,6 +12262,7 @@ const getSpeechLocale = () => {
       appToggleLoading,
       appsUsageLoading,
       appUsageMap,
+      appIcons,
       controlledApps,
       grayscaleRestrictedApps,
       toggleControlledApp,
@@ -12320,7 +12466,358 @@ const getSpeechLocale = () => {
     rollingEarnedSeconds,
     carryoverEntriesTotalSeconds,
   ]);
+  const renderAccessibilityDisclosureModal = () => (
+        <Modal
+          visible={accessibilityDisclosureVisible}
+          transparent
+          animationType="fade"
+          onRequestClose={cancelAccessibilityDisclosure}
+        >
+          <View style={styles.accessibilityDisclosureOverlay}>
+            <View style={styles.accessibilityDisclosureModal}>
+              <Text style={styles.accessibilityDisclosureTitle}>
+                {t("label.accessibilityDisclosureTitle")}
+              </Text>
+              <Text style={styles.accessibilityDisclosureBody}>
+                {t("label.accessibilityDisclosureBody")}
+              </Text>
+              <View style={styles.accessibilityDisclosureActions}>
+                <Pressable
+                  style={[
+                    styles.accessibilityDisclosureButton,
+                    styles.accessibilityDisclosurePrimary,
+                  ]}
+                  onPress={confirmAccessibilityDisclosure}
+                >
+                  <Text
+                    style={[
+                      styles.accessibilityDisclosureButtonText,
+                      styles.accessibilityDisclosurePrimaryText,
+                    ]}
+                  >
+                    {t("label.accessibilityDisclosureConfirm")}
+                  </Text>
+                </Pressable>
+                <Pressable
+                  style={[
+                    styles.accessibilityDisclosureButton,
+                    styles.accessibilityDisclosureSecondary,
+                  ]}
+                  onPress={cancelAccessibilityDisclosure}
+                >
+                  <Text
+                    style={[
+                      styles.accessibilityDisclosureButtonText,
+                      styles.accessibilityDisclosureSecondaryText,
+                    ]}
+                  >
+                    {t("label.accessibilityDisclosureCancel")}
+                  </Text>
+                </Pressable>
+              </View>
+            </View>
+          </View>
+        </Modal>
+  );
+
+  const ONBOARDING_STARTER_IDS = ["pushups", "bodyweight_squat", "jogging"];
+  const finishOnboarding = async () => {
+    const existingStandardIds = new Set(
+      sports.map((sport) => sport.standardSportId).filter(Boolean)
+    );
+    const newSports = [];
+    ONBOARDING_STARTER_IDS.forEach((standardId) => {
+      if (!onboardingSportIds.includes(standardId)) {
+        return;
+      }
+      if (existingStandardIds.has(standardId)) {
+        return;
+      }
+      const entry = STANDARD_SPORT_BY_ID.get(standardId);
+      if (!entry) {
+        return;
+      }
+      newSports.push({
+        id: generateId(),
+        name: getStandardSportLabel(entry, language),
+        type: entry.type,
+        hidden: false,
+        icon: normalizeIcon(entry.icon) || DEFAULT_ICON,
+        screenSecondsPerUnit:
+          entry.type === "reps"
+            ? (entry.defaultRateMinutes || 1) * 60
+            : entry.defaultRateMinutes || 1,
+        createdAt: Date.now(),
+        weightExercise: !!entry.weightExercise,
+        incrementalTimeEnabled: false,
+        incrementalTimeFactor: DEFAULT_INCREMENTAL_TIME_FACTOR,
+        difficultyLevel: clampDifficultyLevel(entry.difficultyLevel),
+        standardSportId: entry.id,
+        categoryId:
+          findDefaultCategoryIdForKind(
+            categories,
+            trainingTypeForSport({ standardSportId: entry.id })
+          ) || null,
+      });
+    });
+    if (newSports.length > 0) {
+      await saveSports([...sports, ...newSports]);
+    }
+    setOnboardingDone(true);
+    await AsyncStorage.setItem(STORAGE_KEYS.onboardingDone, "true");
+    await AsyncStorage.setItem(STORAGE_KEYS.tutorialSeen, "true");
+    setTutorialSeen(true);
+  };
+
+  const renderOnboarding = () => {
+    const steps = isAndroid
+      ? ["welcome", "apps", "sports", "permissions"]
+      : ["welcome", "sports"];
+    const stepIndex = Math.min(onboardingStep, steps.length - 1);
+    const step = steps[stepIndex];
+    const isLast = stepIndex === steps.length - 1;
+    const goNext = () => {
+      if (isLast) {
+        finishOnboarding();
+        return;
+      }
+      if (steps[stepIndex + 1] === "apps" && installedApps.length === 0) {
+        loadInstalledApps();
+      }
+      setOnboardingStep(stepIndex + 1);
+    };
+    const controlled = settings.controlledApps || [];
+    return (
+      <SafeAreaView style={styles.container}>
+        <ScrollView
+          contentContainerStyle={[
+            styles.onboardingContent,
+            { paddingTop: 24 + (safeAreaInsets.top || 0) },
+          ]}
+        >
+          <View style={styles.onboardingDots}>
+            {steps.map((key, index) => (
+              <View
+                key={key}
+                style={[
+                  styles.onboardingDot,
+                  index <= stepIndex && styles.onboardingDotActive,
+                ]}
+              />
+            ))}
+          </View>
+          <Text style={styles.onboardingStepLabel}>
+            {t("label.onboardingStep", {
+              current: stepIndex + 1,
+              total: steps.length,
+            })}
+          </Text>
+          {step === "welcome" ? (
+            <View>
+              <Text style={styles.onboardingTitle}>
+                {t("label.onboardingWelcomeTitle")}
+              </Text>
+              <Text style={styles.onboardingBody}>
+                {t("label.onboardingWelcomeBody")}
+              </Text>
+              <View style={styles.onboardingExample}>
+                <Text style={styles.onboardingExampleText}>
+                  {t("label.onboardingWelcomeExample")}
+                </Text>
+              </View>
+            </View>
+          ) : null}
+          {step === "apps" ? (
+            <View>
+              <Text style={styles.onboardingTitle}>
+                {t("label.onboardingAppsTitle")}
+              </Text>
+              <Text style={styles.onboardingBody}>
+                {t("label.onboardingAppsBody")}
+              </Text>
+              {appsLoading && installedApps.length === 0 ? (
+                <ActivityIndicator color={COLORS.accent} style={{ marginTop: 20 }} />
+              ) : null}
+              {sortedApps.slice(0, 40).map((app) => {
+                const enabled = controlled.includes(app.packageName);
+                return (
+                  <Pressable
+                    key={app.packageName}
+                    style={[styles.appRow, enabled && styles.appRowActive]}
+                    onPress={() => toggleControlledApp(app.packageName)}
+                  >
+                    <View style={styles.appRowMain}>
+                      {appIcons[app.packageName] ? (
+                        <Image
+                          source={{
+                            uri: `data:image/png;base64,${appIcons[app.packageName]}`,
+                          }}
+                          style={styles.appIcon}
+                        />
+                      ) : (
+                        <View style={[styles.appIcon, styles.appIconPlaceholder]}>
+                          <Text style={styles.appIconLetter}>
+                            {(app.label || "?").slice(0, 1).toUpperCase()}
+                          </Text>
+                        </View>
+                      )}
+                      <View style={styles.appRowText}>
+                        <Text style={styles.appLabel} numberOfLines={1}>
+                          {app.label}
+                        </Text>
+                      </View>
+                      <Switch
+                        value={enabled}
+                        onValueChange={() => toggleControlledApp(app.packageName)}
+                        trackColor={{ false: COLORS.line, true: COLORS.accent }}
+                        thumbColor={COLORS.text}
+                      />
+                    </View>
+                  </Pressable>
+                );
+              })}
+            </View>
+          ) : null}
+          {step === "sports" ? (
+            <View>
+              <Text style={styles.onboardingTitle}>
+                {t("label.onboardingSportsTitle")}
+              </Text>
+              <Text style={styles.onboardingBody}>
+                {t("label.onboardingSportsBody")}
+              </Text>
+              {ONBOARDING_STARTER_IDS.map((standardId) => {
+                const entry = STANDARD_SPORT_BY_ID.get(standardId);
+                if (!entry) {
+                  return null;
+                }
+                const chosen = onboardingSportIds.includes(standardId);
+                return (
+                  <Pressable
+                    key={standardId}
+                    style={[styles.appRow, chosen && styles.appRowActive]}
+                    onPress={() =>
+                      setOnboardingSportIds((prev) =>
+                        prev.includes(standardId)
+                          ? prev.filter((id) => id !== standardId)
+                          : [...prev, standardId]
+                      )
+                    }
+                  >
+                    <View style={styles.appRowMain}>
+                      <View style={styles.appRowText}>
+                        <Text style={styles.appLabel}>
+                          {getStandardSportLabel(entry, language)}
+                        </Text>
+                        <Text style={styles.appUsageText}>
+                          {entry.type === "time"
+                            ? t("label.onboardingSportTime")
+                            : t("label.onboardingSportReps")}
+                        </Text>
+                      </View>
+                      <Switch
+                        value={chosen}
+                        onValueChange={() =>
+                          setOnboardingSportIds((prev) =>
+                            prev.includes(standardId)
+                              ? prev.filter((id) => id !== standardId)
+                              : [...prev, standardId]
+                          )
+                        }
+                        trackColor={{ false: COLORS.line, true: COLORS.accent }}
+                        thumbColor={COLORS.text}
+                      />
+                    </View>
+                  </Pressable>
+                );
+              })}
+              <Text style={styles.onboardingHint}>
+                {t("label.onboardingSportsHint")}
+              </Text>
+            </View>
+          ) : null}
+          {step === "permissions" ? (
+            <View>
+              <Text style={styles.onboardingTitle}>
+                {t("label.onboardingPermissionsTitle")}
+              </Text>
+              <Text style={styles.onboardingBody}>
+                {t("label.onboardingPermissionsBody")}
+              </Text>
+              <View style={styles.permissionItem}>
+                <Text style={styles.permissionItemTitle}>
+                  {accessibilityMissing ? "" : "✓ "}
+                  {t("label.accessibilityTitle")}
+                </Text>
+                <Text style={styles.permissionItemText}>
+                  {t("label.accessibilityReason")}
+                </Text>
+                {accessibilityMissing ? (
+                  <View style={styles.permissionItemActions}>
+                    <Pressable
+                      style={styles.permissionActionButton}
+                      onPress={requestAccessibilityAccess}
+                    >
+                      <Text style={styles.permissionActionButtonText}>
+                        {t("label.accessibilityDisclosureConfirm")}
+                      </Text>
+                    </Pressable>
+                  </View>
+                ) : null}
+              </View>
+              <View style={styles.permissionItem}>
+                <Text style={styles.permissionItemTitle}>
+                  {usageAccessMissing ? "" : "✓ "}
+                  {t("label.usageAccessTitle")}
+                </Text>
+                <Text style={styles.permissionItemText}>
+                  {t("label.usageAccessReason")}
+                </Text>
+                {usageAccessMissing ? (
+                  <View style={styles.permissionItemActions}>
+                    <Pressable
+                      style={styles.permissionActionButton}
+                      onPress={openUsageAccessSettings}
+                    >
+                      <Text style={styles.permissionActionButtonText}>
+                        {t("label.openUsageAccess")}
+                      </Text>
+                    </Pressable>
+                  </View>
+                ) : null}
+              </View>
+            </View>
+          ) : null}
+        </ScrollView>
+        <View
+          style={[
+            styles.onboardingFooter,
+            { paddingBottom: 16 + (safeAreaInsets.bottom || 0) },
+          ]}
+        >
+          {stepIndex > 0 ? (
+            <Pressable
+              style={styles.onboardingBack}
+              onPress={() => setOnboardingStep(stepIndex - 1)}
+            >
+              <Text style={styles.onboardingBackText}>{t("label.back")}</Text>
+            </Pressable>
+          ) : null}
+          <Pressable style={[styles.bigPrimaryButton, styles.onboardingNext]} onPress={goNext}>
+            <Text style={styles.bigPrimaryButtonText}>
+              {isLast ? t("label.onboardingFinish") : t("label.next")}
+            </Text>
+          </Pressable>
+        </View>
+        {renderAccessibilityDisclosureModal()}
+      </SafeAreaView>
+    );
+  };
+
   const renderAppContent = () => {
+    if (showOnboarding) {
+      return renderOnboarding();
+    }
     if (overallStatsOpen) {
     const allKeys = Object.values(stats || {}).reduce((acc, sportStats) => {
       Object.keys(sportStats || {}).forEach((key) => acc.add(key));
@@ -15062,6 +15559,43 @@ const getSpeechLocale = () => {
     );
   }
 
+  const homeLockedAppsCount = (settings.controlledApps || []).length;
+  const homeSports = activeSports;
+  const homeLastSport = (() => {
+    let best = homeSports[0] || null;
+    let bestTs = 0;
+    homeSports.forEach((sport) => {
+      const ts = sportLastUsageMap.get(sport.id) || 0;
+      if (ts > bestTs) {
+        best = sport;
+        bestTs = ts;
+      }
+    });
+    return best;
+  })();
+  const homeRewardLabel = (sport) => {
+    if (sport.type === "reps" && !sport.weightExercise) {
+      return t("label.rewardPerRepShort", {
+        time: formatScreenTime(screenSecondsForEntry(sport, { reps: 1 })),
+      });
+    }
+    if (sport.type === "time") {
+      return t("label.rewardPerMinuteShort", {
+        time: formatScreenTime(screenSecondsForEntry(sport, { seconds: 60 })),
+      });
+    }
+    return t("label.rewardLabel");
+  };
+  const homeTodayLabel = (sport, daily) => {
+    if (sport.type === "reps") {
+      if (sport.weightExercise) {
+        return `${formatWeightValue(getRollingWeightTotal(logs, sport.id))} ${t("label.weightUnit")}`;
+      }
+      return `${daily.reps || 0} ${repsShort}`;
+    }
+    return formatScreenTime(daily.seconds || 0);
+  };
+
   return (
     <SafeAreaView style={styles.container}>
         <ScrollView
@@ -15069,27 +15603,26 @@ const getSpeechLocale = () => {
             scrollViewRef.current = node;
             homeScrollRef.current = node;
           }}
-          contentContainerStyle={styles.scrollContent}
+          contentContainerStyle={[
+            styles.scrollContent,
+            styles.homeScrollContent,
+            { paddingTop: 12 + (safeAreaInsets.top || 0) },
+          ]}
           onScroll={handleHomeScroll}
           scrollEventThrottle={16}
-          onTouchStart={() => {
-          if (infoHint) {
-            setInfoHint(null);
-          }
-        }}
       >
-        <View style={styles.headerRow}>
-          <View style={styles.headerTitleBlock}>
-            <View style={styles.titleWrap}>
-              <Text style={styles.title}>{appTitle}</Text>
-              <View style={styles.titleDecoration} />
+        <View style={styles.homeHeaderRow}>
+          <Text style={styles.homeTitle}>{appTitle}</Text>
+          {streakDays > 0 ? (
+            <View style={styles.streakChip}>
+              <Text style={styles.streakChipText}>
+                {t(streakDays === 1 ? "label.streakOneDay" : "label.streakDays", {
+                  count: streakDays,
+                })}
+              </Text>
             </View>
-            <Text style={styles.subtitle}>{t("menu.sports")}</Text>
-          </View>
-          {renderTutorialHeaderButton()}
+          ) : null}
         </View>
-        {renderMainNav("home")}
-        {/* {renderWorkoutBanner()} */}
         {iosScreenTimeEnabled && iosScreenTimeSetupNeeded ? (
           <View style={[styles.serviceIssueCard, styles.iosSetupCard]}>
             <Text style={styles.serviceIssueTitle}>
@@ -15121,11 +15654,6 @@ const getSpeechLocale = () => {
             <Text style={styles.serviceIssueSteps}>
               {t("label.serviceIssueSteps")}
             </Text>
-            {serviceHealth?.lastError ? (
-              <Text style={styles.serviceIssueDetail}>
-                {t("label.serviceIssueLastError")}: {serviceHealth.lastError}
-              </Text>
-            ) : null}
             <View style={styles.serviceIssueActions}>
               <Pressable
                 style={styles.permissionActionButton}
@@ -15157,475 +15685,171 @@ const getSpeechLocale = () => {
           </View>
         ) : null}
         {showGettingStartedBlock ? (
-          <View
-            style={[
-              styles.permissionCardLarge,
-              !gettingStartedOpen && styles.permissionCardCollapsed,
-            ]}
-          >
-              <Pressable
-                style={styles.permissionHeaderRow}
-                onPress={() => {
-                  setGettingStartedTouched(true);
-                  setGettingStartedOpen((prev) => !prev);
-                }}
-              >
-              <View>
-                <Text style={styles.permissionTitle}>
-                  {t("label.gettingStarted")}
-                </Text>
-                <Text style={styles.permissionSubtitle}>
-                  {t("label.permissionsNeeded")}
-                </Text>
-                <Text style={styles.permissionHint}>
-                  {t("label.permissionsHint")}
-                </Text>
-              </View>
-              <Text style={styles.permissionToggle}>
-                {gettingStartedOpen ? "-" : "+"}
-              </Text>
-            </Pressable>
-            <View style={styles.permissionReminder}>
-              <Text style={styles.permissionReminderText}>
-                {t("label.permissionsReminder")}
-              </Text>
-            </View>
-            {gettingStartedOpen ? (
-              <View style={styles.permissionList}>
-                <View
-                  style={[
-                    styles.permissionItem,
-                    !accessibilityMissing && styles.permissionItemGranted,
-                  ]}
-                >
+          <View style={styles.permissionCardLarge}>
+            <Text style={styles.permissionTitle}>
+              {t("label.gettingStarted")}
+            </Text>
+            <Text style={styles.permissionHint}>
+              {t("label.permissionsHint")}
+            </Text>
+            <View style={styles.permissionList}>
+              {accessibilityMissing ? (
+                <View style={styles.permissionItem}>
                   <Text style={styles.permissionItemTitle}>
                     {t("label.accessibilityTitle")}
                   </Text>
                   <Text style={styles.permissionItemText}>
                     {t("label.accessibilityReason")}
                   </Text>
-                  <Text style={styles.permissionItemSteps}>
-                    {t("label.accessibilitySteps")}
-                  </Text>
-                  {!accessibilityMissing ? null : (
-                    <View style={styles.permissionItemActions}>
-                      <Pressable
-                        style={styles.permissionActionButton}
-                        onPress={requestAccessibilityAccess}
-                      >
-                        <Text style={styles.permissionActionButtonText}>
-                          {t("label.accessibilityDisclosureConfirm")}
-                        </Text>
-                      </Pressable>
-                    </View>
-                  )}
+                  <View style={styles.permissionItemActions}>
+                    <Pressable
+                      style={styles.permissionActionButton}
+                      onPress={requestAccessibilityAccess}
+                    >
+                      <Text style={styles.permissionActionButtonText}>
+                        {t("label.accessibilityDisclosureConfirm")}
+                      </Text>
+                    </Pressable>
+                  </View>
                 </View>
-                <View
-                  style={[
-                    styles.permissionItem,
-                    !usageAccessMissing && styles.permissionItemGranted,
-                  ]}
-                >
+              ) : null}
+              {usageAccessMissing ? (
+                <View style={styles.permissionItem}>
                   <Text style={styles.permissionItemTitle}>
                     {t("label.usageAccessTitle")}
                   </Text>
                   <Text style={styles.permissionItemText}>
                     {t("label.usageAccessReason")}
                   </Text>
-                  <Text style={styles.permissionItemSteps}>
-                    {t("label.usageAccessSteps")}
-                  </Text>
-                  {usageAccessMissing ? (
-                    <View style={styles.permissionItemActions}>
-                      <Pressable
-                        style={styles.permissionActionButton}
-                        onPress={openUsageAccessSettings}
-                      >
-                        <Text style={styles.permissionActionButtonText}>
-                          {t("label.openUsageAccess")}
-                        </Text>
-                      </Pressable>
-                    </View>
-                  ) : null}
-                </View>
-              </View>
-            ) : null}
-          </View>
-        ) : null}
-        {showTipsCard ? (
-          <View style={styles.tipsCard}>
-            <Pressable
-              style={styles.tipsHeader}
-              onPress={toggleTipsCard}
-              accessibilityRole="button"
-              accessibilityState={{ expanded: motivationOpen }}
-            >
-              <View style={styles.tipsIconBubble}>
-                <Text style={styles.tipsIcon}>
-                  {hasProgressInsights ? "\u{1F4C8}" : "\u{1F4A1}"}
-                </Text>
-              </View>
-              <View style={styles.tipsHeaderTextColumn}>
-                <Text style={styles.tipsEyebrow}>
-                  {t("label.tipsAndProgress")}
-                </Text>
-                <Text
-                  style={styles.tipsHeaderTitle}
-                  numberOfLines={motivationOpen ? 3 : 1}
-                >
-                  {tipsHeaderTitle}
-                </Text>
-              </View>
-              <Text style={styles.tipsChevron}>
-                {motivationOpen ? "\u2212" : "+"}
-              </Text>
-            </Pressable>
-            {motivationOpen ? (
-              <View style={styles.tipsBody}>
-                {progressInsights.factorHints.map(({ sport, suggestion }) => (
-                  <View key={`factor-${sport.id}`} style={styles.tipsFact}>
-                    <Text style={styles.tipsFactTitle}>
-                      {t("label.progressFactorHintTitle", {
-                        sport: getSportLabel(sport),
-                      })}
-                    </Text>
-                    <Text style={styles.tipsFactText}>
-                      {t("label.progressFactorHintBody", {
-                        earned: formatScreenTime(suggestion.averageSeconds),
-                        target: formatScreenTime(suggestion.targetSeconds),
-                        current: suggestion.currentFactor,
-                        factor: suggestion.suggestedFactor,
-                      })}
-                    </Text>
-                    <View style={styles.tipsActions}>
-                      <Pressable
-                        style={styles.tipsPrimaryButton}
-                        onPress={async () => {
-                          updateSetFactorPrompt(sport.id, {
-                            lastTs: suggestion.lastTs,
-                          });
-                          await applySuggestedFactor(
-                            sport.id,
-                            suggestion.suggestedFactor
-                          );
-                        }}
-                      >
-                        <Text style={styles.tipsPrimaryButtonText}>
-                          {t("label.setFactorSuggestApply")}
-                        </Text>
-                      </Pressable>
-                      <Pressable
-                        style={styles.tipsSecondaryButton}
-                        onPress={() =>
-                          updateSetFactorPrompt(sport.id, { never: true })
-                        }
-                      >
-                        <Text style={styles.tipsSecondaryButtonText}>
-                          {t("label.setFactorSuggestNever")}
-                        </Text>
-                      </Pressable>
-                    </View>
-                  </View>
-                ))}
-                {showMotivationBlock && activeAction ? (
-                  <View style={styles.tipsSection}>
-                    {hasProgressInsights ? (
-                      <Text style={styles.tipsSectionTitle}>
-                        {activeActionTitle}
+                  <View style={styles.permissionItemActions}>
+                    <Pressable
+                      style={styles.permissionActionButton}
+                      onPress={openUsageAccessSettings}
+                    >
+                      <Text style={styles.permissionActionButtonText}>
+                        {t("label.openUsageAccess")}
                       </Text>
-                    ) : null}
-                    {activeActionBody ? (
-                      <Text style={styles.tipsText}>{activeActionBody}</Text>
-                    ) : null}
-                    {activeFunFact?.text ? (
-                      <View style={styles.tipsFact}>
-                        <Text style={styles.tipsFactTitle}>
-                          {t("label.motivationQuoteStartTitle")}
-                        </Text>
-                        <Text style={styles.tipsFactText}>
-                          {activeFunFact.text}
-                        </Text>
-                      </View>
-                    ) : null}
-                    <View style={styles.tipsActions}>
-                      <Pressable
-                        style={[
-                          styles.tipsPrimaryButton,
-                          activeAction.disabled && styles.tipsButtonDisabled,
-                        ]}
-                        onPress={() => handleMotivationAction(activeAction)}
-                        disabled={!!activeAction.disabled}
-                      >
-                        <Text style={styles.tipsPrimaryButtonText}>
-                          {activeActionLabel}
-                        </Text>
-                      </Pressable>
-                      <Pressable
-                        style={styles.tipsSecondaryButton}
-                        onPress={() => handleMotivationDismiss(activeAction)}
-                      >
-                        <Text style={styles.tipsSecondaryButtonText}>
-                          {t("label.motivationNotInterested")}
-                        </Text>
-                      </Pressable>
-                    </View>
+                    </Pressable>
                   </View>
-                ) : null}
-              </View>
-            ) : null}
-          </View>
-        ) : null}
-        {/*
-        <View style={styles.workoutStartRow}>
-          <Pressable
-            ref={tutorialWorkoutStartRef}
-            style={[styles.primaryButton, styles.fullWidthButton]}
-            onPress={openWorkout}
-          >
-            <Text style={styles.primaryButtonText}>
-              {t("label.startWorkout")}
-            </Text>
-          </Pressable>
-        </View>
-        */}
-        <Modal
-          visible={accessibilityDisclosureVisible}
-          transparent
-          animationType="fade"
-          onRequestClose={cancelAccessibilityDisclosure}
-        >
-          <View style={styles.accessibilityDisclosureOverlay}>
-            <View style={styles.accessibilityDisclosureModal}>
-              <Text style={styles.accessibilityDisclosureTitle}>
-                {t("label.accessibilityDisclosureTitle")}
-              </Text>
-              <Text style={styles.accessibilityDisclosureBody}>
-                {t("label.accessibilityDisclosureBody")}
-              </Text>
-              <View style={styles.accessibilityDisclosureActions}>
-                <Pressable
-                  style={[
-                    styles.accessibilityDisclosureButton,
-                    styles.accessibilityDisclosurePrimary,
-                  ]}
-                  onPress={confirmAccessibilityDisclosure}
-                >
-                  <Text
-                    style={[
-                      styles.accessibilityDisclosureButtonText,
-                      styles.accessibilityDisclosurePrimaryText,
-                    ]}
-                  >
-                    {t("label.accessibilityDisclosureConfirm")}
-                  </Text>
-                </Pressable>
-                <Pressable
-                  style={[
-                    styles.accessibilityDisclosureButton,
-                    styles.accessibilityDisclosureSecondary,
-                  ]}
-                  onPress={cancelAccessibilityDisclosure}
-                >
-                  <Text
-                    style={[
-                      styles.accessibilityDisclosureButtonText,
-                      styles.accessibilityDisclosureSecondaryText,
-                    ]}
-                  >
-                    {t("label.accessibilityDisclosureCancel")}
-                  </Text>
-                </Pressable>
-              </View>
+                </View>
+              ) : null}
             </View>
           </View>
-        </Modal>
-        <View style={styles.searchInputWrapper}>
-          <TextInput
-            style={[styles.searchInput, styles.searchInputWithClear]}
-            autoCorrect={false}
-            autoCapitalize="none"
-            placeholder={t("label.searchSports")}
-            placeholderTextColor="#7a7a7a"
-            value={sportSearch}
-            onChangeText={setSportSearch}
-            clearButtonMode="while-editing"
-          />
-          {sportSearch.length > 0 ? (
-            <Pressable
-              style={styles.searchInputClearButton}
-              onPress={() => setSportSearch("")}
-              accessibilityRole="button"
-              accessibilityLabel={t("label.clearSearch")}
-            >
-              <ActionGlyph type="delete" color={COLORS.muted} />
-            </Pressable>
-          ) : null}
-        </View>
-        <View style={styles.sportsHeaderRow}>
-          <Text style={styles.sectionTitle}>{t("menu.sports")}</Text>
-          <View style={styles.sportsHeaderActions}>
-            <Pressable
-              ref={tutorialCategoriesLinkRef}
-              style={styles.manageCategoriesLink}
-              onPress={() => setCategoriesModalOpen(true)}
-            >
-              <Text style={styles.manageCategoriesLinkText}>
-                {t("label.manageCategories")}
-              </Text>
-            </Pressable>
-            <Pressable
-              style={styles.addSportHeaderButton}
-              ref={tutorialAddSportRef}
-              collapsable={false}
-              onPress={() => openSportModal()}
-              accessibilityRole="button"
-            >
-              <Text style={styles.addSportHeaderButtonText}>
-                + {t("label.addSport")}
-              </Text>
-            </Pressable>
+        ) : null}
+        {renderAccessibilityDisclosureModal()}
+        {screenTimeFeaturesEnabled ? (
+          <Pressable
+            style={styles.heroCard}
+            ref={tutorialScreenTimeRef}
+            onPress={openScreenTimeDetails}
+          >
+            <Text style={styles.heroEyebrow}>{t("label.heroFreeToday")}</Text>
+            <Text style={styles.heroValue}>
+              {formatScreenTime(totalRemainingSeconds)}
+            </Text>
+            <Text style={styles.heroMeta}>
+              {t("label.heroEarnedMeta", {
+                time: formatScreenTime(rollingEarnedSeconds),
+              })}
+              {(usageState.carryoverSeconds || 0) > 0
+                ? `  ·  ${t("label.carryover")}: ${formatScreenTime(
+                    usageState.carryoverSeconds
+                  )}`
+                : ""}
+            </Text>
+          </Pressable>
+        ) : null}
+        <Pressable
+          style={styles.lockedAppsRow}
+          onPress={() => setIsAppsSettingsOpen(true)}
+        >
+          <Text style={styles.lockedAppsText}>
+            {homeLockedAppsCount > 0
+              ? t(
+                  homeLockedAppsCount === 1
+                    ? "label.lockedAppsOne"
+                    : "label.lockedAppsCount",
+                  { count: homeLockedAppsCount }
+                )
+              : t("label.lockedAppsNone")}
+          </Text>
+          <Text style={styles.lockedAppsLink}>{t("label.change")}</Text>
+        </Pressable>
           </View>
-        </View>
-        <View style={styles.categoryFilterRow}>
-          {homeCategoryTiles.map((tile) => {
-            const isActive = homeCategoryFilterId === tile.key;
-            return (
-              <Pressable
-                key={tile.key}
-                style={[
-                  styles.categoryFilterChip,
-                  isActive && styles.categoryFilterChipActive,
-                ]}
-                onPress={() =>
-                  setHomeCategoryFilterId(isActive ? null : tile.key)
-                }
-              >
-                <Text
-                  style={[
-                    styles.categoryFilterChipText,
-                    isActive && styles.categoryFilterChipTextActive,
-                  ]}
-                >
-                  {displayCategoryName(tile)} ({tile.count})
-                </Text>
-              </Pressable>
-            );
-          })}
+        ) : null}
+        <View style={styles.homeSectionRow}>
+          <Text style={styles.homeSectionTitle}>{t("label.yourExercises")}</Text>
           <Pressable
-            style={[styles.categoryFilterChip, styles.categoryFilterChipAdd]}
-            onPress={() => setCategoriesModalOpen(true)}
+            style={styles.homeEditToggle}
+            onPress={() => setHomeEditMode((prev) => !prev)}
           >
-            <Text style={styles.categoryFilterChipAddText}>
-              + {t("label.categories")}
+            <Text style={styles.homeEditToggleText}>
+              {homeEditMode ? t("label.done") : t("label.editShort")}
             </Text>
           </Pressable>
         </View>
-        <View style={styles.sortRow}>
-          <Pressable
-            style={[
-              styles.sortButton,
-              sportSortMode === "alpha" && styles.sortButtonActive,
-            ]}
-            onPress={() => updateSportSortMode("alpha")}
-          >
-            <Text
-              style={[
-                styles.sortButtonText,
-                sportSortMode === "alpha" && styles.sortButtonTextActive,
-              ]}
-            >
-              {t("label.sortAlpha")}
-            </Text>
-          </Pressable>
-          <Pressable
-            style={[
-              styles.sortButton,
-              sportSortMode === "recent" && styles.sortButtonActive,
-            ]}
-            onPress={() => updateSportSortMode("recent")}
-          >
-            <Text
-              style={[
-                styles.sortButtonText,
-                sportSortMode === "recent" && styles.sortButtonTextActive,
-              ]}
-            >
-              {t("label.sortRecent")}
-            </Text>
-          </Pressable>
-          <Pressable
-            style={[
-              styles.sortButton,
-              sportSortMode === "manual" && styles.sortButtonActive,
-            ]}
-            onPress={() => updateSportSortMode("manual")}
-          >
-            <Text
-              style={[
-                styles.sortButtonText,
-                sportSortMode === "manual" && styles.sortButtonTextActive,
-              ]}
-            >
-              {t("label.sortManual")}
-            </Text>
-          </Pressable>
-        </View>
-        {homeGridSports.length === 0 ? (
+        {homeSports.length === 0 ? (
           <Text style={styles.helperText}>{t("label.noSports")}</Text>
         ) : null}
-        {homeGridSports.length > 0 && filteredActiveSports.length === 0 ? (
-          <Text style={styles.helperText}>{t("label.noSportsMatch")}</Text>
-        ) : null}
-        <View style={styles.sportsGrid}>
-          {groupedActiveSportsDisplay.sportsOrdered.map((sport) => {
+        <View style={styles.exerciseGrid}>
+          {homeSports.map((sport, index) => {
             const daily = getRollingStats(logs, sport.id, sport);
             const sportLabel = getSportLabel(sport);
-            const sportAccentColor = getSportAccentColor(sport.id);
-            const isGroupStart =
-              groupedActiveSportsDisplay.groupCount > 1 &&
-              groupedActiveSportsDisplay.groupStartIds.has(sport.id);
-            const groupHeaderText = isGroupStart
-              ? groupedActiveSportsDisplay.groupHeaderLabel.get(sport.id)
-              : null;
             return (
-              <React.Fragment key={sport.id}>
-                {isGroupStart ? (
-                  <Text style={styles.categorySectionHeader}>
-                    {groupHeaderText}
-                  </Text>
-                ) : null}
               <View
-                style={[
-                  styles.sportCard,
-                  { width: cardWidth, borderTopColor: sportAccentColor },
-                ]}
+                key={sport.id}
+                style={styles.exerciseTileWrap}
                 ref={sport.id === tutorialSportId ? tutorialFirstSportRef : undefined}
               >
-                <View style={styles.sportTopRow}>
-                  <View style={styles.sportTopIconsLeft}>
+                <Pressable
+                  style={styles.exerciseTile}
+                  onPress={() =>
+                    homeEditMode ? openSportModal(sport) : handleSelectSport(sport.id)
+                  }
+                >
+                  <Text style={styles.exerciseTileName} numberOfLines={2}>
+                    {sport.icon ? `${sport.icon} ` : ""}
+                    {sportLabel}
+                  </Text>
+                  <Text style={styles.exerciseTileReward} numberOfLines={1}>
+                    {homeRewardLabel(sport)}
+                  </Text>
+                  <Text style={styles.exerciseTileToday} numberOfLines={1}>
+                    {t("label.todayShort")} {homeTodayLabel(sport, daily)}
+                  </Text>
+                </Pressable>
+                {homeEditMode ? (
+                  <View style={styles.exerciseEditRow}>
                     <Pressable
-                      style={styles.iconAction}
+                      style={styles.exerciseEditButton}
+                      onPress={() => moveSport(sport.id, -1)}
+                      disabled={index === 0}
+                    >
+                      <Text style={styles.exerciseEditText}>↑</Text>
+                    </Pressable>
+                    <Pressable
+                      style={styles.exerciseEditButton}
+                      onPress={() => moveSport(sport.id, 1)}
+                      disabled={index === homeSports.length - 1}
+                    >
+                      <Text style={styles.exerciseEditText}>↓</Text>
+                    </Pressable>
+                    <Pressable
+                      style={styles.exerciseEditButton}
                       onPress={() => setStatsSportId(sport.id)}
                     >
                       <ActionGlyph type="stats" color={COLORS.text} />
                     </Pressable>
+                    {isAndroid ? (
+                      <Pressable
+                        style={styles.exerciseEditButton}
+                        onPress={() => requestWidgetPin(sport.id, sportLabel)}
+                      >
+                        <WidgetGlyph color={COLORS.text} />
+                      </Pressable>
+                    ) : null}
                     <Pressable
-                      style={styles.iconAction}
-                      onPress={() => openSportModal(sport)}
-                    >
-                      <ActionGlyph type="edit" color={COLORS.text} />
-                    </Pressable>
-                  </View>
-                  <View style={[styles.sportTopTitleCenter, { width: titleWidth }]}>
-                    <SportTitleSlots
-                      sport={sport}
-                      sportLabel={sportLabel}
-                      matchedLabel={sportSearchMatchLabels.get(sport.id)}
-                    />
-                  </View>
-                  <View style={styles.sportTopIconsRight}>
-                    <Pressable
-                      style={styles.iconAction}
+                      style={styles.exerciseEditButton}
                       onPress={() =>
                         confirmAction(t("label.confirmHide"), () =>
                           handleHideSport(sport.id, true)
@@ -15636,7 +15860,7 @@ const getSpeechLocale = () => {
                     </Pressable>
                     {canDeleteSport(sport) ? (
                       <Pressable
-                        style={styles.iconAction}
+                        style={styles.exerciseEditButton}
                         onPress={() =>
                           confirmAction(t("label.confirmDelete"), () =>
                             handleDeleteSport(sport.id)
@@ -15647,503 +15871,100 @@ const getSpeechLocale = () => {
                       </Pressable>
                     ) : null}
                   </View>
-                </View>
-                <Pressable
-                  style={styles.sportBodyPressable}
-                  onPress={() => handleSelectSport(sport.id)}
-                >
-                  <View style={styles.sportInfo}>
-                    <View style={styles.sportGridContent}>
-                      <View style={styles.sportGridRow}>
-                        <View style={styles.sportGridColumnLeft}>
-                          {isAndroid ? (
-                          <Pressable
-                            style={[styles.secondaryButton, styles.widgetButton]}
-                            onPress={() => requestWidgetPin(sport.id, sportLabel)}
-                          >
-                            <View style={styles.widgetButtonContent}>
-                              <WidgetGlyph color={COLORS.text} />
-                              <Text
-                                style={[
-                                  styles.secondaryButtonText,
-                                  styles.widgetButtonText,
-                                ]}
-                              >
-                                {t("label.widget")}
-                              </Text>
-                            </View>
-                          </Pressable>
-                          ) : null}
-                        </View>
-                        <View style={styles.sportGridColumnCenter}>
-                          <View style={styles.sportCounterCenter}>
-                            <View
-                              style={[styles.counterBlock, styles.sportCounterBlock]}
-                            >
-                              <Text style={styles.counterLabel}>
-                                {t("label.today")}
-                              </Text>
-                              <Text style={styles.counterValueSmall}>
-                                {sport.type === "reps"
-                                  ? sport.weightExercise
-                                    ? formatWeightValue(
-                                        getRollingWeightTotal(logs, sport.id)
-                                      )
-                                    : `${daily.reps}`
-                                  : formatSeconds(daily.seconds || 0)}
-                              </Text>
-                              <Text style={styles.counterUnit}>
-                                {sport.type === "reps"
-                                  ? sport.weightExercise
-                                    ? t("label.weightUnit")
-                                    : repsShort
-                                  : t("label.timeUnit")}
-                              </Text>
-                            </View>
-                          </View>
-                        </View>
-                        <View style={styles.sportGridColumnRight}>
-                          <View style={styles.moveActionsRow}>
-                            {screenTimeFeaturesEnabled ? (
-                              <ScreenTimeBadge seconds={daily.screenSeconds || 0} />
-                            ) : null}
-                            {sportSortMode === "manual" ? (
-                              <View style={styles.moveButtonColumn}>
-                                <Pressable
-                                  style={styles.iconAction}
-                                  onPress={() => moveSport(sport.id, -1)}
-                                >
-                                  <Text style={styles.iconActionText}>↑</Text>
-                                </Pressable>
-                                <Pressable
-                                  style={[styles.iconAction, styles.moveButtonArrow]}
-                                  onPress={() => moveSport(sport.id, 1)}
-                                >
-                                  <Text style={styles.iconActionText}>↓</Text>
-                                </Pressable>
-                              </View>
-                            ) : null}
-                          </View>
-                        </View>
-                      </View>
-                    </View>
-                  </View>
-                </Pressable>
+                ) : null}
               </View>
-              </React.Fragment>
             );
           })}
-        </View>
-        <View style={styles.hiddenSection}>
-          <Pressable
-            style={styles.hiddenToggle}
-            onPress={() => setShowHidden((s) => !s)}
-          >
-            <Text style={styles.hiddenToggleText}>
-              {showHidden ? t("label.hiddenHide") : t("label.hiddenShow")} ({filteredHiddenSports.length})
-            </Text>
-            <Text style={styles.hiddenToggleIcon}>{showHidden ? "v" : ">"}</Text>
-          </Pressable>
-          {showHidden
-            ? filteredHiddenSports.map((sport) => {
-                const daily = getRollingStats(logs, sport.id, sport);
-                const sportLabel = getSportLabel(sport);
-                const sportAccentColor = getSportAccentColor(sport.id);
-                return (
-                  <View
-                    key={sport.id}
-                    style={[
-                      styles.sportCard,
-                      styles.hiddenCard,
-                      { width: cardWidth, borderTopColor: sportAccentColor },
-                    ]}
-                  >
-                    <View style={styles.sportTopRow}>
-                      <View style={styles.sportTopIconsLeft}>
-                        <Pressable
-                          style={styles.iconAction}
-                          onPress={() => setStatsSportId(sport.id)}
-                        >
-                          <ActionGlyph type="stats" color={COLORS.text} />
-                        </Pressable>
-                        <Pressable
-                          style={styles.iconAction}
-                          onPress={() => openSportModal(sport)}
-                        >
-                          <ActionGlyph type="edit" color={COLORS.text} />
-                        </Pressable>
-                      </View>
-                      <View
-                        style={[styles.sportTopTitleCenter, { width: titleWidth }]}
-                      >
-                        <SportTitleSlots sport={sport} sportLabel={sportLabel} />
-                      </View>
-                      <View style={styles.sportTopIconsRight}>
-                        <Pressable
-                          style={[styles.iconAction, styles.iconActionWithLabel]}
-                          onPress={() =>
-                            confirmAction(t("label.confirmShow"), () =>
-                              handleHideSport(sport.id, false)
-                            )
-                          }
-                        >
-                          <ActionGlyph type="hide" color={COLORS.text} />
-                          <Text style={styles.iconActionLabel}>{t("label.show")}</Text>
-                        </Pressable>
-                        {canDeleteSport(sport) ? (
-                          <Pressable
-                            style={styles.iconAction}
-                            onPress={() =>
-                              confirmAction(t("label.confirmDelete"), () =>
-                                handleDeleteSport(sport.id)
-                              )
-                            }
-                          >
-                            <ActionGlyph type="delete" color={COLORS.text} />
-                          </Pressable>
-                        ) : null}
-                      </View>
-                    </View>
-                    <Pressable
-                      style={styles.sportBodyPressable}
-                      onPress={() => handleSelectSport(sport.id)}
-                    >
-                      <View style={styles.sportInfo}>
-                        <View style={styles.sportGridContent}>
-                        <View style={styles.sportGridRow}>
-                          <View style={styles.sportGridColumnLeft}>
-                      {isAndroid ? (
-                      <Pressable
-                        style={[styles.secondaryButton, styles.widgetButton]}
-                        onPress={() => requestWidgetPin(sport.id, sportLabel)}
-                      >
-                        <View style={styles.widgetButtonContent}>
-                          <WidgetGlyph color={COLORS.text} />
-                          <Text
-                            style={[
-                              styles.secondaryButtonText,
-                              styles.widgetButtonText,
-                            ]}
-                          >
-                            {t("label.widget")}
-                          </Text>
-                        </View>
-                      </Pressable>
-                      ) : null}
-                          </View>
-                          <View style={styles.sportGridColumnCenter}>
-                            <View style={styles.sportCounterCenter}>
-                              <View
-                                style={[styles.counterBlock, styles.sportCounterBlock]}
-                              >
-                                <Text style={styles.counterLabel}>
-                                  {t("label.today")}
-                                </Text>
-                                <Text style={styles.counterValueSmall}>
-                                  {sport.type === "reps"
-                                    ? sport.weightExercise
-                                      ? formatWeightValue(
-                                          getRollingWeightTotal(logs, sport.id)
-                                        )
-                                      : `${daily.reps}`
-                                    : formatSeconds(daily.seconds || 0)}
-                                </Text>
-                                <Text style={styles.counterUnit}>
-                                  {sport.type === "reps"
-                                    ? sport.weightExercise
-                                      ? t("label.weightUnit")
-                                      : repsShort
-                                    : t("label.timeUnit")}
-                                </Text>
-                              </View>
-                            </View>
-                          </View>
-                          <View style={styles.sportGridColumnRight}>
-                            <View style={styles.moveActionsRow}>
-                              {screenTimeFeaturesEnabled ? (
-                                <ScreenTimeBadge seconds={daily.screenSeconds || 0} />
-                              ) : null}
-                              {sportSortMode === "manual" ? (
-                                <View style={styles.moveButtonColumn}>
-                                  <Pressable
-                                    style={styles.iconAction}
-                                    onPress={() => moveSport(sport.id, -1)}
-                                  >
-                                    <Text style={styles.iconActionText}>↑</Text>
-                                  </Pressable>
-                                  <Pressable
-                                    style={[styles.iconAction, styles.moveButtonArrow]}
-                                    onPress={() => moveSport(sport.id, 1)}
-                                  >
-                                    <Text style={styles.iconActionText}>↓</Text>
-                                  </Pressable>
-                                </View>
-                              ) : null}
-                            </View>
-                          </View>
-                        </View>
-                        </View>
-                      </View>
-                    </Pressable>
-                  </View>
-                );
-              })
-            : null}
-        </View>
-        <View style={styles.infoCard}>
-          <Text style={styles.sectionTitle}>{t("label.recentActivity")}</Text>
-          {recentActivityGroups.length === 0 ? (
-            <Text style={styles.helperText}>{t("label.recentActivityEmpty")}</Text>
-          ) : (
-            <ScrollView
-              style={styles.recentActivityScroll}
-              nestedScrollEnabled
-              showsVerticalScrollIndicator
+          <View style={styles.exerciseTileWrap}>
+            <Pressable
+              style={[styles.exerciseTile, styles.exerciseTileAdd]}
+              ref={tutorialAddSportRef}
+              collapsable={false}
+              onPress={() => openSportModal()}
+              accessibilityRole="button"
             >
-              {recentActivityGroups.map(({ sport, dayKey, groups }) => (
-                <View key={`${sport.id}-${dayKey}`} style={styles.recentGroup}>
-                  <Text style={styles.recentGroupTitle}>
-                    {sport.icon || DEFAULT_ICON} {getSportLabel(sport)}
-                  </Text>
-                  <Text style={styles.cardMeta}>{formatDateLabel(dayKey)}</Text>
-                  {groups.length === 0 ? (
-                    <Text style={styles.helperText}>{t("label.noEntries")}</Text>
-                  ) : (
-                    [...groups]
-                      .reverse()
-                      .map((group, index) => {
-                      const valueText =
-                        sport.type === "reps"
-                          ? `${group.reps} ${repsShort}`
-                          : formatSeconds(group.seconds);
-                      const range =
-                        group.startTs === group.endTs
-                          ? formatTime(group.startTs)
-                          : `${formatTime(group.startTs)}-${formatTime(group.endTs)}`;
-                      return (
-                        <View key={`${group.startTs}-${index}`} style={styles.statRow}>
-                          <Text style={styles.statLabel}>{range}</Text>
-                          <Text style={styles.statValue}>{valueText}</Text>
-                        </View>
-                      );
-                    })
-                  )}
-                </View>
-              ))}
-            </ScrollView>
-          )}
+              <Text style={styles.exerciseTileAddPlus}>+</Text>
+              <Text style={styles.exerciseTileAddText}>{t("label.addSportShort")}</Text>
+            </Pressable>
+          </View>
         </View>
-        <Pressable style={styles.feedbackButton} onPress={openFeedbackEmail}>
-          <Text style={styles.feedbackButtonText}>
-            {t("label.sendFeedback")}
-          </Text>
-        </Pressable>
-    </ScrollView>
-          {screenTimeFeaturesEnabled ? (
-            <View style={styles.fixedTimers}>
-              <Pressable
-                style={[
-                  styles.dockContent,
-                  { paddingBottom: 12 + (safeAreaInsets.bottom || 0) },
-                ]}
-                ref={tutorialScreenTimeRef}
-                onLayout={(event) => setInfoCardWidth(event.nativeEvent.layout.width)}
-                onPress={() => {
-                  setInfoHint(null);
-                  maybeAdvanceTutorial("overviewCard");
-                }}
-              >
-                <View style={styles.dockHeaderRow}>
-                  <Text style={styles.dockTitle}>{t("label.screenTimeTitle")}</Text>
-                  {showCreditStatsCard ? (
-                    <Text style={styles.dockHeaderMeta}>
-                      {t("label.dockSportShare", {
-                        percent: Math.round((1 - creditStats.creditShare) * 100),
-                      })}
+        {homeLastSport ? (
+          <Pressable
+            style={styles.bigPrimaryButton}
+            onPress={() => handleSelectSport(homeLastSport.id)}
+          >
+            <Text style={styles.bigPrimaryButtonText}>
+              {t("label.startTrainingWith", { sport: getSportLabel(homeLastSport) })}
+            </Text>
+          </Pressable>
+        ) : null}
+        {weeklyReview ? (
+          <View style={styles.weekCard}>
+            <Text style={styles.weekCardTitle}>{t("label.weekReviewTitle")}</Text>
+            <Text style={styles.weekCardText}>
+              {t("label.weekReviewBody", {
+                days: weeklyReview.activeDays,
+                time: formatScreenTime(weeklyReview.earnedSeconds),
+              })}
+            </Text>
+            {weeklyReview.topSport ? (
+              <Text style={styles.weekCardMeta}>
+                {t("label.weekReviewTop", {
+                  sport: getSportLabel(weeklyReview.topSport),
+                })}
+              </Text>
+            ) : null}
+        {homeEditMode ? (
+          <View style={styles.hiddenSection}>
+            <Pressable
+              style={styles.secondaryButton}
+              onPress={() => setCategoriesModalOpen(true)}
+            >
+              <Text style={styles.secondaryButtonText}>
+                {t("label.manageCategories")}
+              </Text>
+            </Pressable>
+            <Pressable
+              style={styles.hiddenToggle}
+              onPress={() => setShowHidden((s) => !s)}
+            >
+              <Text style={styles.hiddenToggleText}>
+                {showHidden ? t("label.hiddenHide") : t("label.hiddenShow")} ({filteredHiddenSports.length})
+              </Text>
+              <Text style={styles.hiddenToggleIcon}>{showHidden ? "v" : ">"}</Text>
+            </Pressable>
+            {showHidden
+              ? filteredHiddenSports.map((sport) => (
+                  <View key={sport.id} style={styles.hiddenSportRow}>
+                    <Text style={styles.hiddenSportName} numberOfLines={1}>
+                      {getSportLabel(sport)}
                     </Text>
-                  ) : null}
-                </View>
-                <View style={styles.infoRow}>
-                  <Pressable
-                    style={styles.dockStat}
-                    onLayout={(event) => {
-                      const layout = event.nativeEvent.layout;
-                      setInfoAnchors((prev) => ({
-                        ...prev,
-                        screenTime: layout,
-                      }));
-                    }}
-                    onPress={() =>
-                      showInfoHint(
-                        "screenTime",
-                        "label.screenTime",
-                        "label.screenTimeHint"
-                      )
-                    }
-                  >
-                    <InfoGlyph type="earned" color={COLORS.text} />
-                    <View style={styles.dockStatText}>
-                      <Text style={styles.dockStatValue}>
-                        {formatScreenTime(rollingEarnedSeconds)}
+                    <Pressable
+                      style={styles.secondaryButton}
+                      onPress={() => handleHideSport(sport.id, false)}
+                    >
+                      <Text style={styles.secondaryButtonText}>
+                        {t("label.show")}
                       </Text>
-                      <Text style={styles.dockStatLabel} numberOfLines={1}>
-                        {t("label.earnedTimeToday")}
-                      </Text>
-                    </View>
-                  </Pressable>
-                  <Pressable
-                    style={styles.dockStat}
-                    onLayout={(event) => {
-                      const layout = event.nativeEvent.layout;
-                      setInfoAnchors((prev) => ({
-                        ...prev,
-                        remaining: layout,
-                      }));
-                    }}
-                    onPress={() =>
-                      showInfoHint(
-                        "remaining",
-                        "label.remainingTotal",
-                        "label.remainingTotalHint"
-                      )
-                    }
-                  >
-                    <InfoGlyph type="remaining" color={COLORS.text} />
-                    <View style={styles.dockStatText}>
-                      <Text style={styles.dockStatValue}>
-                        {formatScreenTime(totalRemainingSeconds)}
-                      </Text>
-                      <Text style={styles.dockStatLabel} numberOfLines={1}>
-                        {t("label.remainingTotal")}
-                      </Text>
-                      {(usageState.carryoverSeconds || 0) > 0 ? (
-                        <Text style={styles.dockStatSub} numberOfLines={1}>
-                          {t("label.carryover")}:{" "}
-                          {formatScreenTime(usageState.carryoverSeconds)}
-                        </Text>
-                      ) : null}
-                    </View>
-                  </Pressable>
-                </View>
-                {showCreditStatsCard ? (
-                  <View style={styles.dockSection}>
-                    <View style={styles.creditStatsBar}>
-                      <View
-                        style={[
-                          styles.creditStatsBarSport,
-                          { flex: Math.max(0.0001, creditStats.sportSeconds) },
-                        ]}
-                      />
-                      <View
-                        style={[
-                          styles.creditStatsBarCredit,
-                          { flex: Math.max(0.0001, creditStats.creditSeconds) },
-                        ]}
-                      />
-                    </View>
-                    <View style={styles.creditStatsLegend}>
-                      <Text style={styles.creditStatsSport}>
-                        {t("label.creditStatsSport", {
-                          time: formatScreenTime(creditStats.sportSeconds),
-                        })}
-                      </Text>
-                      <Text style={styles.creditStatsCredit}>
-                        {t("label.creditStatsCredit", {
-                          time: formatScreenTime(creditStats.creditSeconds),
-                          count: creditStats.creditCount,
-                        })}
-                      </Text>
-                    </View>
-                    {creditNeedsAttention ? (
-                      <View style={styles.dockMessageRow}>
-                        <Text style={styles.dockMessage} numberOfLines={2}>
-                          {creditSettings.goal === "adjustFactors" &&
-                          canAdjustFactorsForCredit
-                            ? t("label.creditStatsAdjust", {
-                                percent: creditFactorAdjustPercent,
-                              })
-                            : creditSettings.goal === "lessScreenTime"
-                            ? t("label.creditStatsLess")
-                            : t("label.creditStatsMoreSport", {
-                                sets: creditSetsToReplace,
-                              })}
-                        </Text>
-                        {creditSettings.goal === "adjustFactors" &&
-                        canAdjustFactorsForCredit ? (
-                          <Pressable
-                            style={styles.dockActionButton}
-                            onPress={adjustFactorsForCredit}
-                          >
-                            <Text style={styles.dockActionText}>
-                              +{creditFactorAdjustPercent} %
-                            </Text>
-                          </Pressable>
-                        ) : null}
-                        {creditSettings.goal === "lessScreenTime" &&
-                        canLowerCreditLimit ? (
-                          <Pressable
-                            style={styles.dockActionButton}
-                            onPress={lowerCreditLimit}
-                          >
-                            <Text style={styles.dockActionText}>
-                              {t("label.creditStatsLessAction")}
-                            </Text>
-                          </Pressable>
-                        ) : null}
-                      </View>
+                    </Pressable>
+                    {canDeleteSport(sport) ? (
+                      <Pressable
+                        style={styles.exerciseEditButton}
+                        onPress={() =>
+                          confirmAction(t("label.confirmDelete"), () =>
+                            handleDeleteSport(sport.id)
+                          )
+                        }
+                      >
+                        <ActionGlyph type="delete" color={COLORS.text} />
+                      </Pressable>
                     ) : null}
                   </View>
-                ) : null}
-                {progressInsights.improvements.length > 0 ? (
-                  <View style={styles.dockProgressRow}>
-                    <Text style={styles.dockProgressIcon}>{"\u{1F4C8}"}</Text>
-                    <Text style={styles.dockProgressText} numberOfLines={2}>
-                      {progressInsights.improvements
-                        .slice(0, 2)
-                        .map(
-                          ({ sport, change }) =>
-                            `${getSportLabel(sport)} +${Math.round(change * 100)} %`
-                        )
-                        .join(" · ")}{" "}
-                      <Text style={styles.dockProgressHint}>
-                        {t("label.dockProgressHint")}
-                      </Text>
-                    </Text>
-                  </View>
-                ) : null}
-                {infoHint ? (
-                  <Pressable
-                    style={[
-                      styles.infoTooltip,
-                      {
-                        left:
-                          infoCardWidth > 0
-                            ? Math.max(12, (infoCardWidth - tooltipWidth) / 2)
-                            : 12,
-                        top: Math.max(8, infoHint.y + infoHint.height / 2 - 24),
-                        width: tooltipWidth,
-                      },
-                    ]}
-                    onPress={() => setInfoHint(null)}
-                  >
-                    <Text style={styles.infoTooltipTitle}>{infoHint.title}</Text>
-                    <Text style={styles.infoTooltipText}>{infoHint.body}</Text>
-                    <Pressable
-                      onPress={(event) => {
-                        event.stopPropagation?.();
-                        setInfoHint(null);
-                        openScreenTimeDetails();
-                      }}
-                    >
-                      <Text style={styles.infoTooltipLink}>
-                        {t("label.moreInfo")}
-                      </Text>
-                    </Pressable>
-                  </Pressable>
-                ) : null}
-              </Pressable>
-            </View>
-          ) : null}
+                ))
+              : null}
+          </View>
+        ) : null}
+    </ScrollView>
     </SafeAreaView>
   );
 };
@@ -16152,6 +15973,11 @@ const getSpeechLocale = () => {
     <I18nextProvider i18n={i18n}>
       <View style={{ flex: 1 }}>
         {renderAppContent()}
+        {renderBottomTabs()}
+        <View
+          pointerEvents="none"
+          style={[styles.statusBarShield, { height: safeAreaInsets.top || 0 }]}
+        />
         {tutorialOverlayInRoot ? (
           <View style={styles.tutorialPortal} pointerEvents="box-none">
             {renderTutorialOverlay()}
@@ -16232,6 +16058,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   setInfoCard: {
+    alignSelf: "stretch",
     marginTop: 14,
     padding: 16,
     borderRadius: 18,
@@ -18712,10 +18539,10 @@ const styles = StyleSheet.create({
     alignItems: "flex-start",
   },
   permissionActionButton: {
-    backgroundColor: COLORS.danger,
+    backgroundColor: COLORS.accent,
     paddingVertical: 10,
-    paddingHorizontal: 14,
-    borderRadius: 8,
+    paddingHorizontal: 16,
+    borderRadius: 999,
     alignItems: "center",
   },
   serviceIssueCard: {
@@ -18756,9 +18583,9 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   permissionActionButtonText: {
-    color: COLORS.white,
+    color: COLORS.onAccent,
     fontWeight: "700",
-    fontSize: 12,
+    fontSize: 13,
   },
   accessibilityDisclosureOverlay: {
     position: "absolute",
@@ -19590,6 +19417,347 @@ const styles = StyleSheet.create({
     color: COLORS.text,
     fontSize: 13,
     lineHeight: 18,
+  },
+  homeScrollContent: {
+    paddingBottom: 120,
+  },
+  homeHeaderRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: 14,
+  },
+  homeTitle: {
+    color: COLORS.text,
+    fontSize: 22,
+    fontWeight: "800",
+    flexShrink: 1,
+  },
+  streakChip: {
+    backgroundColor: "rgba(242, 165, 22, 0.14)",
+    borderRadius: 999,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    marginLeft: 8,
+  },
+  streakChipText: {
+    color: COLORS.accent,
+    fontWeight: "700",
+    fontSize: 13,
+  },
+  heroCard: {
+    backgroundColor: COLORS.card,
+    borderRadius: 22,
+    padding: 20,
+    borderWidth: 1,
+    borderColor: COLORS.line,
+    marginBottom: 10,
+  },
+  heroEyebrow: {
+    color: COLORS.muted,
+    fontSize: 14,
+    fontWeight: "600",
+  },
+  heroValue: {
+    color: COLORS.accent,
+    fontSize: 46,
+    fontWeight: "800",
+    marginTop: 4,
+  },
+  heroMeta: {
+    color: COLORS.muted,
+    fontSize: 13,
+    marginTop: 6,
+  },
+  lockedAppsRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    backgroundColor: COLORS.card,
+    borderRadius: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    marginBottom: 10,
+    borderWidth: 1,
+    borderColor: COLORS.line,
+  },
+  lockedAppsText: {
+    color: COLORS.text,
+    fontWeight: "600",
+    flexShrink: 1,
+  },
+  lockedAppsLink: {
+    color: COLORS.accent,
+    fontWeight: "700",
+    marginLeft: 12,
+  },
+  weekCard: {
+    backgroundColor: COLORS.card,
+    borderRadius: 16,
+    padding: 16,
+    marginTop: 16,
+    borderLeftWidth: 3,
+    borderLeftColor: COLORS.accent,
+  },
+  weekCardTitle: {
+    color: COLORS.text,
+    fontWeight: "700",
+    fontSize: 15,
+  },
+  weekCardText: {
+    color: COLORS.text,
+    marginTop: 4,
+  },
+  weekCardMeta: {
+    color: COLORS.muted,
+    marginTop: 4,
+    fontSize: 13,
+  },
+  homeSectionRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: 10,
+    marginBottom: 6,
+  },
+  homeSectionTitle: {
+    color: COLORS.text,
+    fontSize: 17,
+    fontWeight: "700",
+  },
+  homeEditToggle: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+  },
+  homeEditToggleText: {
+    color: COLORS.accent,
+    fontWeight: "700",
+  },
+  exerciseGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    marginHorizontal: -5,
+  },
+  exerciseTileWrap: {
+    width: "50%",
+    padding: 5,
+  },
+  exerciseTile: {
+    backgroundColor: COLORS.card,
+    borderRadius: 18,
+    padding: 14,
+    minHeight: 112,
+    borderWidth: 1,
+    borderColor: COLORS.line,
+    justifyContent: "space-between",
+  },
+  exerciseTileName: {
+    color: COLORS.text,
+    fontSize: 16,
+    fontWeight: "700",
+  },
+  exerciseTileReward: {
+    color: COLORS.accent,
+    fontSize: 13,
+    fontWeight: "600",
+    marginTop: 8,
+  },
+  exerciseTileToday: {
+    color: COLORS.muted,
+    fontSize: 13,
+    marginTop: 2,
+  },
+  exerciseTileAdd: {
+    alignItems: "center",
+    justifyContent: "center",
+    borderStyle: "dashed",
+    backgroundColor: "transparent",
+  },
+  exerciseTileAddPlus: {
+    color: COLORS.accent,
+    fontSize: 28,
+    fontWeight: "700",
+  },
+  exerciseTileAddText: {
+    color: COLORS.muted,
+    fontWeight: "600",
+    marginTop: 2,
+    textAlign: "center",
+  },
+  exerciseEditRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    marginTop: 6,
+    gap: 6,
+  },
+  exerciseEditButton: {
+    width: 34,
+    height: 34,
+    borderRadius: 10,
+    backgroundColor: COLORS.surface,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  exerciseEditText: {
+    color: COLORS.text,
+    fontWeight: "700",
+    fontSize: 16,
+  },
+  hiddenSportRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    marginTop: 8,
+  },
+  hiddenSportName: {
+    color: COLORS.text,
+    flex: 1,
+  },
+  statusBarShield: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: COLORS.background,
+    zIndex: 30,
+    elevation: 30,
+  },
+  bottomTabs: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
+    flexDirection: "row",
+    backgroundColor: COLORS.cardSolid,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.line,
+    paddingTop: 8,
+    zIndex: 20,
+    elevation: 20,
+  },
+  bottomTab: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: 2,
+  },
+  bottomTabText: {
+    color: COLORS.muted,
+    fontSize: 12,
+    fontWeight: "600",
+    marginTop: 2,
+  },
+  bottomTabTextActive: {
+    color: COLORS.accent,
+  },
+  bottomTabDot: {
+    width: 5,
+    height: 5,
+    borderRadius: 3,
+    backgroundColor: COLORS.accent,
+    marginTop: 3,
+  },
+  appRowMain: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  appIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 9,
+    marginRight: 12,
+  },
+  appIconPlaceholder: {
+    backgroundColor: COLORS.line,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  appIconLetter: {
+    color: COLORS.text,
+    fontWeight: "700",
+  },
+  appRowText: {
+    flex: 1,
+    marginRight: 8,
+  },
+  onboardingContent: {
+    padding: 20,
+    paddingBottom: 140,
+  },
+  onboardingDots: {
+    flexDirection: "row",
+    gap: 6,
+    marginBottom: 10,
+  },
+  onboardingDot: {
+    flex: 1,
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: COLORS.line,
+  },
+  onboardingDotActive: {
+    backgroundColor: COLORS.accent,
+  },
+  onboardingStepLabel: {
+    color: COLORS.muted,
+    fontSize: 13,
+    marginBottom: 18,
+  },
+  onboardingTitle: {
+    color: COLORS.text,
+    fontSize: 26,
+    fontWeight: "800",
+    marginBottom: 10,
+  },
+  onboardingBody: {
+    color: COLORS.muted,
+    fontSize: 16,
+    lineHeight: 23,
+    marginBottom: 12,
+  },
+  onboardingExample: {
+    backgroundColor: COLORS.card,
+    borderRadius: 18,
+    padding: 18,
+    marginTop: 10,
+    borderLeftWidth: 3,
+    borderLeftColor: COLORS.accent,
+  },
+  onboardingExampleText: {
+    color: COLORS.text,
+    fontSize: 17,
+    fontWeight: "600",
+    lineHeight: 24,
+  },
+  onboardingHint: {
+    color: COLORS.muted,
+    fontSize: 13,
+    marginTop: 14,
+  },
+  onboardingFooter: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    bottom: 0,
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    backgroundColor: COLORS.background,
+    gap: 12,
+  },
+  onboardingBack: {
+    paddingVertical: 14,
+    paddingHorizontal: 12,
+  },
+  onboardingBackText: {
+    color: COLORS.muted,
+    fontWeight: "700",
+    fontSize: 16,
+  },
+  onboardingNext: {
+    flex: 1,
+    marginTop: 0,
   },
   appRow: {
     backgroundColor: COLORS.surface,
