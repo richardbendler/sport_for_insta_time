@@ -512,7 +512,7 @@ export default function renderSettingsScreen(ctx) {
               {t("label.widgets")}
             </Text>
             <View style={styles.infoCard}>
-              <Text style={styles.settingsHint}>{t("label.widgetOverall")}</Text>
+              <Text style={styles.settingsHint}>{t("label.widgetOverallHint")}</Text>
               <Pressable
                 style={[styles.secondaryButton, styles.widgetButton]}
                 onPress={() =>
@@ -532,10 +532,10 @@ export default function renderSettingsScreen(ctx) {
             </>
           ) : null}
           <Pressable
-            style={[styles.feedbackButton, styles.feedbackButtonBelowNav]}
+            style={[styles.secondaryButton, styles.settingsFeedbackButton]}
             onPress={openFeedbackEmail}
           >
-            <Text style={styles.feedbackButtonText}>
+            <Text style={styles.secondaryButtonText}>
               {t("label.sendFeedback")}
             </Text>
           </Pressable>

@@ -1,5 +1,6 @@
 const fr = {
     "app.title": "Sport pour le temps d’écran",
+    "label.widgetOverallHint": "Affiche ton temps restant et le temps d'écran du jour sur l'écran d'accueil.",
     "label.sortManualHint": "Choisis « Ordre personnel » ci-dessus pour déplacer les exercices.",
     "label.createSportFromSearch": "Créer « {{name}} » comme exercice",
     "label.sortBy": "Tri",

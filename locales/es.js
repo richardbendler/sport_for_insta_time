@@ -1,5 +1,6 @@
 const es = {
     "app.title": "Deporte por tiempo de pantalla",
+    "label.widgetOverallHint": "Muestra tu tiempo restante y el tiempo de pantalla de hoy en la pantalla de inicio.",
     "label.sortManualHint": "Elige «Orden propio» arriba para mover ejercicios.",
     "label.createSportFromSearch": "Crear «{{name}}» como ejercicio",
     "label.sortBy": "Orden",

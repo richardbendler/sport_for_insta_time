@@ -1,5 +1,6 @@
 const de = {
     "app.title": "Sport for Screen Time",
+    "label.widgetOverallHint": "Zeigt deine Restzeit und die heutige Bildschirmzeit auf dem Startbildschirm.",
     "label.sortManualHint": "Zum Verschieben oben „Eigene Reihenfolge“ wählen.",
     "label.createSportFromSearch": "„{{name}}“ als Übung anlegen",
     "label.sortBy": "Sortierung",

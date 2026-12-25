@@ -1,5 +1,6 @@
 const en = {
     "app.title": "Sport for Screen Time",
+    "label.widgetOverallHint": "Shows your remaining time and today's screen time on your home screen.",
     "label.sortManualHint": "Choose “Custom order” above to move exercises.",
     "label.createSportFromSearch": "Create “{{name}}” as an exercise",
     "label.sortBy": "Sort",

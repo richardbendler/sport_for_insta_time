@@ -2652,6 +2652,10 @@ export const styles = StyleSheet.create({
     padding: 16,
     marginBottom: 12,
   },
+  settingsFeedbackButton: {
+    alignSelf: "stretch",
+    marginTop: 24,
+  },
   permissionItemGranted: {
     backgroundColor: "rgba(34, 197, 94, 0.22)",
     borderWidth: 1,
