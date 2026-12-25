@@ -12,6 +12,16 @@
     <item name="android:windowSplashScreenBehavior">icon_preferred</item>
   </style>
   <style name="Theme.App.Blocker" parent="Theme.AppCompat.Light.NoActionBar">
-    <item name="android:windowBackground">#0f1114</item>
+    <item name="android:windowBackground">#0e1626</item>
+  </style>
+  <!-- Dialoge im Sperrbildschirm im Stil der App -->
+  <style name="Theme.App.Dialog" parent="android:Theme.Material.Dialog.Alert">
+    <item name="android:windowBackground">@drawable/dialog_bg</item>
+    <item name="android:colorBackground">#18233a</item>
+    <item name="android:textColorPrimary">#f3f1ea</item>
+    <item name="android:textColorSecondary">#a7b0c0</item>
+    <item name="android:textColor">#f3f1ea</item>
+    <item name="android:textColorHint">#a7b0c0</item>
+    <item name="android:colorAccent">#f2a516</item>
   </style>
 </resources>

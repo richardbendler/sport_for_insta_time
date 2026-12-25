@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
   android:layout_width="match_parent"
   android:layout_height="match_parent"
-  android:background="#100f0c"
+  android:background="#0e1626"
   android:gravity="center"
   android:orientation="vertical"
   android:padding="24dp">
@@ -11,36 +11,46 @@
     android:id="@+id/preface_title"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
+    android:gravity="center"
     android:text="@string/preface_title"
-    android:textColor="#f8fafc"
-    android:textSize="22sp"
-    android:textStyle="bold" />
-
-  <TextView
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_marginTop="8dp"
-    android:text="@string/preface_remaining_label"
-    android:textColor="#94a3b8"
-    android:textSize="14sp" />
-
-  <TextView
-    android:id="@+id/preface_remaining"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_marginTop="4dp"
-    android:text="00:00"
-    android:textColor="#f8fafc"
+    android:textColor="#f3f1ea"
     android:textSize="28sp"
     android:textStyle="bold" />
 
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="28dp"
+    android:background="@drawable/blocker_section_card"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:text="@string/preface_remaining_label"
+      android:textColor="#a7b0c0"
+      android:textSize="15sp" />
+
+    <TextView
+      android:id="@+id/preface_remaining"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_marginTop="4dp"
+      android:text="00:00"
+      android:textColor="#f2a516"
+      android:textSize="44sp"
+      android:textStyle="bold" />
+  </LinearLayout>
+
   <TextView
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:layout_marginTop="20dp"
+    android:layout_marginTop="28dp"
     android:text="@string/preface_countdown_label"
-    android:textColor="#94a3b8"
-    android:textSize="14sp" />
+    android:textColor="#a7b0c0"
+    android:textSize="15sp" />
 
   <TextView
     android:id="@+id/preface_countdown"
@@ -48,17 +58,20 @@
     android:layout_height="wrap_content"
     android:layout_marginTop="6dp"
     android:text="10"
-    android:textColor="#f59e0b"
-    android:textSize="42sp"
+    android:textColor="#f3f1ea"
+    android:textSize="44sp"
     android:textStyle="bold" />
 
   <Button
     android:id="@+id/preface_button"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
+    android:layout_width="match_parent"
+    android:layout_height="56dp"
     android:layout_marginTop="24dp"
+    android:background="@drawable/blocker_btn_primary"
     android:text="@string/preface_button"
-    android:backgroundTint="#f59e0b"
-    android:textColor="#0b1020" />
+    android:textAllCaps="false"
+    android:textColor="#1a1406"
+    android:textSize="16sp"
+    android:textStyle="bold" />
 
 </LinearLayout>

@@ -164,7 +164,7 @@ class InstaBlockerActivity : AppCompatActivity() {
   }
 
   private fun showCreditWarningDialog() {
-    AlertDialog.Builder(this)
+    AlertDialog.Builder(this, R.style.Theme_App_Dialog)
       .setTitle(getString(R.string.preface_credit_warning_title))
       .setMessage(
         getString(
@@ -311,7 +311,7 @@ class InstaBlockerActivity : AppCompatActivity() {
     )
     adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
     severitySpinner.adapter = adapter
-    val dialog = AlertDialog.Builder(this)
+    val dialog = AlertDialog.Builder(this, R.style.Theme_App_Dialog)
       .setTitle(R.string.blocker_sick_question_title)
       .setView(dialogView)
       .setPositiveButton(R.string.blocker_sick_question_submit, null)

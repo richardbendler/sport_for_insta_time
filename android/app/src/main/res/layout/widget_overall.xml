@@ -16,7 +16,7 @@
     android:gravity="center_horizontal"
     android:maxLines="1"
     android:text="00:00 Remaining"
-    android:textColor="#f8fafc"
+    android:textColor="#f2a516"
     android:textSize="18sp"
     android:textStyle="bold" />
 
@@ -29,7 +29,7 @@
     android:gravity="center_horizontal"
     android:maxLines="1"
     android:text="00:00 Total today"
-    android:textColor="#f8fafc"
+    android:textColor="#f3f1ea"
     android:textSize="12sp" />
 
   <TextView
@@ -41,6 +41,6 @@
     android:gravity="center_horizontal"
     android:maxLines="1"
     android:text="00:00 Carryover"
-    android:textColor="#94a3b8"
-    android:textSize="10sp" />
+    android:textColor="#a7b0c0"
+    android:textSize="11sp" />
 </LinearLayout>

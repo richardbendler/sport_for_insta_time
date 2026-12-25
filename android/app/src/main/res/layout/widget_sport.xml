@@ -16,8 +16,8 @@
     android:gravity="center_horizontal"
     android:maxLines="1"
     android:text="Sport"
-    android:textColor="#94a3b8"
-    android:textSize="10sp"
+    android:textColor="#a7b0c0"
+    android:textSize="11sp"
     android:textStyle="bold" />
 
   <TextView
@@ -29,7 +29,7 @@
     android:gravity="center_horizontal"
     android:maxLines="1"
     android:text="0"
-    android:textColor="#f8fafc"
+    android:textColor="#f3f1ea"
     android:textSize="20sp"
     android:textStyle="bold" />
 
@@ -41,7 +41,7 @@
     android:gravity="center_horizontal"
     android:maxLines="1"
     android:text="00:00 verbleibend"
-    android:textColor="#94a3b8"
-    android:textSize="10sp"
+    android:textColor="#f2a516"
+    android:textSize="11sp"
     android:visibility="gone" />
 </LinearLayout>

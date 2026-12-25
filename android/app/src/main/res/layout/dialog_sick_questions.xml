@@ -7,14 +7,17 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
 
     <TextView
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:text="@string/blocker_sick_question_reason_label"
       android:textSize="14sp"
-      android:textColor="#0f172a"
+      android:textColor="#f3f1ea"
       android:textStyle="bold" />
 
     <EditText
@@ -24,8 +27,10 @@
       android:layout_marginTop="4dp"
       android:hint="@string/blocker_sick_question_reason_hint"
       android:inputType="textCapSentences"
-      android:background="@android:drawable/edit_text"
-      android:padding="8dp" />
+      android:background="@drawable/blocker_input"
+      android:textColor="#f3f1ea"
+      android:textColorHint="#a7b0c0"
+      android:padding="12dp" />
 
     <TextView
       android:layout_width="match_parent"
@@ -33,7 +38,7 @@
       android:layout_marginTop="16dp"
       android:text="@string/blocker_sick_question_severity_label"
       android:textSize="14sp"
-      android:textColor="#0f172a"
+      android:textColor="#f3f1ea"
       android:textStyle="bold" />
 
     <Spinner
@@ -48,7 +53,7 @@
       android:layout_marginTop="16dp"
       android:text="@string/blocker_sick_question_note_label"
       android:textSize="14sp"
-      android:textColor="#0f172a"
+      android:textColor="#f3f1ea"
       android:textStyle="bold" />
 
     <EditText
@@ -59,8 +64,10 @@
       android:minLines="2"
       android:hint="@string/blocker_sick_question_note_hint"
       android:inputType="textMultiLine"
-      android:background="@android:drawable/edit_text"
+      android:background="@drawable/blocker_input"
+      android:textColor="#f3f1ea"
+      android:textColorHint="#a7b0c0"
       android:gravity="top"
-      android:padding="8dp" />
+      android:padding="12dp" />
   </LinearLayout>
 </ScrollView>
