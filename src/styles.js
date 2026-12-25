@@ -2645,9 +2645,12 @@ export const styles = StyleSheet.create({
     gap: 8,
   },
   permissionItem: {
-    backgroundColor: COLORS.surface,
-    borderRadius: 14,
-    padding: 14,
+    backgroundColor: COLORS.card,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: COLORS.line,
+    padding: 16,
+    marginBottom: 12,
   },
   permissionItemGranted: {
     backgroundColor: "rgba(34, 197, 94, 0.22)",
@@ -2688,7 +2691,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 18,
     marginTop: 6,
-    borderRadius: 999,
+    borderRadius: 14,
     alignItems: "center",
   },
   serviceIssueCard: {
