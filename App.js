@@ -7529,6 +7529,7 @@ const getSpeechLocale = () => {
 
   if (selectedSport) {
     const screen = renderTrainingScreen({
+      getSportAccentColor,
       ActionGlyph,
       ScreenTimeBadge,
       addLogEntry,

@@ -118,7 +118,7 @@ export default function renderSportModalView(ctx) {
         onRequestClose={closeSportModal}
       >
         <View style={styles.modalOverlay}>
-          <View style={styles.modalCard}>
+          <View style={[styles.modalCard, styles.modalCardTall]}>
             <View style={styles.modalHeaderRow}>
               <Text style={styles.modalTitle}>
                 {editingSportId ? t("label.editSport") : t("label.addSport")}
@@ -137,6 +137,11 @@ export default function renderSportModalView(ctx) {
                 />
               </Pressable>
             </View>
+            <ScrollView
+              style={styles.modalScroll}
+              keyboardShouldPersistTaps="handled"
+              showsVerticalScrollIndicator={false}
+            >
             <View
               style={styles.createSportField}
               ref={tutorialSportNameRef}
@@ -654,6 +659,7 @@ export default function renderSportModalView(ctx) {
                 </Text>
               </View>
             ) : null}
+            </ScrollView>
             <View style={styles.modalActions}>
               <Pressable style={styles.secondaryButton} onPress={closeSportModal}>
                 <Text style={styles.secondaryButtonText}>{t("label.cancel")}</Text>

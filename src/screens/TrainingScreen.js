@@ -61,6 +61,7 @@ export default function renderTrainingScreen(ctx) {
     decrementLogGroup,
     deleteLogGroup,
     discardPendingReps,
+    getSportAccentColor,
     getSportLabel,
     handleBackFromSport,
     handleManualRepsLog,
@@ -244,7 +245,17 @@ export default function renderTrainingScreen(ctx) {
               <Text style={styles.backText}>‹ {t("label.back")}</Text>
             </Pressable>
             <View style={styles.headerTitleRow}>
-              <Text style={styles.headerIcon}>{selectedSport.icon || DEFAULT_ICON}</Text>
+              <View
+                style={[
+                  styles.sportIconBadge,
+                  styles.headerIconBadge,
+                  { backgroundColor: `${getSportAccentColor(selectedSport.id)}2e` },
+                ]}
+              >
+                <Text style={styles.sportIconBadgeText}>
+                  {selectedSport.icon || DEFAULT_ICON}
+                </Text>
+              </View>
               <Text
                 style={styles.headerTitle}
                 numberOfLines={1}
@@ -299,9 +310,6 @@ export default function renderTrainingScreen(ctx) {
                   accessibilityRole="button"
                   accessibilityLabel={t("label.formulaTitle")}
                 >
-                  <Text style={styles.formulaBadgeTitle}>
-                    {t("label.formulaBadge")} ›
-                  </Text>
                   <Text
                     style={styles.formulaBadgeValue}
                     numberOfLines={1}
@@ -310,12 +318,13 @@ export default function renderTrainingScreen(ctx) {
                   >
                     {formulaBadgeValue}
                   </Text>
+                  <Text style={styles.formulaBadgeTitle}>›</Text>
                 </Pressable>
               ) : null}
             </View>
             {isSimpleReps ? (
               <View
-                style={styles.trackingArea}
+                style={styles.trackingPlain}
                 ref={tutorialTrackingAreaRef}
               >
                 <View style={styles.trackModeRow}>
@@ -676,28 +685,6 @@ export default function renderTrainingScreen(ctx) {
               </View>
             )}
             {renderManualTimeModal()}
-            {screenTimeFeaturesEnabled &&
-            !isSimpleReps &&
-            (screenTimePerRepSeconds != null || screenTimePerMinuteSeconds != null) ? (
-              <View style={styles.formulaRateRow}>
-                {screenTimePerRepSeconds != null ? (
-                  <View style={styles.formulaRateItem}>
-                    <Text style={styles.formulaRateText}>
-                      {t("label.screenRateReps")}:
-                    </Text>
-                    <ScreenTimeBadge seconds={screenTimePerRepSeconds} />
-                  </View>
-                ) : null}
-                {screenTimePerMinuteSeconds != null ? (
-                  <View style={styles.formulaRateItem}>
-                    <Text style={styles.formulaRateText}>
-                      {t("label.screenRateTime")}:
-                    </Text>
-                    <ScreenTimeBadge seconds={screenTimePerMinuteSeconds} />
-                  </View>
-                ) : null}
-              </View>
-            ) : null}
             {isWeightMode && recentWeightEntries.length > 0 ? (
               <View style={styles.weightHistoryCard}>
                 <Text style={styles.sectionTitle}>{t("label.weightHistory")}</Text>
