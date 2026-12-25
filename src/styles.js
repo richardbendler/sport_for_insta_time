@@ -721,6 +721,25 @@ export const styles = StyleSheet.create({
   recentGroup: {
     marginTop: 10,
   },
+  chipScroll: {
+    marginBottom: 12,
+  },
+  recentCard: {
+    marginTop: 4,
+  },
+  recentGroupHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "baseline",
+    gap: 8,
+  },
+  recentGroupDate: {
+    color: COLORS.muted,
+    fontSize: 13,
+  },
+  overallDayValueEmpty: {
+    color: COLORS.muted,
+  },
   recentGroupTitle: {
     color: COLORS.text,
     fontWeight: "700",

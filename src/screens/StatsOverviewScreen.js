@@ -54,6 +54,7 @@ export default function renderStatsOverviewScreen(ctx) {
     overallDayKey,
     overallLinesChart,
     overallStatsView,
+    recentActivityGroups,
     renderMainNav,
     renderTutorialHeaderButton,
     repsShort,
@@ -234,8 +235,40 @@ export default function renderStatsOverviewScreen(ctx) {
           </View>
           {overallStatsView === "chart" ? (
             <>
+              <View ref={tutorialStatsSummaryRef} collapsable={false}>
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  contentContainerStyle={styles.homeChipRow}
+                  style={styles.chipScroll}
+                >
+                  {chartFilterOptions.map((option) => {
+                    const isActive =
+                      (option.key === null && chartSportFilter === null) ||
+                      option.key === chartSportFilter;
+                    return (
+                      <Pressable
+                        key={`chart-filter-${option.key ?? "all"}`}
+                        style={[styles.filterChip, isActive && styles.filterChipActive]}
+                        onPress={() => setChartSportFilter(option.key)}
+                      >
+                        <Text
+                          style={[
+                            styles.filterChipText,
+                            isActive && styles.filterChipTextActive,
+                          ]}
+                        >
+                          {option.label}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </ScrollView>
+              </View>
               {chartLinesSeries.length === 0 ? (
-                <Text style={styles.helperText}>{t("label.noChartData")}</Text>
+                <View style={styles.infoCard}>
+                  <Text style={styles.helperText}>{t("label.noChartData")}</Text>
+                </View>
               ) : (
                 <ChartLines
                   labels={overallLinesChart.labels}
@@ -244,133 +277,132 @@ export default function renderStatsOverviewScreen(ctx) {
                 />
               )}
             </>
-          ) : null}
-          {overallStatsView === "calendar" ? (
+          ) : (
             <>
+              <View style={styles.filterRow}>
+                {[
+                  { key: "today", label: t("label.today") },
+                  { key: "week", label: t("label.week") },
+                  { key: "month", label: t("label.month") },
+                ].map((item) => (
+                  <Pressable
+                    key={item.key}
+                    style={[
+                      styles.filterChip,
+                      statsRange === item.key && styles.filterChipActive,
+                    ]}
+                    onPress={() => setStatsRange(item.key)}
+                  >
+                    <Text
+                      style={[
+                        styles.filterChipText,
+                        statsRange === item.key && styles.filterChipTextActive,
+                      ]}
+                    >
+                      {item.label}
+                    </Text>
+                  </Pressable>
+                ))}
+              </View>
               {statsRange !== "month" ? (
                 <View style={styles.infoCard}>
                   {rangeKeys.map((key) => (
-                    <View key={key} style={styles.statRow}>
+                    <Pressable
+                      key={key}
+                      style={styles.statRow}
+                      onPress={() => setOverallDayKey(key)}
+                    >
                       <Text style={styles.statLabel}>{formatDateLabel(key)}</Text>
                       <Text style={styles.statValue}>
                         {formatScreenTime(dayTotals[key] || 0)}
                       </Text>
-                    </View>
+                    </Pressable>
                   ))}
                 </View>
-              ) : null}
-              <View style={styles.infoCard}>
-                <Text style={styles.sectionTitle}>{t("label.overallStats")}</Text>
-              </View>
-              {statsRange === "month"
-                ? months.map((monthDate) => {
-                    const monthKey = `${monthDate.getFullYear()}-${String(
-                      monthDate.getMonth() + 1
-                    ).padStart(2, "0")}`;
-                    const weeks = buildWeeksForMonth(monthDate);
-                    return (
-                      <View key={monthKey} style={styles.overallMonth}>
-                        <Text style={styles.calendarMonthTitle}>
-                          {formatMonthLabel(monthDate, language)}
-                        </Text>
-                        {weeks.map((weekDays, weekIndex) => (
-                          <View
-                            key={`${monthKey}-w${weekIndex}`}
-                            style={styles.overallWeekRow}
-                          >
-                            {weekDays.map((day, index) => {
-                              const key = dateKeyFromDate(day);
-                              const totalSeconds = dayTotals[key] || 0;
-                              const hasValue = totalSeconds > 0;
-                              const inMonth = day.getMonth() === monthDate.getMonth();
-                              const isToday = key === todayKey();
-                              return (
-                                <Pressable
-                                  key={key}
-                                  style={[
-                                    styles.overallDayCell,
-                                    !inMonth && styles.overallDayCellOut,
-                                    isToday && styles.overallDayCellToday,
-                                  ]}
-                                  onPress={() => setOverallDayKey(key)}
-                                >
-                                  <Text style={styles.overallWeekday}>
-                                    {weekdayLabels[index]}
-                                  </Text>
-                                  <Text style={styles.overallDayNumber}>
-                                    {day.getDate()}
-                                  </Text>
-                                  <Text style={styles.overallDayValue}>
-                                    {hasValue ? formatScreenTime(totalSeconds) : "-"}
-                                  </Text>
-                                </Pressable>
-                              );
-                            })}
-                          </View>
-                        ))}
-                      </View>
-                    );
-                  })
-                : null}
-            </>
-          ) : null}
-          <View style={styles.infoCard} ref={tutorialStatsSummaryRef}>
-            <Text style={styles.sectionTitle}>{t("label.statsBySport")}</Text>
-            <View style={styles.quickActionsRow}>
-              {activeSports.length === 0 ? (
-                <Text style={styles.helperText}>{t("label.noSports")}</Text>
               ) : (
-                chartFilterOptions.map((option) => {
-                  const isActive =
-                    (option.key === null && chartSportFilter === null) ||
-                    option.key === chartSportFilter;
+                months.map((monthDate) => {
+                  const monthKey = `${monthDate.getFullYear()}-${String(
+                    monthDate.getMonth() + 1
+                  ).padStart(2, "0")}`;
+                  const weeks = buildWeeksForMonth(monthDate);
                   return (
-                    <Pressable
-                      key={`chart-filter-${option.key ?? "all"}`}
-                      style={[
-                        styles.quickActionButton,
-                        isActive && styles.quickActionButtonActive,
-                      ]}
-                      onPress={() => setChartSportFilter(option.key)}
-                    >
-                      <Text
-                        style={[
-                          styles.quickActionText,
-                          isActive && styles.quickActionTextActive,
-                        ]}
-                      >
-                        {option.label}
+                    <View key={monthKey} style={styles.overallMonth}>
+                      <Text style={styles.calendarMonthTitle}>
+                        {formatMonthLabel(monthDate, language)}
                       </Text>
-                    </Pressable>
+                      {weeks.map((weekDays, weekIndex) => (
+                        <View key={`${monthKey}-w${weekIndex}`} style={styles.overallWeekRow}>
+                          {weekDays.map((day, index) => {
+                            const key = dateKeyFromDate(day);
+                            const totalSeconds = dayTotals[key] || 0;
+                            const hasValue = totalSeconds > 0;
+                            const inMonth = day.getMonth() === monthDate.getMonth();
+                            const isToday = key === todayKey();
+                            return (
+                              <Pressable
+                                key={key}
+                                style={[
+                                  styles.overallDayCell,
+                                  !inMonth && styles.overallDayCellOut,
+                                  isToday && styles.overallDayCellToday,
+                                ]}
+                                onPress={() => setOverallDayKey(key)}
+                              >
+                                <Text style={styles.overallWeekday}>
+                                  {weekdayLabels[index]}
+                                </Text>
+                                <Text style={styles.overallDayNumber}>{day.getDate()}</Text>
+                                <Text
+                                  style={[
+                                    styles.overallDayValue,
+                                    !hasValue && styles.overallDayValueEmpty,
+                                  ]}
+                                >
+                                  {hasValue ? formatScreenTime(totalSeconds) : "-"}
+                                </Text>
+                              </Pressable>
+                            );
+                          })}
+                        </View>
+                      ))}
+                    </View>
                   );
                 })
               )}
-            </View>
-          </View>
-          <View style={styles.filterRow}>
-            {[
-              { key: "today", label: t("label.today") },
-              { key: "week", label: t("label.week") },
-              { key: "month", label: t("label.month") },
-            ].map((item) => (
-              <Pressable
-                key={item.key}
-                style={[
-                  styles.filterChip,
-                  statsRange === item.key && styles.filterChipActive,
-                ]}
-                onPress={() => setStatsRange(item.key)}
-              >
-                <Text
-                  style={[
-                    styles.filterChipText,
-                    statsRange === item.key && styles.filterChipTextActive,
-                  ]}
-                >
-                  {item.label}
-                </Text>
-              </Pressable>
-            ))}
+            </>
+          )}
+          <View style={[styles.infoCard, styles.recentCard]}>
+            <Text style={styles.sectionTitle}>{t("label.recentActivity")}</Text>
+            {recentActivityGroups.length === 0 ? (
+              <Text style={styles.helperText}>{t("label.recentActivityEmpty")}</Text>
+            ) : (
+              recentActivityGroups.slice(0, 6).map(({ sport, dayKey, groups }) => (
+                <View key={`${sport.id}-${dayKey}`} style={styles.recentGroup}>
+                  <View style={styles.recentGroupHeader}>
+                    <Text style={styles.recentGroupTitle} numberOfLines={1}>
+                      {sport.icon || DEFAULT_ICON} {getSportLabel(sport)}
+                    </Text>
+                    <Text style={styles.recentGroupDate}>{formatDateLabel(dayKey)}</Text>
+                  </View>
+                  {[...groups].reverse().map((group, index) => {
+                    const valueText =
+                      sport.type === "reps"
+                        ? `${group.reps} ${repsShort}`
+                        : formatSeconds(group.seconds);
+                    const range =
+                      group.startTs === group.endTs
+                        ? formatTime(group.startTs)
+                        : `${formatTime(group.startTs)}-${formatTime(group.endTs)}`;
+                    return (
+                      <View key={`${group.startTs}-${index}`} style={styles.statRow}>
+                        <Text style={styles.statLabel}>{range}</Text>
+                        <Text style={styles.statValue}>{valueText}</Text>
+                      </View>
+                    );
+                  })}
+                </View>
+              ))
+            )}
           </View>
         </ScrollView>
       </SafeAreaView>

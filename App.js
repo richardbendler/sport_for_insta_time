@@ -7457,6 +7457,7 @@ const getSpeechLocale = () => {
     }
     if (overallStatsOpen) {
     const screen = renderStatsOverviewScreen({
+      recentActivityGroups,
       activeSports,
       appTitle,
       chartFilterOptions,
