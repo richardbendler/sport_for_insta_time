@@ -241,7 +241,7 @@ export default function renderTrainingScreen(ctx) {
               ref={tutorialBackButtonRef}
               onPress={handleBackFromSport}
             >
-              <Text style={styles.backText}>{t("label.back")}</Text>
+              <Text style={styles.backText}>‹ {t("label.back")}</Text>
             </Pressable>
             <View style={styles.headerTitleRow}>
               <Text style={styles.headerIcon}>{selectedSport.icon || DEFAULT_ICON}</Text>

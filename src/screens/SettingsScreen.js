@@ -94,11 +94,7 @@ export default function renderSettingsScreen(ctx) {
         >
           <View style={styles.headerRow}>
             <View style={styles.headerTitleBlock}>
-              <View style={styles.titleWrap}>
-                <Text style={styles.title}>{appTitle}</Text>
-                <View style={styles.titleDecoration} />
-              </View>
-              <Text style={styles.subtitle}>{t("menu.settings")}</Text>
+              <Text style={styles.title}>{t("menu.settings")}</Text>
             </View>
             {renderTutorialHeaderButton()}
           </View>

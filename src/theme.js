@@ -10,7 +10,7 @@ export const COLORS = {
   surface: "#1e2a44",
   card: "#18233a",
   cardSolid: "#18233a",
-  cardAlt: "rgba(148, 163, 184, 0.18)",
+  cardAlt: "#22304d",
   cardDark: "rgba(2, 6, 23, 0.9)",
   sportCard: "#18233a",
   line: "#26324c",

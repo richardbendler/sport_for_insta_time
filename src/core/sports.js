@@ -1629,7 +1629,8 @@ export const getSportMatchScore = (
       match.score < bestMatch.score ||
       (match.score === bestMatch.score && match.index < bestMatch.index)
     ) {
-      bestMatch = match;
+      // Für die Anzeige die Originalschreibweise behalten (mit Umlauten und Großbuchstaben)
+      bestMatch = { ...match, candidate };
       if (match.score === 0 && match.index === 0) {
         break;
       }

@@ -53,19 +53,13 @@ export default function renderScreenTimeDetailsScreen(ctx) {
           contentContainerStyle={styles.scrollContent}
         >
           <View style={styles.headerRow}>
-            <View style={styles.workoutHeaderLeft}>
+            <View style={styles.subHeaderRow}>
               <Pressable style={styles.backButton} onPress={openHome}>
-                <Text style={styles.backText}>{t("label.back")}</Text>
+                <Text style={styles.backText}>‹ {t("label.back")}</Text>
               </Pressable>
-              <View style={styles.headerTitleBlock}>
-                <View style={styles.titleWrap}>
-                  <Text style={styles.title}>{appTitle}</Text>
-                  <View style={styles.titleDecoration} />
-                </View>
-                <Text style={styles.subtitle}>
-                  {t("label.screenTimeDetailsTitle")}
-                </Text>
-              </View>
+              <Text style={styles.headerTitle} numberOfLines={1}>
+                {t("label.screenTimeDetailsTitle")}
+              </Text>
             </View>
             {renderTutorialHeaderButton()}
           </View>

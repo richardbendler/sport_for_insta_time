@@ -285,6 +285,7 @@ function AppContent() {
   const [isPrefaceSettingsOpen, setIsPrefaceSettingsOpen] = useState(false);
   const [isAppsSettingsOpen, setIsAppsSettingsOpen] = useState(false);
   const [homeEditMode, setHomeEditMode] = useState(false);
+  const [sortMenuOpen, setSortMenuOpen] = useState(false);
   const lastBlockerHintRef = useRef(null);
   const [settingsStatusOpen, setSettingsStatusOpen] = useState(false);
   const [settingsMoreOpen, setSettingsMoreOpen] = useState(false);
@@ -7175,7 +7176,7 @@ const getSpeechLocale = () => {
   const renderAppListHeader = useCallback(
     () => (
       <View style={styles.appsHeaderWrap}>
-        <View style={styles.headerRow}>
+        <View style={styles.subHeaderRow}>
           <Pressable
             style={styles.backButton}
             ref={tutorialAppsBackRef}
@@ -7184,7 +7185,7 @@ const getSpeechLocale = () => {
               maybeAdvanceTutorial("backFromApps");
             }}
           >
-            <Text style={styles.backText}>{t("label.back")}</Text>
+            <Text style={styles.backText}>‹ {t("label.back")}</Text>
           </Pressable>
           <Text style={styles.headerTitle}>{t("label.apps")}</Text>
         </View>
@@ -7709,13 +7710,42 @@ const getSpeechLocale = () => {
       ActionGlyph,
       WidgetGlyph,
       accessibilityMissing,
+      activeAction,
+      activeActionBody,
+      activeActionLabel,
+      activeActionTitle,
+      activeFunFact,
       activeSports,
       appTitle,
+      applySuggestedFactor,
       batteryOptimizationMissing,
       canDeleteSport,
       confirmAction,
+      filteredActiveSports,
       filteredHiddenSports,
+      getSportAccentColor,
       getSportLabel,
+      handleMotivationAction,
+      handleMotivationDismiss,
+      hasProgressInsights,
+      homeCategoryFilterId,
+      homeCategoryTiles,
+      motivationOpen,
+      progressInsights,
+      setHomeCategoryFilterId,
+      setNewName,
+      setSortMenuOpen,
+      setSportSearch,
+      showMotivationBlock,
+      showTipsCard,
+      sortMenuOpen,
+      sportSearch,
+      sportSearchMatchLabels,
+      sportSortMode,
+      tipsHeaderTitle,
+      toggleTipsCard,
+      updateSetFactorPrompt,
+      updateSportSortMode,
       handleDeleteSport,
       handleHideSport,
       handleHomeScroll,

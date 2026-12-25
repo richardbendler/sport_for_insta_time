@@ -112,17 +112,12 @@ export default function renderStatsOverviewScreen(ctx) {
           contentContainerStyle={styles.scrollContent}
         >
             <View style={styles.headerRow}>
-              <View
-                style={[
-                  styles.headerTitleBlock,
-                  { flexDirection: "row", alignItems: "center" },
-                ]}
-              >
+              <View style={styles.subHeaderRow}>
                 <Pressable
                   style={styles.backButton}
                   onPress={() => setOverallDayKey(null)}
                 >
-                  <Text style={styles.backText}>{t("label.back")}</Text>
+                  <Text style={styles.backText}>‹ {t("label.back")}</Text>
                 </Pressable>
                 <Text style={styles.headerTitle}>{t("label.dayDetails")}</Text>
               </View>
@@ -198,11 +193,7 @@ export default function renderStatsOverviewScreen(ctx) {
         <ScrollView ref={scrollViewRef} contentContainerStyle={styles.scrollContent}>
           <View style={styles.headerRow}>
             <View style={styles.headerTitleBlock}>
-              <View style={styles.titleWrap}>
-                <Text style={styles.title}>{appTitle}</Text>
-                <View style={styles.titleDecoration} />
-              </View>
-              <Text style={styles.subtitle}>{t("menu.stats")}</Text>
+              <Text style={styles.title}>{t("menu.stats")}</Text>
             </View>
             {renderTutorialHeaderButton()}
           </View>

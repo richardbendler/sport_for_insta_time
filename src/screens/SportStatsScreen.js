@@ -161,17 +161,12 @@ export default function renderSportStatsScreen(ctx) {
             contentContainerStyle={styles.scrollContent}
           >
             <View style={styles.headerRow}>
-              <View
-                style={[
-                  styles.headerTitleBlock,
-                  { flexDirection: "row", alignItems: "center" },
-                ]}
-              >
+              <View style={styles.subHeaderRow}>
                 <Pressable
                   style={styles.backButton}
                   onPress={() => setStatsDayKey(null)}
                 >
-                  <Text style={styles.backText}>{t("label.back")}</Text>
+                  <Text style={styles.backText}>‹ {t("label.back")}</Text>
                 </Pressable>
                 <Text style={styles.headerTitle}>{t("label.dayDetails")}</Text>
               </View>
@@ -281,26 +276,17 @@ export default function renderSportStatsScreen(ctx) {
           onScroll={handleScreenTimeDetailsScroll}
           scrollEventThrottle={16}
         >
-          <View style={styles.headerRow}>
+          <View style={styles.subHeaderRow}>
             <Pressable
               style={styles.backButton}
               onPress={() => setStatsSportId(null)}
             >
-              <Text style={styles.backText}>{t("label.back")}</Text>
+              <Text style={styles.backText}>‹ {t("label.back")}</Text>
             </Pressable>
-            <Text style={styles.headerTitle}>{t("menu.stats")}</Text>
-          </View>
-          <View style={styles.statsActionsRow}>
-            <Pressable
-              style={styles.statsActionButtonDanger}
-              onPress={() =>
-                confirmAction(t("label.confirmDeleteAll"), () =>
-                  clearAllStatsForSport(statsSport.id)
-                )
-              }
-            >
-              <Text style={styles.deleteAllText}>{t("label.deleteAllEntries")}</Text>
-            </Pressable>
+            <Text style={styles.headerTitle} numberOfLines={1}>
+              {statsSport.icon ? `${statsSport.icon} ` : ""}
+              {getSportLabel(statsSport)}
+            </Text>
           </View>
           <View style={styles.chartToggleRow}>
             <Pressable
@@ -426,9 +412,16 @@ export default function renderSportStatsScreen(ctx) {
                 );
               })
             : null}
-          <View style={styles.infoCard}>
-            <Text style={styles.sectionTitle}>{getSportLabel(statsSport)}</Text>
-          </View>
+          <Pressable
+            style={styles.dangerLinkButton}
+            onPress={() =>
+              confirmAction(t("label.confirmDeleteAll"), () =>
+                clearAllStatsForSport(statsSport.id)
+              )
+            }
+          >
+            <Text style={styles.dangerLinkText}>{t("label.deleteAllEntries")}</Text>
+          </Pressable>
         </ScrollView>
         {editEntryKey ? (
           <View style={styles.modalOverlay}>
