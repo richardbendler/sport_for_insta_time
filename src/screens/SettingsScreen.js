@@ -120,26 +120,26 @@ export default function renderSettingsScreen(ctx) {
           <View style={styles.infoCard}>
             {isAndroid ? (
               <>
-                <Text style={styles.helperText}>
+                <Text style={styles.settingsHint}>
                   {t("label.accessibilityTitle")}:{" "}
                   {accessibilityMissing
                     ? t("label.accessibilityMissing")
                     : t("label.accessibilityActive")}
                 </Text>
-                <Text style={styles.helperText}>
+                <Text style={styles.settingsHint}>
                   {t("label.usageAccessTitle")}:{" "}
                   {usageAccessMissing
                     ? t("label.usageAccessMissing")
                     : t("label.usageAccessActive")}
                 </Text>
-                <Text style={styles.helperText}>
+                <Text style={styles.settingsHint}>
                   {t("label.batteryOptimizationTitle")}:{" "}
                   {batteryOptimizationMissing
                     ? t("label.batteryOptimizationMissing")
                     : t("label.batteryOptimizationActive")}
                 </Text>
                 {serviceHealth && (serviceHealth.bound || serviceIssue) ? (
-                  <Text style={styles.helperText}>
+                  <Text style={styles.settingsHint}>
                     {t("label.serviceStatusTitle")}:{" "}
                     {serviceIssue
                       ? t(SERVICE_ISSUE_TEXT_KEYS[serviceIssue])
@@ -178,13 +178,13 @@ export default function renderSettingsScreen(ctx) {
                     </Text>
                   </Pressable>
                 ) : null}
-                <Text style={styles.helperText}>
+                <Text style={styles.settingsHint}>
                   {t("label.batteryOptimizationHint")}
                 </Text>
               </>
             ) : (
               <>
-                <Text style={styles.helperText}>
+                <Text style={styles.settingsHint}>
                   {t("label.notificationsTitle")}: {notificationStatusText}
                 </Text>
                 {showNotificationAction ? (
@@ -210,7 +210,7 @@ export default function renderSettingsScreen(ctx) {
                 {t("label.dailyFreeTitle")}
               </Text>
               <View style={styles.infoCard}>
-                <Text style={styles.helperText}>
+                <Text style={styles.settingsHint}>
                   {t("label.dailyFreeSubtitle", { minutes: dailyFreeMinutes })}
                 </Text>
                 <Pressable
@@ -287,7 +287,7 @@ export default function renderSettingsScreen(ctx) {
                     </View>
                   </>
                 ) : null}
-                <Text style={styles.helperText}>
+                <Text style={styles.settingsHint}>
                   {t("label.creditUsageSummary", {
                     count: creditStats.creditCount,
                     minutes: Math.round(creditStats.creditSeconds / 60),
@@ -329,7 +329,7 @@ export default function renderSettingsScreen(ctx) {
                 {t("label.setTargetTitle")}
               </Text>
               <View style={styles.infoCard}>
-                <Text style={styles.helperText}>
+                <Text style={styles.settingsHint}>
                   {setScreenReference.count >= SET_FACTOR_MIN_REFERENCE_SETS
                     ? t("label.setTargetAverage", {
                         average: formatScreenTime(setScreenReference.average),
@@ -339,7 +339,7 @@ export default function renderSettingsScreen(ctx) {
                         target: formatScreenTime(SET_FACTOR_DEFAULT_TARGET_SECONDS),
                       })}
                 </Text>
-                <Text style={styles.helperText}>
+                <Text style={styles.settingsHint}>
                   {Number(settings.setTargetSeconds) > 0
                     ? t("label.setTargetCustom", {
                         target: formatScreenTime(settings.setTargetSeconds),
@@ -390,7 +390,7 @@ export default function renderSettingsScreen(ctx) {
                         }
                       />
                     </View>
-                    <Text style={styles.helperText}>
+                    <Text style={styles.settingsHint}>
                       {t("label.grayscaleRestrictedAppsHint")}
                     </Text>
                   </>
@@ -405,7 +405,7 @@ export default function renderSettingsScreen(ctx) {
                 {t("label.prefaceSettings")}
               </Text>
               <View style={styles.infoCard}>
-                <Text style={styles.helperText}>
+                <Text style={styles.settingsHint}>
                   {t("label.prefaceDelay")}: {settings.prefaceDelaySeconds} s
                 </Text>
                 <Pressable
@@ -422,7 +422,7 @@ export default function renderSettingsScreen(ctx) {
                 {t("label.sickModeSection")}
               </Text>
               <View style={styles.infoCard}>
-                <Text style={styles.helperText}>
+                <Text style={styles.settingsHint}>
                   {t("label.sickModeLimitSubtitle", {
                     minutes:
                       Number.isFinite(settings.sickModeDailyMinutes) &&
@@ -488,10 +488,10 @@ export default function renderSettingsScreen(ctx) {
             {t("label.notificationsTitle")}
           </Text>
           <View style={styles.infoCard}>
-            <Text style={styles.helperText}>
+            <Text style={styles.settingsHint}>
               {t("label.notificationsReason")}
             </Text>
-            <Text style={styles.helperText}>
+            <Text style={styles.settingsHint}>
               {t("label.status")}: {notificationStatusText}
             </Text>
             {showNotificationAction ? (
@@ -512,7 +512,7 @@ export default function renderSettingsScreen(ctx) {
               {t("label.widgets")}
             </Text>
             <View style={styles.infoCard}>
-              <Text style={styles.helperText}>{t("label.widgetOverall")}</Text>
+              <Text style={styles.settingsHint}>{t("label.widgetOverall")}</Text>
               <Pressable
                 style={[styles.secondaryButton, styles.widgetButton]}
                 onPress={() =>
@@ -554,7 +554,7 @@ export default function renderSettingsScreen(ctx) {
             {t("label.sectionData")}
           </Text>
           <View style={styles.infoCard}>
-            <Text style={styles.helperText}>{t("label.resetDataHint")}</Text>
+            <Text style={styles.settingsHint}>{t("label.resetDataHint")}</Text>
             <Pressable
               style={styles.resetDataButton}
               onPress={() =>
@@ -565,7 +565,7 @@ export default function renderSettingsScreen(ctx) {
             </Pressable>
           </View>
           <View style={styles.infoCard}>
-            <Text style={styles.helperText}>{t("label.deleteAllEntriesHint")}</Text>
+            <Text style={styles.settingsHint}>{t("label.deleteAllEntriesHint")}</Text>
             <Pressable
               style={styles.resetDataButton}
               onPress={() =>

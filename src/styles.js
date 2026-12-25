@@ -177,7 +177,7 @@ export const styles = StyleSheet.create({
   subHeaderRow: {
     flexDirection: "row",
     alignItems: "center",
-    flex: 1,
+    flexShrink: 1,
     minWidth: 0,
     marginBottom: 16,
   },
@@ -489,12 +489,12 @@ export const styles = StyleSheet.create({
     borderWidth: 1,
   },
   statusLineOk: {
-    backgroundColor: "rgba(34, 197, 94, 0.1)",
-    borderColor: "rgba(34, 197, 94, 0.35)",
+    backgroundColor: COLORS.card,
+    borderColor: "rgba(34, 197, 94, 0.45)",
   },
   statusLineWarn: {
-    backgroundColor: "rgba(242, 165, 22, 0.1)",
-    borderColor: "rgba(242, 165, 22, 0.45)",
+    backgroundColor: COLORS.card,
+    borderColor: COLORS.accentDark,
   },
   statusLineText: {
     color: COLORS.text,
@@ -523,6 +523,12 @@ export const styles = StyleSheet.create({
     marginTop: 14,
     marginBottom: 6,
   },
+  settingsHint: {
+    color: COLORS.muted,
+    fontSize: 14,
+    lineHeight: 20,
+    marginBottom: 10,
+  },
   settingsSwitchRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -537,9 +543,8 @@ export const styles = StyleSheet.create({
     marginRight: 8,
   },
   settingsDivider: {
-    height: 1,
-    backgroundColor: COLORS.line,
-    marginVertical: 10,
+    height: 0,
+    marginVertical: 4,
   },
   filterRow: {
     flexDirection: "row",
@@ -1869,7 +1874,7 @@ export const styles = StyleSheet.create({
   },
   creditGoalOptionActive: {
     borderColor: COLORS.accent,
-    backgroundColor: "rgba(245, 158, 11, 0.12)",
+    backgroundColor: COLORS.card,
   },
   creditGoalOptionTitle: {
     color: COLORS.text,
@@ -2091,16 +2096,13 @@ export const styles = StyleSheet.create({
     backgroundColor: COLORS.surface,
   },
   widgetButton: {
-    minWidth: 70,
-    borderRadius: 999,
-    paddingVertical: 4,
-    paddingHorizontal: 10,
+    alignSelf: "stretch",
     marginBottom: 0,
-    alignItems: "center",
-    justifyContent: "center",
   },
   widgetButtonContent: {
+    flexDirection: "row",
     alignItems: "center",
+    gap: 10,
   },
   widgetGlyphGrid: {
     width: 18,
@@ -2225,9 +2227,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
   },
   widgetButtonText: {
-    textAlign: "center",
-    fontSize: 12,
-    lineHeight: 15,
+    fontSize: 15,
   },
   dangerButton: {
     backgroundColor: COLORS.danger,
@@ -4075,6 +4075,9 @@ export const styles = StyleSheet.create({
     color: COLORS.muted,
     fontSize: 13,
   },
+  appsListContent: {
+    paddingTop: 0,
+  },
   appsHeaderWrap: {
     paddingTop: 68,
     paddingHorizontal: 16,
@@ -4161,19 +4164,21 @@ export const styles = StyleSheet.create({
     marginTop: 16,
   },
   languageWrap: {
-    alignItems: "flex-start",
+    alignItems: "stretch",
   },
   languageButton: {
     backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.line,
     borderRadius: 14,
-    paddingHorizontal: 16,
+    paddingHorizontal: 18,
     paddingVertical: 12,
+    alignItems: "center",
   },
   languageButtonText: {
     color: COLORS.text,
-    fontWeight: "700",
+    fontWeight: "600",
+    fontSize: 15,
   },
   languageMenu: {
     backgroundColor: COLORS.card,

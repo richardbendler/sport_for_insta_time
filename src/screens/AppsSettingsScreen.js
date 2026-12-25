@@ -47,7 +47,7 @@ export default function renderAppsSettingsScreen(ctx) {
             scrollViewRef.current = node;
             tutorialAppsScreenRef.current = node;
           }}
-          contentContainerStyle={styles.scrollContent}
+          contentContainerStyle={[styles.scrollContent, styles.appsListContent]}
           data={sortedApps}
           keyExtractor={(app) => app.packageName}
           renderItem={renderAppRowItem}
